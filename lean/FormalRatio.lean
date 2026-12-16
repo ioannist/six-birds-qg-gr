@@ -1,0 +1,1 @@
+import SixBirdsQGGR.Cuts.NormalizedRatio

@@ -1,0 +1,301 @@
+\section{Stage 4 Boolean Laws, Controls, Acquisition Details, and Click-Impossibility Proof}\label{app:stage4_controls}
+
+This appendix records the full Stage~4 symbolic outcome-table laws, original-admission diagnostics, three passive countermodels, five-proposal adapter and perturbative control specifications, four-sensor acquisition accounting, buffered-versus-withheld timing details, and the self-contained opposite-phase Bell-mixture click obstruction supporting \cref{sec:underdetermination}.
+All public mechanized results are indexed by Lean module in \cref{app:concordance} (Table~\ref{tab:concordance}); auxiliary diagnostic checks and the variable-matter coherent journal modules are indexed in \cref{app:verification,app:concordance}.
+
+\subsection{Pointwise Boolean laws, packaging ledgers, admission diagnostics, and passive countermodels}\label{app:s4_boolean_controls}
+
+This subsection records the query-ledger and audit-field specifications omitted from \cref{subsec:setup_readouts}, the exact Boolean decision laws behind \cref{thm:s4_dual_admission}, the two original-admission loopholes, and the full hypotheses of the three passive countermodels.
+
+\paragraph{Packaging provenance and assay query-ledger arithmetic.}
+In \cref{def:packaging}(iv), lawful packaging includes two provenance fields (non-blank regime metadata and a non-empty audit list) preventing vacuous dummy certificates; in the matching package, status translations pull back along $q_Q$ and $q_G$.
+On the \emph{apparatus-assay query ledger}, each admissible assay pays preparation plus per-query circuit cost subject to generic schedule budget bounds:
+\[
+  c_{\mathrm{assay}} = 1 + \sum_{\text{matter}} (2 + \lvert u\rvert + \mathbf{1}_{\mathrm{direct}}) + \sum_{\text{temporal}} (2 + \lvert v_{\mathrm{temp}}\rvert),
+  \qquad
+  \mathrm{cost}(\sigma) \le \mathrm{paid}(\sigma) \le \mathrm{allowance}(\sigma)
+\]
+for every reached schedule $\sigma$ (with a non-empty cost unit).
+Stage~4 binds the unit to adopted apparatus invocations with $\mathrm{paid}(\sigma) = c_{\mathrm{assay}}$ and $\mathrm{allowance}(\sigma) = \mathrm{capacity}$ universally across all schedules $\sigma$, plus a one-to-one assignment of charge units into capacity ($c_{\mathrm{assay}} \le \mathrm{capacity}$, forbidding overpayment).
+Separately, the nominal switch tracks a \emph{compiled-protocol schedule ledger} (allowance $C_{\mathrm{sw}} = 32{,}768$); \cref{sec:robust_crossed}'s crossed apparatus pays both ledgers simultaneously.
+
+\paragraph{Pointwise Boolean reporting laws.}
+Each symbolic row $r = (r_{\mathrm{med}}, r_{\mathrm{mech}}, r_{\mathrm{gie}}, r_{\mathrm{order}}, r_{\mathrm{hybrid}}, r_{\mathrm{comp}})$ specifies four ternary sensor outcomes in $\{+, -, ?\}$ (positive, negative, or unknown) for force ($r_{\mathrm{med}}$), entanglement ($r_{\mathrm{gie}}$), temporal Bell ($r_{\mathrm{order}}$), and strain noise ($r_{\mathrm{hybrid}}$; $3^4 = 81$ combinations).
+It further specifies three mechanism-evidence states $r_{\mathrm{mech}} \in \{\text{direct}, \text{seq}, \text{unres}\}$ (direct interaction, sequential mediation, or unresolved; $\times 3$) and five classicality comparators $r_{\mathrm{comp}} \in \{\cGPT, \cAlg, \cSec, \cNCart, \cQFT\}$ (generalized probabilistic theory, commuting mediator-access algebra, all-input Schur + sector-diagonal Gram, Newton--Cartan, and quantum-field background; $\times 5$), giving $1{,}215$ rows in total.
+Below, $*$ denotes an unconstrained coordinate.
+Across all $1{,}215$ rows, every row is inhabited under both original admission $B(r)$ and strengthened admission $B_{\mathrm{str}}(r)$ (\cref{thm:s4_dual_admission}; \gtag{S} for the dual-admission equivalence, corroborated with \gtag{B+E} on the preregistered $1{,}215$-row support table).
+Under both rules, the supported label set is $\{\JoinLab, \ShadowQ, \ShadowG, \Foreclose\}$ on the $405$ direct-interaction rows (model-universally covered by $\Foreclose$) and $\{\JoinLab, \ShadowQ, \ShadowG\}$ on the $810$ non-direct rows (uncovered).
+Under the ordered reporting rule, the primary undetermined reason on every row $r$ obeys two exact pointwise Boolean laws (\gtag{S}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Original admission $B(r)$:} \emph{no contact} fires if and only if
+  \[
+    r_{\mathrm{med}} \neq + \;\wedge\; r_{\mathrm{order}} \neq + \;\wedge\; \bigl(r_{\mathrm{gie}} \neq + \;\vee\; (r_{\mathrm{order}} = ? \;\wedge\; r_{\mathrm{mech}} \neq \text{seq})\bigr).
+  \]
+  Otherwise, the rule outputs \emph{multiple competing labels} when $r_{\mathrm{mech}} = \text{direct}$ and \emph{unclassified model} when $r_{\mathrm{mech}} \neq \text{direct}$.
+  Summing over all $1{,}215$ rows yields $420$ \emph{no contact}, $255$ \emph{multiple competing labels}, and $540$ \emph{unclassified model} rows (\gtag{S}).
+  In the independently reviewed census (\gtag{R}), those counts stratify by mechanism as sequential $120/0/285$, direct $150/255/0$, and unresolved $150/0/255$.
+  \item \emph{Strengthened admission $B_{\mathrm{str}}(r)$:} \emph{no contact} fires if and only if
+  \[
+    r_{\mathrm{med}} \neq + \;\wedge\; r_{\mathrm{order}} \neq + \;\wedge\; r_{\mathrm{gie}} \neq + \;\wedge\; r_{\mathrm{mech}} \neq \text{direct}.
+  \]
+  Otherwise, the rule again outputs \emph{multiple competing labels} when $r_{\mathrm{mech}} = \text{direct}$ and \emph{unclassified model} when $r_{\mathrm{mech}} \neq \text{direct}$.
+  Strengthening admission shifts $180$ rows out of \emph{no contact} ($420 \to 240$), leaving $0/1{,}215$ rows conclusive (\gtag{S}).
+  All $150$ formerly null-compatible direct rows move to \emph{multiple competing labels} ($255 \to 405$, matching the $405$ direct-interaction rows), and $30$ unresolved positive-entanglement rows with unknown temporal outcome move to \emph{unclassified model} ($540 \to 570$; \cref{tab:app_b_census}).
+\end{itemize}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Stratified $1{,}215$-row primary-reason census by mechanism under original admission $B(r)$ and strengthened admission $B_{\mathrm{str}}(r)$. Pointwise rules, aggregate totals, and the $150$-direct / $30$-unresolved shift are \gtag{S}; non-direct mechanism breakdowns combine the reviewed original stratification (\gtag{R}) with the \gtag{S} $30$-row unresolved shift. Zero rows are conclusive under either rule.}
+  \label{tab:app_b_census}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} l rrr rrr @{}}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{Original $B(r)$}} & \multicolumn{3}{c}{\textbf{Strengthened $B_{\mathrm{str}}(r)$}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \textbf{Mechanism ($405$ each)} & \textbf{No contact} & \textbf{Competing} & \textbf{Unclass.} & \textbf{No contact} & \textbf{Competing} & \textbf{Unclass.} \\
+    \midrule
+    Sequential mediated & 120 & 0 & 285 & 120 & 0 & 285 \\
+    Direct interaction & 150 & 255 & 0 & 0 & 405 & 0 \\
+    Unresolved & 150 & 0 & 255 & 120 & 0 & 285 \\
+    \midrule
+    \textbf{Total ($1{,}215$ rows)} & \textbf{420} & \textbf{255} & \textbf{540} & \textbf{240} & \textbf{405} & \textbf{570} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Original-admission diagnostics and strengthened realization.}
+Two existential diagnostics on original admission $B(r)$ (auxiliary Lean proofs in the public repository, checked under standard axioms; module anchor in Table~\ref{tab:concordance}) isolate the two loopholes closed by $B_{\mathrm{str}}(r)$.
+First, on every one of the $405$ direct-interaction rows, the original $\JoinLab$ witness carries an identity direct gate.
+Removing that gate leaves the model's protocol-level (``native'') output density matrix unchanged on every preparation, while $\Foreclose$ holds on the direct row and fails when the mechanism coordinate alone changes to sequential.
+Second, consider the $90$ rows with $r_{\mathrm{gie}} = +$, $r_{\mathrm{order}} = ?$, and $r_{\mathrm{mech}} \neq \text{seq}$ ($45$ direct and $45$ unresolved; $60$ with $r_{\mathrm{med}} \neq +$ also admit null uncoupled models via a Bell-state input in the reviewed enumeration, \gtag{R}).
+On every such row, reusing a compatible model's output matter state as the initial preparation with an empty protocol word and identity direct gate yields $n \in B(r)$ whose output equals its input and exceeds $11/1000$ negativity with zero generated entanglement.
+Strengthened admission $B_{\mathrm{str}}(r)$ (\gtag{S}) enforces separable initial matter on every row and, when $r_{\mathrm{mech}} = \text{direct}$, a direct gate admitting at least one product two-qubit input $(x \otimes y)$ whose output is nonseparable.
+Every $m \in B_{\mathrm{str}}(r)$ on a positive-entanglement row therefore produces nonseparable native matter output, while every row's supported label set and coverage status remain invariant.
+
+\paragraph{Three passive countermodels.}
+The three countermodels summarized in \cref{subsec:s4_census} carry distinct hypotheses and grades.
+Below, a model's \emph{row hypothesis guard} checks potential differentiability at the declared separation, plus nonemptiness of Stage~4's within-horizon mediated refinement family (separately from membership of the guarded model itself).
+It also enforces the temporal-order primitive and attachment laws when $r_{\mathrm{gie}} = +$ with $r_{\mathrm{mech}} = \text{seq}$, and the spectral and hybrid-coupling laws when $r_{\mathrm{gie}} = -$ with $r_{\mathrm{order}} = -$.
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Positive-entanglement $\ShadowG$ model (\gtag{B}):}\par\noindent On the sequential row $(+, \text{seq}, +, -, -, \cGPT)$, a fixed-preparation interacting-bus witness produces unit force ($1$), entanglement negativity $1/2$, both temporal branch probabilities $1/2$, and zero conditional CHSH scores.
+  It is lawfully packaged, lies inside Stage~4's mediated refinement family and finite horizon $\Hor = 32{,}768$, satisfies source independence and its row hypothesis guard, and holds a $\ShadowG$ certificate.
+  Because its mediator-access algebra is the full $2 \times 2$ matrix algebra containing noncommuting Pauli matrices $X$ and $Z$, an independent atomic-frame commutativity theorem rules out $\cGPT$ classicality.
+  Thus positive entanglement refutes both universal $\ShadowG$ exclusion and the proposed implication $\ShadowG \implies \cGPT$ on that row.
+
+  \item \emph{Alternative-noise three-way same-record collision:} On the sequential row $(+, \text{seq}, -, -, +, \kappa)$ for any comparator $\kappa$, a classical alternative-noise witness produces unit force, zero negativity, and branch probabilities $1/2$ with zero CHSH scores (\gtag{B}).
+  It also produces non-environmental strain spectral density $3 \times 10^{-8}$ at tested frequency $\Omega = 100$ while passing $\cGPT$ classicality.
+  In the reviewed control analysis (\gtag{R}), its waveform $a_{\mathrm{amp}}(2 u_{\mathrm{seed}} - 1)e^{-\pi t^2}$ (amplitude $a_{\mathrm{amp}}$, uniform seed $u_{\mathrm{seed}} \in [0, 1]$) has nonstationary variance $a_{\mathrm{amp}}^2 e^{-2\pi t^2}/3$ yet satisfies the declared Abel-regulated Fourier-covariance spectral law.
+  A lawful, non-null, non-$\cGPT$ zero-response witness with full $2 \times 2$ mediator access agrees identically with the classical witness on every signal-enclosure and mechanism-coverage check (\gtag{B}).
+  Take any raw record validly classified to that row that encloses and mechanism-covers the classical witness (realized by an explicit symbolic raw record).
+  That exact record admits the lawful $\cGPT$-classical model, the lawful non-$\cGPT$ zero-response model (both satisfying their row hypothesis guards), and a certificate-free unclassified model, while the row reports \emph{unclassified model}.
+  Separately, even without requiring valid classification, any enclosing and mechanism-covering raw record rules out any uniform positive entanglement-sensitivity gap above any nonnegative threshold over lawful, non-$\cGPT$ competitors within the mediated refinement family preserving both checks.
+
+  \item \emph{Variable-matter $16$-level mediator-journal obstruction (auxiliary Lean proofs in the public repository, checked under standard axioms; module anchor in Table~\ref{tab:concordance}).} Conditioned on the environmental-source, positive-mass, spectral-law, and strict-margin premises in Tiers~2--3 below, this construction inhabits the unresolved-mechanism hybrid row $(+, \text{unres}, -, ?, +, \cGPT)$.
+  A $16$-level mediator in a fixed ready state acts as an internal record (``journal'') coupled to arbitrary two-qubit matter densities.
+  Distinct matter densities yield distinct $16$-level mediator populations (population injectivity) and distinct expectation tables on the $16$-projector measurement menu (menu injectivity), delivering quantum recognition, geometry recognition, and preparation return.
+  Write $S_{\mathrm{thr}} \coloneqq (10^{-23})^2 = 10^{-46}$ and $S_{\mathrm{pos}} \coloneqq (1 + 1/100) S_{\mathrm{thr}}$ for the protocol's $1\%$ positive-detection margin at tested frequency $\Omega = 100$.
+  The analysis separates three dependency tiers:
+  \begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+    \item \emph{Tier~1 (general allowed-separable law):} The reduced matter channel preserves positive partial transpose on separable inputs, giving zero intrinsic negativity on every allowed separable preparation.
+    \item \emph{Tier~2 (conditional environmental-hybrid obstructions):} Supply a specified environmental strain source, Planck-mass parameter $m_p > 0$, independent positive source mass (with force unit matched to the calibrated Newtonian force at the declared separation), and the spectral law.
+    Supply also the strict inequality $S_{\mathrm{env}}(100) > S_{\mathrm{pos}}$ (a smaller excess above $S_{\mathrm{thr}}$ does not suffice).
+    Then no uniform positive intrinsic negativity floor holds over compatible models within the mediated refinement family, even when each candidate selects its own optimizing allowed separable preparation.
+    Moreover, any raw record enclosing and mechanism-covering this environmental hybrid model rules out any uniform positive gap above any nonnegative threshold over lawful, non-$\cGPT$ competitors within the mediated refinement family preserving both checks, and admits a same-record unclassified alternative.
+    \item \emph{Tier~3 (bounded transverse-traceless specialization):} Fix cutoff parameter $\mu = 1$ with $m_p > 0$, and explicitly set the decoherence parameter to $d_0 \coloneqq 2 S_{\mathrm{pos}} / c_{\mathrm{dir}, 100}$, where $c_{\mathrm{dir}, 100} > 0$ is the unit-environment ($d_0 = 1, \mu = 1$) direct decoherence coefficient at $\Omega = 100$ (independent of $m_p$).
+    This explicit parameter choice sets the direct decoherence term equal to $2 S_{\mathrm{pos}}$ at $\Omega = 100$; separately, supplying the spectral law guarantees nonnegativity of the environmental noise component across $[90, 110]$ and thereby derives $S_{\mathrm{env}}(100) \ge 2 S_{\mathrm{pos}}$.
+    Conditioned on that supplied spectral law and an independent positive source mass, the model yields a lawful, non-$\cGPT$, zero-negativity witness within the mediated refinement family.
+    This witness itself satisfies both $\ShadowG$ and $\ShadowQ$ certificates (establishing both labels on the row) and admits an exact symbolic raw-record witness (no physical acquisition claimed).
+    Separately, the row's ordered report remains \emph{unclassified model} because a certificate-free compatible alternative survives on that row.
+  \end{enumerate}
+\end{enumerate}
+
+\subsection{Five-proposal adapters and perturbative/exterior control specifications}\label{app:s4_literature_controls}
+
+The five premise-restricted formal adapters in Box~\ref{box:gie_proposals} (\cref{prop:s4_gie_adapters}; \gtag{B} for exact operator and model equations, \gtag{R} for source interpretation of the external papers) isolate distinct source, cutoff, and separability regimes without collapsing their disagreements to comparator choice alone:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Aziz--Howl~\citep{Aziz2025_9714} adapter:} Separates finite-regulator occupation matrix elements (printed zero vs.\ balanced $N^2$), local canonical-momentum orbits (literal vs.\ Hamiltonian conventions), finite-time frequency-square limits, response-window non-flatness, static vs.\ free-moving readouts, and the exact dimensional reference-unit identity across four constructive returns:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+    \item \emph{Finite-regulator discrepancy:} Fix positive mass and time parameters, center separations $2 < D_{\mathrm{sep}} \le b_{\mathrm{sep}}$, particle number $N \ge 1$, and any exterior lower bound $B_{\min}$. The adapter constructs $B_{\mathrm{ext}} \ge B_{\min}$ and, for every regulator floor $M_{\mathrm{reg}} \ge 0$, a regulator $L_{\mathrm{reg}} \in (M_{\mathrm{reg}}, M_{\mathrm{reg}} + 1)$ yielding $\kappa_{\mathrm{src}} > 0$. Near zero coupling $g_c = 0$, successful-spin weight is eventually positive, and the discrepancy from the normalized reference readout divided by the reference quartic coefficient times $g_c^4$ diverges. Under any coupling-dependent global unit phase and two independent local diagonal unit phases, the resulting phased reference spin stays at distance exceeding $(\kappa_{\mathrm{src}}/2) g_c^2$.
+    \item \emph{Common-source feedback limit:} Fixing $T_{\mathrm{ev}} \ge 0$, $\hbar > 0$, four orthonormal one-particle modes, and $N \ge 1$ under norm-convergent quadratic-source field coefficients yields $\mathcal{N}/g_c^2 \to \lVert c_{\mathrm{conn}}\rVert/4$ as $g_c \to 0$, where $c_{\mathrm{conn}}$ is the limiting fields' connected second-order determinant coefficient.
+    \item \emph{Fixed-box mesh limit and nonvacuity:} Fixing $M_{\mathrm{src}}, R_{\mathrm{src}}$ with weak-field bound $3 G_N M_{\mathrm{src}}/R_{\mathrm{src}} < c^2/4$, separated four-center spheres ($> 2 R_{\mathrm{src}}$), and a nonzero limiting spin vector makes both static and moving conditional densities eventually positive-tail and converge to the same zero-negativity continuum state. A separate nonvacuity theorem discharges the weak-field inequality, that nonzero limiting spin vector, and positive box success for every mesh refinement under $M_{\mathrm{src}} = N m_{\mathrm{f}}$ (for scalar field mass $m_{\mathrm{f}} > 0$) and sufficiently small positive $G_N$.
+    \item \emph{Sharp-source divergence:} Separately from bare-global exterior vanishing, fix any observation point $x_{\mathrm{obs}}$ and any measurable complex time components $f_1, \dots, f_4$ representing the four sharp packet distributions on compactly supported test functions. No real density $\rho_{\mathrm{src}}(x)$ dominating $(N/4)\sum_{j=1}^4 \lvert f_j(x)\rvert^2$ almost everywhere can have finite extended Newton integral $\int \lvert x_{\mathrm{obs}} - x\rvert^{-1}\rho_{\mathrm{src}}(x)\,dx < \infty$.
+  \end{enumerate}
+
+  \item \emph{Marletto--Oppenheim--Vedral--Wilson (MOVW)~\citep{Marletto2025_7348} adapter:} Establishes the literal rotation-angle $\theta$ truncation contrast: exact product rotation gives $0$ native signal, whereas 2nd- and 4th-order Taylor truncations produce leading $\theta^4$ and $(2/9)\theta^6$ artifacts.
+  It also establishes that an on/off classical trigger cannot be reproduced by any classical-register mediation word, and builds a scoped actual-source obstruction on the standard-exterior sphere family above ($2 < D_{\mathrm{sep}} \le b_{\mathrm{sep}}$, $N \ge 1$, constructed $B_{\mathrm{ext}} \ge B_{\min}$ and $L_{\mathrm{reg}} \in (M_{\mathrm{reg}}, M_{\mathrm{reg}} + 1)$).
+  For every eventually unit-norm, eventually product spin family $s_{\mathrm{prod}}(g_c)$, the distance from the family's normalized successful-spin vector to $s_{\mathrm{prod}}(g_c)$, divided by $g_c^2$, fails to vanish as $g_c \to 0$ (punctured limit; bound to that spin-vector distance).
+
+  \item \emph{Di~Biagio~\citep{DiBiagio2026_2683} adapter:} Establishes spacelike causal-intervention readout independence on the declared finite causal network for any terminal observable generated on a localized target site set at time $5$.
+  This holds for any spacelike-separated localized intervention region $R_{\mathrm{int}}$ at $s_{\mathrm{int}} \le 5$ and any finite trace-preserving Kraus family ($\sum_j K_j^\dagger K_j = \mathbb{I}$) with every $K_j$ generated on $R_{\mathrm{int}}$ (excluding selective interventions).
+  Separately, it establishes classical-trigger non-mediation and builds a finite pinned-path direct Newtonian pair Hamiltonian $H_{\mathrm{pair}}$ yielding unconditional nonseparability from $\lvert ++ \rangle$ and non-additivity ($H_{\mathrm{pair}} \neq H_1 \otimes \mathbb{I} + \mathbb{I} \otimes H_2$, without asserting a relativistic field reduction).
+
+  \item \emph{Schneider--Huggett--Linnemann (SHL)~\citep{Schneider2026_9242} adapter:} Establishes zero relative work under identical potentials alongside a constant-potential gauge control (zero relative work versus nonzero static-potential action $m_{\mathrm{test}}(\varphi_{\mathrm{pot}}' - \varphi_{\mathrm{pot}})\tau_{\mathrm{dur}}$ for test mass $m_{\mathrm{test}}$, potentials $\varphi_{\mathrm{pot}}, \varphi_{\mathrm{pot}}'$, and duration $\tau_{\mathrm{dur}}$).
+  It also establishes non-additivity of the eliminated Newtonian pair Hamiltonian and fixed-background Newton--Cartan separability across arbitrary finite preparation and worldline tables with regular sources, initially separable matter, and independently prepared classical geometry.
+
+  \item \emph{Sienicki--Sienicki~\citep{Sienicki2025_0717} adapter:} Establishes their Eq.~(3)'s random-local-unitary output formula, exact classical-register discard, and unit-trace normalization for every finite bipartite density matrix under any probability distribution and local unitary family indexed by a finite classical register.
+  Separately, it establishes separability preservation on initially separable bipartite inputs, paired with a pre-entangled identity-channel boundary showing initial separability is substantive, plus the shared actual-source and classical-trigger controls.
+\end{itemize}
+
+Three separate perturbative and exterior control modules (\gtag{B}) record exact quantitative boundaries behind \cref{prop:s4_gie_adapters}, blocking overclaims from flat-window approximations, printed external-leg phase signs, or unconditioned infinite-cutoff limits:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Window non-flatness control:} Tests whether the frequency response remains flat across a finite spectral window around threshold.
+  Fix positive $G_N$, source mass $M_{\mathrm{src}}$, source radius $R_{\mathrm{src}}$, threshold frequency $\gamma$, and window scale $L_{\mathrm{box}}$ satisfying $\gamma R_{\mathrm{src}} \ge 1$, $L_{\mathrm{box}} \le 2\gamma R_{\mathrm{src}}^2$, and center separation $D_{\mathrm{sep}} \ge 4 R_{\mathrm{src}}$.
+  Choosing screening mass $s_{\mathrm{scr}} = 1/(2 R_{\mathrm{src}})$ yields a frequency $\omega_q = (\gamma^2 - s_{\mathrm{scr}}^2)^{1/2} \in [0, \gamma]$ inside $\lvert \omega_q - \gamma\rvert \le 1/L_{\mathrm{box}}$.
+  Because $s_{\mathrm{scr}}(D_{\mathrm{sep}} - 2 R_{\mathrm{src}}) \ge 1$, the $\varepsilon_{\mathrm{reg}} \downarrow 0$ boundary response $F_{\omega_q} \in \mathbb{C}$ against the positive threshold Coulomb limit $J_{\mathrm{Coul}} > 0$ at $\omega_q = \gamma$ obeys
+  \[
+    \lvert F_{\omega_q} \rvert \le e^{-1} J_{\mathrm{Coul}} < \frac{J_{\mathrm{Coul}}}{2},
+    \qquad
+    \frac{\lvert F_{\omega_q} - J_{\mathrm{Coul}} \rvert}{J_{\mathrm{Coul}}} > \frac{1}{2}
+  \]
+  (zero at $\omega_q = \gamma$ itself; conditional theorems supplying flatness externally remain unaffected).
+
+  \item \emph{Stationary external-leg control:} Checks external-leg phase signs and normalization in Aziz--Howl's~\citep{Aziz2025_9714} stationary four-vertex remainder.
+  Fix positive scalar field mass $m_{\mathrm{f}} > 0$, $\hbar > 0$, and speed of light $c > 0$, under the supplied stationary Eq.~(28) leg convention ($\hat{\psi}_{\mathrm{f}}$ negative-frequency/incoming, $\hat{\psi}_{\mathrm{f}}^\dagger$ positive-frequency/outgoing) and selected normal-ordered Eq.~(54) remainder (four ordered vertices $v_4, v_3, v_2, v_1$ mapped to modes $B, A, A, B$).
+  The printed phase signs $(v_1:-, v_3:+, v_2:+, v_4:-)$ produce the leg word $a_A^\dagger a_A^\dagger a_B a_B$, giving zero diagonal matrix element on every $(n_1, n_2) \in \mathbb{N}^2$.
+  The balanced assignment $(v_1:-, v_3:+, v_2:-, v_4:+)$ yields $a_A^\dagger a_B^\dagger a_A a_B$ with diagonal element $n_1 n_2$.
+  At equal occupations $(N, N)$, multiplying the four Eq.~(44) mass vertices $(2 i m_{\mathrm{f}}^2/(\hbar^3 c))^4$ by the four Eq.~(28) external-leg normalizations $(\hbar/(2 m_{\mathrm{f}})^{1/2})^4$ gives $4 m_{\mathrm{f}}^6/(\hbar^8 c^4)$.
+  Multiplying by both internal covariance normalizations $(c \hbar)^2$ (with residual oriented covariance convention carried by $K_{\mathrm{cov}}$) yields the prefactor
+  \[
+    \frac{4 m_{\mathrm{f}}^6}{\hbar^6 c^2}\cdot\frac{N^2}{24},
+  \]
+  retaining Dyson $1/24$ with no complete-square integral identity or equality of $24$ integrals.
+
+  \item \emph{Bare-global exterior vanishing:} Tests the large-cutoff limit of unconditioned four-branch spin success.
+  Fix positive finite $c$, rest-frequency parameter $\mu_{\mathrm{rest}} > 0$ in the dispersion relation $\omega_{\mathrm{disp}}(k) = (c^2\lVert k\rVert^2 + \mu_{\mathrm{rest}}^2)^{1/2}$ (equaling $m_{\mathrm{f}} c^2 / \hbar$ for physical mass $m_{\mathrm{f}} > 0$), source radius $R_{\mathrm{src}}$, evolution time $T_{\mathrm{ev}}$, and $\hbar$.
+  Fix also ultraviolet cutoff $\Lambda_{\mathrm{uv}} \ge 0$, nonzero coupling $g_c \neq 0$, four centers with pairwise separation $> 2 R_{\mathrm{src}}$, and fixed particle number $N \ge 1$.
+  Fix also a continuous $[0, 1]$-valued ultraviolet profile strictly positive on both opposite axial legs over a common open band $0 < a_{\mathrm{uv}} < b_{\mathrm{uv}} < 2\Lambda_{\mathrm{uv}}$.
+  Consider any directed family of measurable $[0, 1]$-valued spatial cutoffs indexed by positive radii $B_{\mathrm{ext}, i} > 0$ with $B_{\mathrm{ext}, i} \to \infty$, equal to $1$ on $\lVert x \rVert \le B_{\mathrm{ext}, i}$ and equal to $0$ on $\lVert x \rVert \ge 2 B_{\mathrm{ext}, i}$.
+  Divergence of the first pair-creation tensor norm against a cutoff-uniform evolution bound drives the unconditioned four-branch spin success probability to zero (fixed $N$, not uniform in $N$, distinct from normalized conditional spin ratios).
+\end{enumerate}
+
+\subsection{Record classification, acquisition scopes, and buffered clock controls}\label{app:s4_acquisition_controls}
+
+This subsection records Stage~4's raw-record decoders, universal semantic adequacy, the $14$ four-sensor acquisition premises and shot budgets, and the buffered versus withheld clock constructions.
+
+\paragraph{Raw-record classification, deterministic recovery, and noisy one-hot decoding (\gtag{B}).}
+Stage~4's raw-record classifier is total and disjoint across four invalid reasons (unsupported version $\neq 1$, failed protocol, invalid confidence header, malformed interval) versus valid row decoding.
+Deterministic recovery applies to classified ideal reference records partitioned into failure groups (shared failure sources, so repeated copies under one owner count once).
+Against at most $f_{\mathrm{grp}}$ faulty groups, at least $f_{\mathrm{grp}} + 1$ distinct groups suffice for erasure recovery and at least $2 f_{\mathrm{grp}} + 1$ suffice for corruption recovery.
+Separately, the conditional noisy one-hot row decoder combines $M_{\mathrm{rep}} \ge 0$ repetitions (invalid reports voting false on every candidate coordinate).
+Fix a probability law $\mu_r$ per true row $r$ and measurable binary votes across repetitions $k = 1, \dots, M_{\mathrm{rep}}$ for each candidate row $r'$.
+Assume within-coordinate repetition independence per $(r, r')$ (allowing arbitrary cross-coordinate correlation) and a uniform per-trial mismatch cap $0 \le \delta_{\mathrm{err}} < 1/2$ across all $(r, r', k)$, including $M_{\mathrm{rep}} = 0$.
+Then whole-row decoding failure is bounded by the sum of $1{,}215$ binomial tails, separately from coordinatewise Hoeffding bounds $\le \exp\bigl(-2 M_{\mathrm{rep}}(1/2 - \delta_{\mathrm{err}})^2\bigr)$ (which likewise include $M_{\mathrm{rep}} = 0$).
+
+\paragraph{Universal semantic adequacy and baseline $43$-row sampling families (\gtag{B}).}
+Universally, valid raw-record decoding to a row $r$, exact signal enclosure, and the source and audit laws indexed at that same decoded row $r$ imply $m \in B(r)$.
+Conditionally on a conclusive report at $r$, those exact same-row hypotheses return the certificate, row hypothesis guard, and row-specific semantic bridge (accompanied by six concrete non-foreclosure bridge witnesses).
+That bridge yields the shared-word law for $\JoinLab$, image factorization for $\ShadowQ$ or $\ShadowG$, and mediated-family exclusion for $\Foreclose$.
+The five baseline target families totaling $43$ rows comprise: $3$ shared-positive sequential $\cGPT$ rows $(+, \text{seq}, +, +, *, \cGPT)$, $1$ undetected-order row $(+, \text{seq}, +, -, -, \cGPT)$, $9$ positive-strain $\cGPT$ rows $(+, *, -, *, +, \cGPT)$, $15$ weak-entanglement rows $(+, *, -, -, -, *)$, and $15$ negative-force upper-bound rows $(-, *, -, -, -, *)$.
+The baseline $43$-row sampling suite retains two earlier protocols: a calibrated two-outcome prescribed-record protocol (acquisition probability $19/20$) and an $800{,}000$-shot independent-trial Bernoulli entanglement-only protocol whose per-trial click probability equals the model's entanglement negativity.
+The entanglement-only protocol outputs the empirical frequency interval $\hat{p} \pm 1/400$ with Chebyshev failure $\le 1/20$, attains universal $\ge 19/20$ entanglement-sign power across all $43$ protocols, and exhibits an all-false positive-probability failure and wrong-sign misclassification witness specifically on the shared-positive negative-strain protocol.
+
+\paragraph{Four-sensor acquisition premises and per-sensor shot budgets (\gtag{S}).}
+Fix a protocol, an intended row $r$, and declared precision widths $(1/100, 1/200, 1/10, 1/2, 10^{-47})$ for force, negativity, branch mass, absolute CHSH, and strain spectrum.
+The \emph{acquisition event} consists of sample outcomes whose raw record classifies as valid, satisfies unconditional error-model readiness and signal enclosure, and supplies every requested scalar sensor within its precision width.
+Whenever temporal outcomes are requested, it further requires temporal readiness (error-model readiness plus trusted instruments, free choices, localized events, and shared mediator) and both branch-mass and absolute-CHSH precision widths; whenever the mechanism is resolved, it requires exact recorded mechanism agreement.
+The \emph{intended-row source and audit laws} require mechanism coverage, row admission, Newtonian source law, generator law, and (whenever temporal outcomes are known) temporal-order primitive, attachment, and separable-matter laws.
+They further require spectral and hybrid-coupling laws whenever strain outcomes are known, and the shared-mediator word law whenever shared mediation is reported on a known temporal row.
+
+Four-sensor acquisition rests on $14$ model-and-apparatus eligibility conditions, grouped into four physical blocks:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Admission and mechanism (1--3):} (1)~row admission, (2)~strengthened inspection tests, and (3)~direct-gate absence when $r_{\mathrm{mech}} = \text{seq}$.
+  \item \emph{Physical source and protocol laws (4--12):} These cover (4)~Newtonian source law, (5)~generator law, (6)~temporal-order primitive law, and (7)--(8)~uniform $1/2$ local $X$- and $Y$-choice laws. They add (9)~shared-mediator word law, (10)~spectral law, (11)~hybrid-coupling law, and (12)~force signal $\le 1$ (nonnegativity follows from condition~4's positive force unit).
+  \item \emph{Calibrated pulse-response shape (13):} A measurable seed kernel $A_{\mathrm{seed}}$ with unit cap $\lvert A_{\mathrm{seed}}(u_1, u_2)\rvert \le 1$ on $[0, 1]^2$, factorizing displacement for every $(u_1, u_2, t)$ through the source length, reference Gaussian amplitude, $A_{\mathrm{seed}}(u_1, u_2)$, and twice-integrated Gaussian pulse.
+  \item \emph{Temporal branch-mass gap (14):} Each true branch mass equals $0$ or $\ge 1/100$.
+\end{itemize}
+Sample independence across the four finite-sample binary blocks lives in the product sampling law rather than among these $14$ premises; valid classification, precision widths, and the reduction of acquisition to the complement of enclosure failure are derived outputs.
+
+Across the four independent finite-sample blocks (\cref{tab:app_c_budget}), union-bound enclosure failure satisfies
+\[
+  \frac{1}{200} + \frac{1}{100} + \frac{1}{100} + \frac{1}{400} = \frac{11}{400},
+  \qquad
+  1 - \frac{11}{400} = \frac{389}{400} \ge \frac{19}{20}.
+\]
+The registered four-sensor decoder always enables the branch-mass gap guard (condition~14).
+Its unclipped guarded absolute-CHSH interval is
+\[
+  I_{\mathrm{CHSH}} =
+  \begin{cases}
+    \bigl[\,\lvert 8\hat{p}_{\mathrm{win}}/\hat{p}_{\mathrm{br}} - 4\rvert - 1/4,\; \lvert 8\hat{p}_{\mathrm{win}}/\hat{p}_{\mathrm{br}} - 4\rvert + 1/4\,\bigr], & \hat{p}_{\mathrm{br}} \ge 1/200,\\
+    [0, 0] \text{ (guard enabled)} \;\text{ or }\; [0, 4] \text{ (standalone fallback)}, & \hat{p}_{\mathrm{br}} < 1/200.
+  \end{cases}
+\]
+Here $\hat{p}_{\mathrm{br}}$ is the empirical branch frequency and $\hat{p}_{\mathrm{win}}$ is the empirical winning-parity frequency (constant width $1/2$ for $\hat{p}_{\mathrm{br}} \ge 1/200$); the disabled-guard $[0, 4]$ fallback belongs to the standalone general estimator only.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Per-sensor finite-sample shot budgets, precision widths, and union-bound failure caps in \cref{app:s4_acquisition_controls} (\gtag{S}; strain trial count is a sufficient theoretical bound only).}
+  \label{tab:app_c_budget}
+  \footnotesize
+  \begin{tabular}{@{} l l l r @{}}
+    \toprule
+    \textbf{Finite-Sample Block} & \textbf{Trial Count} & \textbf{Declared Precision Width} & \textbf{Failure Cap} \\
+    \midrule
+    Force contrast & $2 \times 10^8$ & $\le 1/100$ & $\le 1/200$ \\
+    Rational-grid tomography & $16 \times 1.6384 \times 10^{12}$ & $= 1/200$ & $\le 1/100$ \\
+    Temporal parity & $4 \times 4 \times 10^{10}$ & Branch mass $\le 1/10$; guarded CHSH $\le 1/2$ & $\le 1/100$ \\
+    Strain pulse & $10^{84}$ (theoretical) & $\le 10^{-47}$ & $\le 1/400$ \\
+    \midrule
+    \textbf{Total union bound} & \textbf{Product sampling law} & \textbf{Derived acquisition $\ge 389/400 \ge 19/20$} & $\mathbf{\le 11/400}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Acquisition holds at three distinct scopes:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Universal eligible-pair bound:} For every eligible pair $(r, m)$, failure is $\le 11/400$, yielding derived acquisition $\ge 389/400$ and exported bound $\ge 19/20$.
+  \item \emph{Existential all-$1{,}215$-row bound and sourced passive pairs:}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{Existential acquisition and decoded-row preservation:} On every row $r$, an eligible model $m \in B_{\mathrm{str}}(r)$ attains acquisition $\ge 19/20$.
+    Every acquired outcome satisfies intended-row audits and decodes to a valid row $r_{\mathrm{dec}}$ with $m \in B_{\mathrm{str}}(r_{\mathrm{dec}})$, preserved comparator, mechanism, and requested non-unknown signs, plus conditional certificate, row hypothesis guard, and semantic bridge on $r_{\mathrm{dec}}$.
+    \item \emph{Actively sourced pairing and passive $\ge 1/2$ floor:} On the actively sourced experiment, pair each row's coherent shared-source $\JoinLab$ witness $m$ with its general row-wise mediator-locked twin $m_{\mathrm{fix}}$ (counterpart to \cref{sec:robust_crossed}'s crossed-apparatus twin $m_{\mathrm{twin}}$ on $r_*$). Both models share identical product laws $\mu_m = \mu_{m_{\mathrm{fix}}}$, raw maps, and acquired sets ($\ge 19/20$).
+    On every acquired outcome, both models satisfy intended-row audits and decode to the same valid row $r_{\mathrm{dec}}$ with $m, m_{\mathrm{fix}} \in B_{\mathrm{str}}(r_{\mathrm{dec}})$, preserved comparator, mechanism, and requested non-unknown signs.
+    At every decoded row $r_{\mathrm{dec}}$, model $m$ holds a $\JoinLab$ certificate whereas $m_{\mathrm{fix}}$ obeys $\mathrm{cert}(r', \ell, m_{\mathrm{fix}}) \iff \ell = \Foreclose \wedge r'_{\mathrm{mech}} = \text{direct}$ across all rows $r'$ and labels $\ell$ (every row itself remains undetermined).
+    Consequently, every real-valued functional $f : \mathcal{P} \to \mathbb{R}$ on the space $\mathcal{P}$ of four-sensor outcome distributions satisfies $\max(1 - f(\mu_m), f(\mu_{m_{\mathrm{fix}}})) \ge 1/2$, restricting for probability-valued rules $f \in [0, 1]$ to worst-case join-decision error $\ge 1/2$ (attained at $1/2$ by a constant coin flip; \cref{thm:s4_passive_floor}).
+  \end{enumerate}
+  \item \emph{Explicit $45$-row headline bound ($20$ normalized rows):} Consider all $45$ sequential, positive-entanglement, positive-order rows.
+  An asymmetric idempotent normalization map $\nu_{\mathrm{row}}(r)$ sends $r_{\mathrm{med}} = -$ to $-$ (and $+, ?$ to $+$) and sends $r_{\mathrm{hybrid}} = +$ to $+$ (and $-, ?$ to $-$).
+  It maps all $45$ rows onto $20$ normalized rows with invariant buffered witness $m_{\nu_{\mathrm{row}}(r)} = m_r$ (at most four model values, without equating protocols).
+  Unconditionally for every headline row $r$, the witness satisfies intended-row dual compatibility $m_r \in B(r) \cap B_{\mathrm{str}}(r)$, per-experiment failure $\le 11/400$, and per-experiment acquisition $\ge 389/400 \ge 19/20$.
+  On every acquired outcome, the raw record decodes literally to $\nu_{\mathrm{row}}(r)$ on the symbolic-row domain with source and audit laws on both $r$ and $\nu_{\mathrm{row}}(r)$ and dual compatibility $m_r \in B(\nu_{\mathrm{row}}(r)) \cap B_{\mathrm{str}}(\nu_{\mathrm{row}}(r))$.
+  On $\nu_{\mathrm{row}}(r)$, it holds an unconditional $\ShadowG$ certificate and semantic bridge for the constructed witness alongside \emph{unclassified model} reports under both rules.
+  These $389/400$ and $19/20$ bounds govern per-experiment ideal acquisition only: neither simultaneous across $45$ rows, nor uniform over all compatible models, nor posterior interpretation confidence, nor \cref{sec:calibrated_regions} parameter-region coverage.
+\end{enumerate}
+
+\paragraph{Buffered $48$-level clock integration versus withheld unbuffered schedule.}
+The buffered clock separates into timing, physical signals, and Stage~4 package integration:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Buffered timing and echo erasure (\gtag{B} / \gtag{S}):} On the constructed $48$-level gravitational-shadow witness, fixed matter and target preparations with arbitrary mediator density $\rho$ satisfy all-word future-readout return from mediator populations (\gtag{B}). Raising the shared trigger threshold by $+1$ time unit shifts every trigger time by $+1$, ensuring pre-arrival non-crossing over every partial first hold and $100$-unit transport offset for coupling $b \in [0, 1]$ (\gtag{S}). All triggers fire inside $(3/8, 2]$ after the trigger-free buffer $(0, 3/8]$ ($b = 1$ reversing at $1, 2$; $b = 0$ coinciding inside $(3/8, 1)$ with fixed tie order, identity direct pulse word, and active trusted laboratory gates). Swapped-exposure echo equalizes final clock readings with zero residual dephasing.
+  \item \emph{Witness signals (\gtag{B} / \gtag{S} / \gtag{B+E}):} The delayed buffered witness achieves unit force ($1$), branch probabilities $1/2$, signed CHSH scores $\pm 2\sqrt{2}$, analytic negativity $\mathcal{N} \ge 527/5000$ (\gtag{B}, preserved under buffered transport \gtag{S}), and exact symbolic radical $(\sqrt{1{,}833{,}026} - 674)/5000 \approx 0.1360$ (\gtag{B+E}). Across the $45$-row headline family, negative-force rows reset the force unit to $100$, giving force signal $1/100$.
+  \item \emph{Three Stage~4 delivery packages (\gtag{S}):} Stage~4 incorporates this witness into the baseline $43$-row sampling package (delayed buffered witness), the registered $43$-row four-sensor package, and the $45$-row headline theorem above. Inside the registered $43$-row four-sensor package, it selects the transported headline witness on the $3$ shared-positive target rows and general four-sensor coverage on the remaining $40$. Combining these three packages with the shared-positive specialization, \cref{thm:s4_dual_admission,thm:s4_passive_floor}, and the quantum-field comparator control (\cref{thm:d2_comparators}) establishes integrated symbolic-row non-settlement across both admission rules and all three sampling protocol families.
+\end{itemize}
+
+By contrast, the earlier unbuffered Newtonian clock schedule (\gtag{R}) had fast and slow static-hold lapse rates $\lambda_{\mathrm{fast}} = (1 - 1/130{,}000)^{1/2}$ and $\lambda_{\mathrm{slow}} = (1 - 1/50{,}000)^{1/2}$, causing its source-off triggers to fire before transport completion at
+\[
+  t_{\mathrm{off}}^{\mathrm{unbuf}} = -\frac{5}{8}\,\frac{\lambda_{\mathrm{fast}} + \lambda_{\mathrm{slow}}}{1 + \lambda_{\mathrm{fast}}} \in \left(-\frac{5}{8},\, 0\right).
+\]
+That unbuffered schedule remains explicitly withheld; reusing its supporting timing and pulse lemmas in buffered transport confers zero acceptance on the withheld schedule (module accounting in \cref{sec:scope_open,app:concordance}).
+
+\subsection{Reviewed opposite-phase Bell-mixture click obstruction}\label{app:f03_click}
+
+The two Bell states $\lvert\Phi^\pm\rangle = (\lvert 00\rangle \pm \lvert 11\rangle)/\sqrt{2}$ each have negativity $1/2$, whereas their equal mixture has negativity $0$; hence no single-copy affine effect can track negativity even on those three states.
+The following independently reviewed proposition extends that obstruction to any fixed finite number of independent copies across the entire mixture line.
+
+\begin{proposition}[Fixed-copy polynomial-versus-negativity obstruction; \gtag{R}]\label{prop:f03_click}
+Let $\lvert\Phi^\pm\rangle = (\lvert 00\rangle \pm \lvert 11\rangle)/\sqrt{2}$, and form the one-parameter mixture line $\rho(\lambda) \coloneqq \lambda\,\lvert\Phi^+\rangle\langle\Phi^+\rvert + (1 - \lambda)\,\lvert\Phi^-\rangle\langle\Phi^-\rvert$ for $\lambda \in [0, 1]$.
+For every $\lambda \in [0, 1]$, the partial transpose $\rho(\lambda)^{T_B}$ has eigenvalues $1/2$, $1/2$, and $\pm(\lambda - 1/2)$, so the negativity is $\mathcal{N}(\rho(\lambda)) = \lvert \lambda - 1/2\rvert$.
+For any fixed finite copy count $n \ge 1$ and any fixed common measurement effect $E$ acting on $\rho(\lambda)^{\otimes n}$, the acceptance probability $P(\lambda) \coloneqq \operatorname{Tr}(E\,\rho(\lambda)^{\otimes n})$ cannot equal $\mathcal{N}(\rho(\lambda)) = \lvert \lambda - 1/2\rvert$ for all $\lambda \in [0, 1]$.
+\end{proposition}
+
+In words, no fixed finite-copy measurement click can equal Bell-mixture negativity across all $\lambda \in [0, 1]$; this boundary requires one common instrument over the full line and does not bar single-input protocols or nonlinear multi-frequency estimators (\cref{subsec:s4_acquisition}).
+
+\begin{proof}
+In the computational basis $\{\lvert 00\rangle, \lvert 01\rangle, \lvert 10\rangle, \lvert 11\rangle\}$, the density matrix $\rho(\lambda)$ has diagonal entries $1/2$ on $\lvert 00\rangle, \lvert 11\rangle$ and off-diagonal entries $\lambda - 1/2$ between $\lvert 00\rangle$ and $\lvert 11\rangle$.
+Taking the partial transpose on the second qubit swaps the $\lvert 00\rangle\langle 11\rvert$ and $\lvert 11\rangle\langle 00\rvert$ coherence entries into the $\{\lvert 01\rangle, \lvert 10\rangle\}$ block.
+Hence $\rho(\lambda)^{T_B}$ is block-diagonal with $\operatorname{diag}(1/2, 1/2)$ on $\{\lvert 00\rangle, \lvert 11\rangle\}$ and the off-diagonal swap block $(\lambda - 1/2)(\lvert 01\rangle\langle 10\rvert + \lvert 10\rangle\langle 01\rvert)$ on $\{\lvert 01\rangle, \lvert 10\rangle\}$, whose eigenvalues are $1/2$, $1/2$, and $\pm(\lambda - 1/2)$.
+The sum of the magnitudes of its negative eigenvalues is therefore $\mathcal{N}(\rho(\lambda)) = \lvert \lambda - 1/2\rvert$ for all $\lambda \in [0, 1]$.
+
+Expanding $\rho(\lambda)^{\otimes n}$ by multilinearity shows that $P(\lambda) = \operatorname{Tr}(E\,\rho(\lambda)^{\otimes n})$ is a real polynomial in $\lambda$ of degree at most $n$.
+If $P(\lambda) = \lvert \lambda - 1/2\rvert$ on $[0, 1]$, then agreement with the affine polynomial $1/2 - \lambda$ on the infinite set $[0, 1/2]$ forces $P(\lambda) = 1/2 - \lambda$ identically for all $\lambda \in \mathbb{R}$.
+Evaluating at $\lambda = 1$ yields $P(1) = -1/2 \neq 1/2 = \mathcal{N}(\rho(1))$, a contradiction.
+\end{proof}

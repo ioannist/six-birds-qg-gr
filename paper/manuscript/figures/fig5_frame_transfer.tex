@@ -1,0 +1,132 @@
+\documentclass[tikz,border=1.0mm]{standalone}
+\input{fig_style}
+
+\begin{document}
+% Native canvas: 161.0 mm (+ 3 mm border = 164.0 mm = 464.9 pt <= 468 pt -> 100% print scale!)
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+% ==================== PANEL (a): COMMUTING SQUARES & TRANSFER MATRIX ====================
+\node[anchor=west, FigPanel] at (0, 113.0) {(a)};
+\node[anchor=west, FigTitle] at (7.5, 113.0) {Operational frame map $(\mathcal{T},\tau,R_Q,R_G,R_{\mathrm{obs}}): F \to F'$ and sufficient forward transfer laws};
+
+% --- TWO COMMUTING SQUARES SIDE BY SIDE (y in [86, 108]) ---
+\node[FigHead, anchor=west] at (4, 107.0) {Readout commutation ($i \in \{Q, G, \mathrm{obs}\}$)};
+\node[FigLabel] (Z1)  at (14, 100.5) {$Z$};
+\node[FigLabel] (Z1p) at (42, 100.5) {$Z'$};
+\node[FigLabel] (O1)  at (14, 87.5) {$O_i$};
+\node[FigLabel] (O1p) at (42, 87.5) {$O'_i$};
+\draw[figArrow] (Z1)  -- node[above=1pt, FigNote]{$\mathcal{T}$} (Z1p);
+\draw[figArrow] (O1)  -- node[below=1pt, FigNote]{$R_i$} (O1p);
+\draw[figArrow] (Z1)  -- node[left=1.5pt, FigNote]{$q_i$} (O1);
+\draw[figArrow] (Z1p) -- node[right=1.5pt, FigNote]{$q'_i$} (O1p);
+\node[FigNote, text=FigMuted] at (57, 94.0) {($q_{\mathrm{obs}} = w_{\mathrm{obs}}$)};
+
+\node[FigHead, anchor=west] at (91, 107.0) {Intervention commutation (all $a$)};
+\node[FigLabel] (Z2t)  at (101, 100.5) {$Z$};
+\node[FigLabel] (Z2tp) at (133, 100.5) {$Z'$};
+\node[FigLabel] (Z2b)  at (101, 87.5) {$Z$};
+\node[FigLabel] (Z2bp) at (133, 87.5) {$Z'$};
+\draw[figArrow] (Z2t)  -- node[above=1pt, FigNote]{$\mathcal{T}$} (Z2tp);
+\draw[figArrow] (Z2b)  -- node[below=1pt, FigNote]{$\mathcal{T}$} (Z2bp);
+\draw[figArrow] (Z2t)  -- node[left=1.5pt, FigNote]{$\operatorname{step}_a$} (Z2b);
+\draw[figArrow] (Z2tp) -- node[right=1.5pt, FigNote]{$\operatorname{step}'_{\tau(a)}$} (Z2bp);
+
+% --- COMPACT RULED TRANSFER MATRIX (y in [54, 80], strictly within x in [0, 161.0]) ---
+\node[anchor=west, FigNote] at (0, 79.5) {\textbf{Source property}};
+\node[anchor=west, FigNote] at (45.5, 79.5) {\textbf{Sufficient forward hypothesis (given commuting frame map)}};
+\draw[line width=0.75pt, draw=FigBlack] (0, 77.2) -- (161.0, 77.2);
+
+\node[anchor=west, FigNote] at (0, 73.5) {1.\ Pair-local $G$-over-$Q$ split};
+\node[anchor=west, FigNote] at (45.5, 73.5) {$q_Q(x){=}q_Q(y)$ and $R_G(q_G(x))\neq R_G(q_G(y))$ (no global injectivity)};
+
+\node[anchor=west, FigNote] at (0, 68.8) {2.\ Global opposite splits};
+\node[anchor=west, FigNote] at (45.5, 68.8) {$q_G$-over-$q_Q$: \textbf{injective $R_G$} \quad\textbar\quad $q_Q$-over-$q_G$: \textbf{injective $R_Q$}};
+
+\node[anchor=north west, FigNote] at (0, 65.5) {3.\ Combined-parent strictness};
+\node[anchor=north west, FigNote, text width=115mm, align=left] at (45.5, 65.5) {%
+  Ordinary: \textbf{injective $R_{\mathrm{obs}}$}. Comparison and schedule\\
+  additionally require commuting maps and source splits.
+};
+
+\node[anchor=west, FigNote] at (0, 55.2) {4.\ Positive factorization};
+\node[anchor=west, FigNote] at (45.5, 55.2) {$q_G{=}f{\circ}q_Q$: \textbf{surjective $\mathcal{T}$ + injective $R_Q$} \; ($q_Q{=}g{\circ}q_G$: swap $Q{\leftrightarrow}G$)};
+
+\draw[line width=0.55pt, draw=FigGrid] (0, 52.4) -- (161.0, 52.4);
+
+% Highlight strip: opposite injectivity orientation (wrapped cleanly inside [0, 161.0])
+\fill[FigPaper] (0, 42.0) rectangle (161.0, 51.2);
+\node[FigNote, text width=157mm, align=center] at (80.5, 46.6) {%
+  \textbf{Orientation reversal:}\;
+  Split ($G$ over $Q$) uses \textbf{injective $R_G$} (target readout),\; whereas\\[1pt]
+  positive factorization ($q_G{=}f{\circ}q_Q$) uses \textbf{surjective $\mathcal{T}$ + injective $R_Q$} (domain readout).
+};
+
+% Major horizontal panel separator
+\draw[draw=FigGrid, line width=0.65pt] (0, 39.4) -- (161.0, 39.4);
+
+% ==================== PANEL (b): FOUR GRAPHICAL COUNTEREXAMPLES ====================
+\node[anchor=west, FigPanel] at (0, 35.4) {(b)};
+\node[anchor=west, FigTitle] at (7.5, 35.4) {Four explicit finite counterexamples refuting automatic transfer};
+
+% Group headers cleanly separated above individual titles!
+\node[FigNote, text=FigRule] at (58, 30.8) {\textbf{Commuting operational frame maps}};
+\node[FigNote, text=FigRule] at (141.0, 30.8) {\textbf{Passive control}};
+
+% Dashed vertical separator between (iii) and (iv) at x = 120.0 mm
+\draw[line width=0.9pt, dashed, draw=FigBlack] (120.0, 0.5) -- (120.0, 32.5);
+
+% --- (i) Witness collapse (x in [0, 36]) ---
+\node[FigNote, anchor=west] at (0, 25.5) {\textbf{(i) Witness collapse}};
+\fill[FigBlack] (6.5, 20.0) circle (1.0mm) node[left=1.5pt, FigNote]{$0$};
+\fill[FigBlack] (6.5, 13.0) circle (1.0mm) node[left=1.5pt, FigNote]{$1$};
+\fill[FigBlack] (24.5, 16.5) circle (1.15mm) node[right=1.5pt, FigNote]{$*$};
+\draw[figThinArrow] (8.0, 19.8) -- (22.8, 16.9);
+\draw[figThinArrow] (8.0, 13.2) -- (22.8, 16.1);
+\node[FigNote] at (16.0, 21.2) {$R_{\mathrm{obs}}$};
+\node[FigNote, anchor=north west, text width=38.5mm, align=left] at (0, 8.2) {$R_{\mathrm{obs}}$ constant, $\mathcal{T}$ surjective\\Strictness lost};
+
+% --- (ii) Parent collapse (x in [39.5, 78]) ---
+\node[FigNote, anchor=west] at (39.5, 25.5) {\textbf{(ii) Parent collapse}};
+\node[FigNote] (p2a) at (47.0, 20.0) {$(0,0)$};
+\node[FigNote] (p2b) at (47.0, 13.0) {$(1,1)$};
+\node[FigNote] (p2ap) at (70.0, 20.0) {$(*,0)$};
+\node[FigNote] (p2bp) at (70.0, 13.0) {$(*,1)$};
+\draw[figThinArrow] (p2a.east) -- (p2ap.west);
+\draw[figThinArrow] (p2b.east) -- (p2bp.west);
+\node[FigNote] at (58.5, 16.5) {$R_Q$ constant};
+\node[FigNote, anchor=north west, text width=38mm, align=left] at (39.5, 8.2) {$\mathcal{T}$ surjective, $R_G$ injective\\Factorization lost};
+
+% --- (iii) Unreached destination Fin 2 -> Fin 3 (x in [80.5, 118]) ---
+\node[FigNote, anchor=west] at (80.5, 25.5) {\textbf{(iii) Unreached state}};
+\fill[FigBlack] (85.0, 20.8) circle (1.0mm) node[left=1pt, FigNote]{$0$};
+\fill[FigBlack] (85.0, 15.6) circle (1.0mm) node[left=1pt, FigNote]{$1$};
+\fill[FigBlack] (99.0, 20.8) circle (1.0mm);
+\fill[FigBlack] (99.0, 15.6) circle (1.0mm);
+% Unreached state 2: hollow circle with pure DeviceGray manually drawn diagonal stroke (ZERO RGB pattern ops!)
+\draw[fill=FigWhite, draw=FigBlack, line width=0.8pt] (99.0, 10.6) circle (1.4mm);
+\begin{scope}
+  \clip (99.0, 10.6) circle (1.4mm);
+  \draw[draw=FigBlack, line width=0.7pt] (97.4, 9.0) -- (100.6, 12.2);
+\end{scope}
+\draw[figThinArrow] (86.3, 20.8) -- (97.4, 20.8);
+\draw[figThinArrow] (86.3, 15.6) -- (97.4, 15.6);
+\node[FigNote] at (92.0, 22.8) {$\mathcal{T}$};
+\node[FigNote, anchor=west] at (101.2, 20.8) {$0:(0,0)$};
+\node[FigNote, anchor=west] at (101.2, 15.6) {$1:(1,1)$};
+\node[FigNote, anchor=west] at (101.2, 10.6) {$2:(0,1)$};
+\node[FigNote, anchor=north west, text width=37mm, align=left] at (80.5, 8.2) {$\mathcal{T}$ misses state $2$\\Factorization lost};
+
+% --- (iv) Passive bijection, incompatible steps (x in [123.5, 161.0]; lowered 2 mm so "id" never touches "bijection"!) ---
+\node[FigNote, anchor=west] at (123.5, 25.5) {\textbf{(iv) Passive bijection}};
+\node[FigNote] (c4tl) at (130.5, 18.8) {$0$};
+\node[FigNote] (c4tr) at (153.5, 18.8) {$0$};
+\node[FigNote] (c4bl) at (130.5, 10.6) {$0$};
+\node[FigNote] (c4br) at (153.5, 10.6) {$1$};
+\draw[figThinArrow] (c4tl) -- node[above=0.8pt, FigNote]{$\mathrm{id}$} (c4tr);
+\draw[figThinArrow] (c4tl) -- node[left=1pt, FigNote]{$\operatorname{step}$} (c4bl);
+\draw[figThinArrow] (c4tr) -- node[right=1pt, FigNote]{$\operatorname{step}'$} (c4br);
+\node[FigLabel] at (142.0, 10.6) {$\neq$};
+\node[FigNote, anchor=north west, text width=37mm, align=left] at (123.5, 8.2) {Passive maps agree\\Steps disagree};
+
+\end{tikzpicture}
+\end{document}

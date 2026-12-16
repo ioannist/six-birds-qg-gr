@@ -1,0 +1,257 @@
+\documentclass[tikz,border=2.0mm]{standalone}
+\input{fig_style}
+\usepackage{pgfplots}
+\pgfplotsset{
+  compat=1.18,
+  % Exact publication layer stack: background fills -> gridlines -> data & white-knockout annotations -> intact axes & arrowheads!
+  layers/graypub/.define layer set={
+    axis background,axis grid,main,axis ticks,axis lines,axis tick labels,axis descriptions,axis foreground
+  }{},
+  set layers=graypub,
+}
+
+\begin{document}
+% Native canvas: <= 161.0 mm wide (+ 3 mm border = <= 164.0 mm = <= 464.9 pt <= 468 pt -> 100% print scale!)
+% Height tightened to ~126 mm (~358 pt) so Figure 6 + caption fits comfortably on one 648 pt page!
+% ZERO patterns.meta / ZERO /pgfprgb / ZERO RGB operators anywhere!
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+% ==================== TOP ROW HEADER: SOURCE AND INTERFEROMETER ====================
+\node[anchor=west, FigHead, text=FigRule] at (-6.0, 123.5) {Block 1: Source, interferometer, and clock ($\hbar = 1$)};
+\draw[FigGrid, line width=0.5pt] (-6.0, 120.8) -- (149.0, 120.8);
+
+% ==================== PANEL (a): IDEAL BMV NEGATIVITY ====================
+\begin{axis}[
+  at={(7mm, 76mm)},
+  width=57mm, height=35mm,
+  scale only axis,
+  title={\FigPanel (a) \FigTitle Ideal BMV negativity},
+  title style={at={(0.0,1.04)}, anchor=south west, inner sep=0pt},
+  xlabel={\FigLabel Phase $\phi$},
+  ylabel={\FigLabel Negativity $\mathcal{N}(\phi)$},
+  xlabel style={yshift=1pt},
+  ylabel style={yshift=-2pt},
+  tick label style={font=\FigTick},
+  xmin=-0.25, xmax=6.55,
+  ymin=-0.04, ymax=0.58,
+  xtick={0, 1.5707963, 3.1415927, 4.7123890, 6.2831853},
+  xticklabels={$0$, $\pi/2$, $\pi$, $3\pi/2$, $2\pi$},
+  ytick={0, 0.25, 0.5},
+  yticklabels={$0$, $1/4$, $1/2$},
+  axis lines=left,
+  axis line style={line width=0.75pt, draw=FigBlack},
+  tick style={line width=0.65pt, draw=FigBlack},
+  ymajorgrids=true,
+  grid style={line width=0.35pt, draw=FigGrid},
+  clip=true
+]
+  % Thin dashed horizontal guide at 1/2
+  \addplot[FigMuted, dashed, line width=0.65pt, domain=0:6.2831853] {0.5};
+
+  % Primary curve: solid black 1.15 pt
+  \addplot[FigBlack, line width=1.15pt] table[col sep=comma, x=phi, y=negativity] {data/fig6a_bmv.csv};
+
+  % Exact benchmark markers drawn LAST with white halo
+  \addplot[only marks, mark=*, mark size=2.1pt, mark options={fill=FigBlack, draw=FigWhite, line width=0.5pt}] coordinates {
+    (0, 0) (1.5707963, 0.3535534) (3.1415927, 0.5) (6.2831853, 0)
+  };
+
+  % Clean inside-axis labels with opaque white knockout preventing grid-through-text!
+  \node[anchor=south, FigNote, fill=FigWhite, inner xsep=0.6mm, inner ysep=0.1mm] at (axis cs:3.1415927, 0.508) {$(\pi,\, 1/2)$};
+  \draw[line width=0.55pt, draw=FigRule] (axis cs:1.5708, 0.3536) -- (axis cs:2.10, 0.272);
+  \node[anchor=west, FigNote, fill=FigWhite, inner xsep=0.6mm, inner ysep=0.15mm] at (axis cs:2.12, 0.252) {$(\pi/2,\,\sqrt{2}/4)$};
+
+  % Exact 2*pi recurrence statement pointing to exact (0,0) and (2*pi,0) zero markers (NO truncated span!)
+  \node[anchor=center, FigNote, align=center, fill=FigWhite, inner xsep=0.8mm, inner ysep=0.2mm] at (axis cs:3.1416, 0.105) {%
+    $2\pi$ recurrence\\[-1pt]$\mathcal{N}(0){=}\mathcal{N}(2\pi){=}0$
+  };
+  \draw[-{Stealth[length=1.2mm]}, line width=0.55pt, draw=FigRule] (axis cs:1.30, 0.065) -- (axis cs:0.15, 0.008);
+  \draw[-{Stealth[length=1.2mm]}, line width=0.55pt, draw=FigRule] (axis cs:4.98, 0.065) -- (axis cs:6.13, 0.008);
+\end{axis}
+
+% ==================== PANEL (b): DEPOLARIZED TEMPORAL CHSH ====================
+\begin{axis}[
+  at={(87mm, 76mm)},
+  width=61mm, height=35mm,
+  scale only axis,
+  title={\FigPanel (b) \FigTitle Depolarized temporal CHSH},
+  title style={at={(0.0,1.04)}, anchor=south west, inner sep=0pt},
+  xlabel={\FigLabel Visibility $v$},
+  ylabel={\FigLabel $Y(v) = \lvert\mathcal{S}_{\mathrm{CHSH}}(v)\rvert - 1/100$},
+  xlabel style={yshift=1pt},
+  ylabel style={yshift=-2pt},
+  tick label style={font=\FigTick},
+  xmin=-0.30, xmax=1.04,
+  ymin=-0.12, ymax=3.02,
+  xtick={-0.2, 0, 0.5, 0.7106423, 1.0},
+  xticklabels={$-0.2$, $0$, $0.5$, $v_*$, $1$},
+  ytick={0, 1, 2, 3},
+  yticklabels={$0$, $1$, $2$, $3$},
+  axis lines=left,
+  axis line style={line width=0.75pt, draw=FigBlack},
+  tick style={line width=0.65pt, draw=FigBlack},
+  ymajorgrids=true,
+  grid style={line width=0.35pt, draw=FigGrid},
+  clip=true
+]
+  % Algebraic continuation domain v < 0 drawn on axis background -> BELOW both grid and intact axis arrowheads!
+  \begin{pgfonlayer}{axis background}
+    \fill[FigPaper] (axis cs:-0.30, -0.12) rectangle (axis cs:0, 3.02);
+  \end{pgfonlayer}
+  \draw[FigGrid, line width=0.6pt] (axis cs:0, -0.12) -- (axis cs:0, 3.02);
+  \node[anchor=center, FigNote, text=FigRule, fill=FigPaper, inner xsep=0.6mm, inner ysep=0.2mm, rotate=90] at (axis cs:-0.15, 1.38) {algebraic};
+
+  % Bell bound Y = 2 (long dashed 0.9 pt)
+  \addplot[FigBlack, dash pattern=on 5.5pt off 2.5pt, line width=0.9pt, domain=-0.30:1.04] {2.0};
+  \node[anchor=north west, FigNote, fill=FigWhite, inner xsep=0.6mm, inner ysep=0.15mm] at (axis cs:0.03, 1.92) {Bell bound $2$};
+
+  % Critical visibility v_* = 201/(200 sqrt(2)) dotted guide terminating cleanly at threshold (0.7106, 2.0)!
+  \draw[FigRule, dotted, line width=0.75pt] (axis cs:0.7106423, -0.12) -- (axis cs:0.7106423, 2.0);
+
+  % Algebraic branch v < 0 (dashed 0.85 pt) and physical branch v in [0,1] (solid 1.15 pt)
+  \addplot[FigBlack, dashed, line width=0.85pt, domain=-0.30:0] {2*sqrt(2)*abs(x) - 0.01};
+  \addplot[FigBlack, line width=1.15pt, domain=0:1.0] {2*sqrt(2)*x - 0.01};
+  \node[anchor=north west, FigNote, fill=FigWhite, inner xsep=0.5mm, inner ysep=0.1mm] at (axis cs:0.22, 0.56) {physical};
+
+  % Markers drawn LAST: genuine OPAQUE white-filled circle at v_* (no fire), crisp filled square at v=3/4 (fires, never reads as arrowhead!)
+  \addplot[only marks, mark=*, mark size=2.0pt, mark options={fill=FigWhite, draw=FigBlack, line width=0.9pt}] coordinates {
+    (0.7106423, 2.0)
+  };
+  \addplot[only marks, mark=square*, mark size=1.95pt, mark options={fill=FigBlack, draw=FigWhite, line width=0.45pt}] coordinates {
+    (0.75, 2.1113203)
+  };
+\end{axis}
+
+% Clean compact 2-row key drawn in outer mm coordinates inside Panel (b)'s EMPTY upper-left physical whitespace (well clear of v_*!)
+\draw[draw=FigRule, line width=0.55pt, fill=FigWhite] (99.5, 101.6) rectangle (129.8, 111.2);
+\draw[fill=FigWhite, draw=FigBlack, line width=0.85pt] (102.3, 108.5) circle (0.85mm);
+\node[anchor=west, FigNote] at (104.3, 108.5) {$v{=}v_*$: no fire};
+\fill[FigBlack] (101.45, 103.35) rectangle (103.15, 105.05);
+\node[anchor=west, FigNote] at (104.3, 104.2) {$v{=}3/4$: fires};
+
+% Independent probability-gate control note cleanly beneath Panel (b), strictly inside x <= 149!
+\node[anchor=west, draw=FigRule, dashed, line width=0.65pt, fill=FigPaper, inner xsep=1.5mm, inner ysep=0.8mm, text width=71mm, align=left, FigNote] at (74.5, 61.5) {%
+  \textbf{Branch-probability gate:} $p = 99/10^4 < 1/100$\\
+  fails even at maximal $\lvert\mathcal{S}_{\mathrm{CHSH}}\rvert = 2\sqrt{2}$
+};
+
+% ==================== BOTTOM ROW HEADER: ENVIRONMENTAL SPECTRUM ====================
+\node[anchor=west, FigHead, text=FigRule] at (-6.0, 52.8) {Block 2: Environmental classical--quantum strain spectrum ($G_N = 1/m_p^2$, $\mu = 30$)};
+\draw[FigGrid, line width=0.5pt] (-6.0, 50.1) -- (149.0, 50.1);
+
+% ==================== PANEL (c): TWO-FREQUENCY CQ COMPATIBILITY BANDS ====================
+\begin{axis}[
+  at={(7mm, 8mm)},
+  width=90mm, height=34mm,
+  scale only axis,
+  title={\FigPanel (c) \FigTitle Two-frequency compatibility bands ($m_p = 1$)},
+  title style={at={(0.0,1.04)}, anchor=south west, inner sep=0pt},
+  xlabel={\FigLabel Shared normalized margin $u = U_k / \min_{d_0>0} S_h(\Omega_k)$},
+  ylabel={\FigLabel Compatible $d_0$ (log)},
+  xlabel style={yshift=1pt},
+  ylabel style={yshift=-2pt},
+  tick label style={font=\FigTick},
+  ymode=log,
+  xmin=0.90, xmax=1.35,
+  ymin=6.0e-4, ymax=1.25e-2,
+  xtick={0.92, 1.0, 1.0833333, 1.15, 1.25, 1.35},
+  xticklabels={$0.92$, $1$, $13/12$, $1.15$, $1.25$, $1.35$},
+  ytick={1e-3, 3e-3, 1e-2},
+  yticklabels={$10^{-3}$, $3{\times}10^{-3}$, $10^{-2}$},
+  axis lines=left,
+  axis line style={line width=0.75pt, draw=FigBlack},
+  tick style={line width=0.65pt, draw=FigBlack},
+  ymajorgrids=true,
+  grid style={line width=0.35pt, draw=FigGrid},
+  clip=true
+]
+  % Layer 1: Base fill for excluded region u < 1 on axis background -> BELOW grid and intact axis arrowheads!
+  \begin{pgfonlayer}{axis background}
+    \fill[FigBand] (axis cs:0.90, 6.0e-4) rectangle (axis cs:1.0, 1.25e-2);
+  \end{pgfonlayer}
+  \node[FigNote, fill=FigBand, inner xsep=0.6mm, inner ysep=0.2mm, rotate=90] at (axis cs:0.95, 2.7e-3) {\textbf{Excluded} ($u<1$)};
+  \draw[FigBlack, line width=0.7pt] (axis cs:1.0, 6.0e-4) -- (axis cs:1.0, 1.25e-2);
+
+  % Layer 2: Pure DeviceGray clipped vector hatching (ZERO patterns.meta / ZERO RGB pattern ops!)
+  \input{data/fig6c_hatch100.inc}
+  \input{data/fig6c_hatch300.inc}
+
+  % Layer 3: Band boundaries (solid 1.0 pt for Omega_1=100; dashed 1.0 pt for Omega_2=300)
+  \addplot[FigBlack, line width=1.0pt] table[col sep=comma, x=u, y=d100_plus] {data/fig6c_cq.csv};
+  \addplot[FigBlack, line width=1.0pt] table[col sep=comma, x=u, y=d100_minus] {data/fig6c_cq.csv};
+  \addplot[FigBlack, dashed, line width=1.0pt] table[col sep=comma, x=u, y=d300_plus] {data/fig6c_cq.csv};
+  \addplot[FigBlack, dashed, line width=1.0pt] table[col sep=comma, x=u, y=d300_minus] {data/fig6c_cq.csv};
+
+  % Dash-dot benchmark slice line at u = 13/12
+  \draw[FigBlack, dash pattern=on 5pt off 2pt on 1pt off 2pt, line width=0.9pt] (axis cs:1.0833333, 6.0e-4) -- (axis cs:1.0833333, 1.25e-2);
+
+  % Layer 4: Markers drawn LAST
+  \addplot[only marks, mark=*, mark size=2.0pt, mark options={fill=FigBlack, draw=FigWhite, line width=0.4pt}] coordinates {(1.0, 4.43147e-3)};
+  \addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=FigBlack, draw=FigWhite, line width=0.4pt}] coordinates {(1.0, 1.50551e-3)};
+  \addplot[only marks, mark=*, mark size=2.0pt, mark options={fill=FigBlack, draw=FigWhite, line width=0.4pt}] coordinates {
+    (1.0833333, 2.954314e-3) (1.0833333, 6.647206e-3)
+  };
+  \addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=FigBlack, draw=FigWhite, line width=0.4pt}] coordinates {
+    (1.0833333, 1.003671e-3) (1.0833333, 2.258259e-3)
+  };
+
+  % Crisp white-knockout labels on axis foreground (strictly above all hatch lines!)
+  \begin{pgfonlayer}{axis foreground}
+    \node[FigNote, fill=FigWhite, inner xsep=1.1mm, inner ysep=0.45mm] at (axis cs:1.255, 6.5e-3) {\textbf{$\Omega_1 = 100$} (solid)};
+    \node[FigNote, fill=FigWhite, inner xsep=1.1mm, inner ysep=0.45mm] at (axis cs:1.255, 1.08e-3) {\textbf{$\Omega_2 = 300$} (dashed)};
+    \node[FigNote, fill=FigWhite, inner xsep=1.0mm, inner ysep=0.45mm] at (axis cs:1.285, 2.55e-3) {overlap};
+  \end{pgfonlayer}
+\end{axis}
+
+% ==================== ADJACENT BENCHMARK SLICE AT u = 13/12 (EXACT SAME LOG d_0 SCALE!) ====================
+\begin{axis}[
+  at={(105mm, 8mm)},
+  width=43mm, height=34mm,
+  scale only axis,
+  title={\FigTitle Slice at $u = 13/12$},
+  title style={at={(0.0,1.04)}, anchor=south west, inner sep=0pt},
+  xlabel={\FigLabel Frequency band},
+  xlabel style={yshift=1pt},
+  tick label style={font=\FigTick},
+  ymode=log,
+  xmin=0.0, xmax=3.3,
+  ymin=6.0e-4, ymax=1.25e-2,
+  xtick={0.55, 2.75},
+  xticklabels={$\Omega_1{=}100$, $\Omega_2{=}300$},
+  ytick={1e-3, 3e-3, 1e-2},
+  yticklabels={},
+  axis lines=left,
+  axis line style={line width=0.75pt, draw=FigBlack},
+  tick style={line width=0.65pt, draw=FigBlack},
+  ymajorgrids=true,
+  grid style={line width=0.35pt, draw=FigGrid},
+  clip=true
+]
+  % Exact interval I_100 = [2.954314e-3, 6.647206e-3] at x = 0.55 (solid + filled circles)
+  \draw[FigBlack, line width=1.6pt] (axis cs:0.55, 2.954314e-3) -- (axis cs:0.55, 6.647206e-3);
+  \addplot[only marks, mark=*, mark size=2.1pt, mark options={fill=FigBlack}] coordinates {
+    (0.55, 2.954314e-3) (0.55, 6.647206e-3)
+  };
+  \node[anchor=west, FigNote, fill=FigWhite, inner xsep=0.5mm, inner ysep=0.1mm] at (axis cs:0.75, 6.6472e-3) {$d_+(100)$};
+  \node[anchor=west, FigNote, fill=FigWhite, inner xsep=0.5mm, inner ysep=0.1mm] at (axis cs:0.75, 3.60e-3) {$d_-(100)$};
+
+  % Exact interval I_300 = [1.003671e-3, 2.258259e-3] at x = 2.75 (dashed + filled squares)
+  \draw[FigBlack, dashed, line width=1.4pt] (axis cs:2.75, 1.003671e-3) -- (axis cs:2.75, 2.258259e-3);
+  \addplot[only marks, mark=square*, mark size=2.0pt, mark options={fill=FigBlack}] coordinates {
+    (2.75, 1.003671e-3) (2.75, 2.258259e-3)
+  };
+  \node[anchor=east, FigNote, fill=FigWhite, inner xsep=0.5mm, inner ysep=0.1mm] at (axis cs:2.55, 1.82e-3) {$d_+(300)$};
+  \node[anchor=east, FigNote, fill=FigWhite, inner xsep=0.5mm, inner ysep=0.1mm] at (axis cs:2.55, 1.0037e-3) {$d_-(300)$};
+
+  % Horizontal dotted guide lines across strict disjointness gap [2.258e-3, 2.954e-3] + clean whitespace callout!
+  \draw[FigRule, dotted, line width=0.6pt] (axis cs:0.10, 2.954314e-3) -- (axis cs:3.20, 2.954314e-3);
+  \draw[FigRule, dotted, line width=0.6pt] (axis cs:0.10, 2.258259e-3) -- (axis cs:3.20, 2.258259e-3);
+  \draw[{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]}, line width=0.65pt, draw=FigBlack]
+    (axis cs:1.65, 2.28e-3) -- (axis cs:1.65, 2.92e-3);
+  \draw[-{Stealth[length=1.1mm]}, line width=0.55pt, draw=FigRule]
+    (axis cs:2.45, 4.35e-3) -- (axis cs:1.78, 2.68e-3);
+  \node[anchor=center, FigNote, align=center, fill=FigWhite, inner xsep=0.6mm, inner ysep=0.3mm] at (axis cs:2.55, 5.8e-3) {\textbf{disjoint}\\[-1pt]gap};
+\end{axis}
+
+\end{tikzpicture}
+\end{document}

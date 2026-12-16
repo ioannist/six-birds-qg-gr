@@ -1,0 +1,415 @@
+\begin{thebibliography}{71}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Galley et~al.(2022)Galley, Giacomini, and Selby]{Galley2022_1441}
+Thomas~D. Galley, Flaminia Giacomini, and John~H. Selby.
+\newblock {A no-go theorem on the nature of the gravitational field beyond quantum theory}.
+\newblock \emph{Quantum}, 6:\penalty0 779, 2022.
+\newblock \doi{10.22331/q-2022-08-17-779}.
+
+\bibitem[Ludescher et~al.(2026)Ludescher, Loveridge, Galley, and M{\"u}ller]{Ludescher2026_3201}
+Stefan~L Ludescher, Leon~D Loveridge, Thomas~D Galley, and Markus~P M{\"u}ller.
+\newblock {Gravity-mediated entanglement via infinite-dimensional systems}.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 59\penalty0 (21):\penalty0 215302, 2026.
+\newblock \doi{10.1088/1751-8121/ae65e7}.
+
+\bibitem[Biagio(2026)]{DiBiagio2026_2683}
+Andrea~Di Biagio.
+\newblock {Gravity-induced entanglement is not a theory-independent witness of nonclassicality of the gravitational field}.
+\newblock \emph{Physical Review D}, 114\penalty0 (8):\penalty0 084050, 2026.
+\newblock \doi{10.1103/r8ry-sp35}.
+
+\bibitem[Aziz and Howl(2025)]{Aziz2025_9714}
+Joseph Aziz and Richard Howl.
+\newblock {Classical theories of gravity produce entanglement}.
+\newblock \emph{Nature}, 646\penalty0 (8086):\penalty0 813--817, 2025.
+\newblock \doi{10.1038/s41586-025-09595-7}.
+
+\bibitem[Bose et~al.(2017)Bose, Mazumdar, Morley, Ulbricht, Toro{\v{s}}, Paternostro, Geraci, Barker, Kim, and Milburn]{Bose2017_6050}
+Sougato Bose, Anupam Mazumdar, Gavin~W. Morley, Hendrik Ulbricht, Marko Toro{\v{s}}, Mauro Paternostro, Andrew~A. Geraci, Peter~F. Barker, M.~S. Kim, and Gerard Milburn.
+\newblock {Spin Entanglement Witness for Quantum Gravity}.
+\newblock \emph{Physical Review Letters}, 119\penalty0 (24):\penalty0 240401, 2017.
+\newblock \doi{10.1103/PhysRevLett.119.240401}.
+
+\bibitem[Marletto and Vedral(2017)]{Marletto2017_6036}
+C.~Marletto and V.~Vedral.
+\newblock {Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity}.
+\newblock \emph{Physical Review Letters}, 119\penalty0 (24):\penalty0 240402, 2017.
+\newblock \doi{10.1103/PhysRevLett.119.240402}.
+
+\bibitem[Bose et~al.(2025)Bose, Fuentes, Geraci, Khan, Qvarfort, Rademacher, Rashid, Toro{\v{s}}, Ulbricht, and Wanjura]{Bose2025_9218}
+Sougato Bose, Ivette Fuentes, Andrew~A. Geraci, Saba~Mehsar Khan, Sofia Qvarfort, Markus Rademacher, Muddassar Rashid, Marko Toro{\v{s}}, Hendrik Ulbricht, and Clara~C. Wanjura.
+\newblock {Massive quantum systems as interfaces of quantum mechanics and gravity}.
+\newblock \emph{Reviews of Modern Physics}, 97\penalty0 (1):\penalty0 015003, 2025.
+\newblock \doi{10.1103/RevModPhys.97.015003}.
+
+\bibitem[Oreshkov et~al.(2012)Oreshkov, Costa, and Brukner]{Oreshkov2012_4464}
+Ognyan Oreshkov, Fabio Costa, and {\v{C}}aslav Brukner.
+\newblock {Quantum correlations with no causal order}.
+\newblock \emph{Nature Communications}, 3\penalty0 (1):\penalty0 1092, 2012.
+\newblock \doi{10.1038/ncomms2076}.
+
+\bibitem[Zych et~al.(2019)Zych, Costa, Pikovski, and Brukner]{Zych2019_0248}
+Magdalena Zych, Fabio Costa, Igor Pikovski, and {\v{C}}aslav Brukner.
+\newblock {Bell's theorem for temporal order}.
+\newblock \emph{Nature Communications}, 10\penalty0 (1):\penalty0 3772, 2019.
+\newblock \doi{10.1038/s41467-019-11579-x}.
+
+\bibitem[M{\'o}ller et~al.(2024)M{\'o}ller, Sahdo, and Yokomizo]{Moller2024_0984}
+Nat{\'a}lia~S. M{\'o}ller, Bruna Sahdo, and Nelson Yokomizo.
+\newblock {Gravitational quantum switch on a superposition of spherical shells}.
+\newblock \emph{Quantum}, 8:\penalty0 1248, 2024.
+\newblock \doi{10.22331/q-2024-02-12-1248}.
+
+\bibitem[Oppenheim(2023)]{Oppenheim2023_3116}
+Jonathan Oppenheim.
+\newblock {A Postquantum Theory of Classical Gravity?}
+\newblock \emph{Physical Review X}, 13\penalty0 (4):\penalty0 041040, 2023.
+\newblock \doi{10.1103/physrevx.13.041040}.
+
+\bibitem[Oppenheim et~al.(2023)Oppenheim, Sparaciari, {\v{S}}oda, and Weller-Davies]{Oppenheim2023_1982}
+Jonathan Oppenheim, Carlo Sparaciari, Barbara {\v{S}}oda, and Zachary Weller-Davies.
+\newblock {Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity}.
+\newblock \emph{Nature Communications}, 14\penalty0 (1):\penalty0 7910, 2023.
+\newblock \doi{10.1038/s41467-023-43348-2}.
+
+\bibitem[Fabiano et~al.(2026)Fabiano, Fujita, Matsumura, and Carney]{Fabiano2026_6075}
+Giuseppe Fabiano, Tomohiro Fujita, Akira Matsumura, and Daniel Carney.
+\newblock {Minimal noise in non-quantized gravity}, 2026.
+\newblock arXiv:2603.26075.
+
+\bibitem[Hirotani and Matsumura(2026)]{Hirotani2026_9230}
+Tomoya Hirotani and Akira Matsumura.
+\newblock {Testing classical-quantum gravity with geodesic deviation}.
+\newblock \emph{Physical Review D}, 114\penalty0 (2):\penalty0 026014, 2026.
+\newblock \doi{10.1103/fx1h-97sx}.
+
+\bibitem[Marletto and Vedral(2025)]{Marletto2025_9969}
+Chiara Marletto and Vlatko Vedral.
+\newblock {Classical Gravity Cannot Mediate Entanglement by Local Means}, 2025.
+\newblock arXiv:2510.19969.
+
+\bibitem[Marletto et~al.(2025)Marletto, Oppenheim, Vedral, and Wilson]{Marletto2025_7348}
+Chiara Marletto, Jonathan Oppenheim, Vlatko Vedral, and Elizabeth Wilson.
+\newblock {Classical gravity cannot mediate entanglement}, 2025.
+\newblock arXiv:2511.07348.
+
+\bibitem[Schneider et~al.(2026)Schneider, Huggett, and Linnemann]{Schneider2026_9242}
+Mike~D. Schneider, Nick Huggett, and Niels Linnemann.
+\newblock {A demonstration that classical gravity does not produce entanglement}, 2026.
+\newblock arXiv:2511.19242.
+
+\bibitem[Sienicki and Sienicki(2025)]{Sienicki2025_0717}
+Miko{\l}aj Sienicki and Krzysztof Sienicki.
+\newblock {Comment on Classical-Gravity--Quantum-Matter Claims About Gravity-Mediated Entanglement}, 2025.
+\newblock arXiv:2511.20717.
+
+\bibitem[Christopher and Shankaranarayanan(2025)]{Christopher2025_4300}
+P.~George Christopher and S.~Shankaranarayanan.
+\newblock {Beyond entanglement: Diagnosing quantum mediator dynamics in gravitationally mediated experiments}.
+\newblock \emph{Physical Review D}, 112\penalty0 (8):\penalty0 L081502, 2025.
+\newblock \doi{10.1103/njws-rs11}.
+
+\bibitem[Wechs et~al.(2021)Wechs, Dourdent, Abbott, and Branciard]{Wechs2021_8796}
+Julian Wechs, Hippolyte Dourdent, Alastair~A. Abbott, and Cyril Branciard.
+\newblock {Quantum Circuits with Classical Versus Quantum Control of Causal Order}.
+\newblock \emph{PRX Quantum}, 2\penalty0 (3):\penalty0 030335, 2021.
+\newblock \doi{10.1103/PRXQuantum.2.030335}.
+
+\bibitem[Rozema et~al.(2024)Rozema, Str{\"o}mberg, Cao, Guo, Liu, and Walther]{Rozema2024_0767}
+Lee~A. Rozema, Teodor Str{\"o}mberg, Huan Cao, Yu~Guo, Bi-Heng Liu, and Philip Walther.
+\newblock {Experimental aspects of indefinite causal order in quantum mechanics}.
+\newblock \emph{Nature Reviews Physics}, 6\penalty0 (8):\penalty0 483--499, 2024.
+\newblock \doi{10.1038/s42254-024-00739-8}.
+
+\bibitem[Layton et~al.(2023)Layton, Oppenheim, Russo, and Weller-Davies]{Layton2023_2557}
+Isaac Layton, Jonathan Oppenheim, Andrea Russo, and Zachary Weller-Davies.
+\newblock {The weak field limit of quantum matter back-reacting on classical spacetime}.
+\newblock \emph{Journal of High Energy Physics}, 2023\penalty0 (8):\penalty0 163, 2023.
+\newblock \doi{10.1007/JHEP08(2023)163}.
+
+\bibitem[Angeli et~al.(2026)Angeli, Donadi, Bartolomeo, Gaona-Reyes, Vinante, and Bassi]{Angeli2026_3030}
+Oliviero Angeli, Sandro Donadi, Giovanni~Di Bartolomeo, Jos{\'e}~Luis Gaona-Reyes, Andrea Vinante, and Angelo Bassi.
+\newblock {Probing the Quantum Nature of Gravity through Classical Diffusion}, 2026.
+\newblock arXiv:2501.13030.
+
+\bibitem[Castro-Ruiz et~al.(2020)Castro-Ruiz, Giacomini, Belenchia, and Brukner]{CastroRuiz2020_0165}
+Esteban Castro-Ruiz, Flaminia Giacomini, Alessio Belenchia, and {\v{C}}aslav Brukner.
+\newblock {Quantum clocks and the temporal localisability of events in the presence of gravitating quantum systems}.
+\newblock \emph{Nature Communications}, 11\penalty0 (1):\penalty0 2672, 2020.
+\newblock \doi{10.1038/s41467-020-16013-1}.
+
+\bibitem[de~la Hamette et~al.(2025)de~la Hamette, Kabel, Christodoulou, and Brukner]{delaHamette2025_5685}
+Anne-Catherine de~la Hamette, Viktoria Kabel, Marios Christodoulou, and {\v{C}}aslav Brukner.
+\newblock {Indefinite Causal Order and Quantum Coordinates}.
+\newblock \emph{Physical Review Letters}, 135\penalty0 (14):\penalty0 141402, 2025.
+\newblock \doi{10.1103/bnkn-4p3f}.
+
+\bibitem[Harlow(2017)]{Harlow2017_3901}
+Daniel Harlow.
+\newblock {The Ryu--Takayanagi Formula from Quantum Error Correction}.
+\newblock \emph{Communications in Mathematical Physics}, 354\penalty0 (3):\penalty0 865--912, 2017.
+\newblock \doi{10.1007/s00220-017-2904-z}.
+
+\bibitem[Matsumura(2022{\natexlab{a}})]{Matsumura2022_9369}
+Akira Matsumura.
+\newblock {Path-entangling evolution and quantum gravitational interaction}.
+\newblock \emph{Physical Review A}, 105\penalty0 (4):\penalty0 042425, 2022{\natexlab{a}}.
+\newblock \doi{10.1103/PhysRevA.105.042425}.
+
+\bibitem[Jacobson(2016)]{Jacobson2016_4753}
+Ted Jacobson.
+\newblock {Entanglement Equilibrium and the Einstein Equation}.
+\newblock \emph{Physical Review Letters}, 116\penalty0 (20):\penalty0 201101, 2016.
+\newblock \doi{10.1103/PhysRevLett.116.201101}.
+
+\bibitem[Lemos(1996)]{Lemos1996}
+Nivaldo~A. Lemos.
+\newblock {Radiation-dominated quantum Friedmann models}.
+\newblock \emph{Journal of Mathematical Physics}, 37\penalty0 (3):\penalty0 1449--1460, 1996.
+\newblock \doi{10.1063/1.531443}.
+
+\bibitem[Tsiokos(2026{\natexlab{a}})]{Tsiokos2026Emergence}
+Ioannis Tsiokos.
+\newblock {Six Birds: Foundations of Emergence Calculus}.
+\newblock Zenodo preprint, 2026{\natexlab{a}}.
+
+\bibitem[Tsiokos(2026{\natexlab{b}})]{Tsiokos2026WhyMath}
+Ioannis Tsiokos.
+\newblock {Why Mathematics Even Works (Version 2)}.
+\newblock Zenodo preprint, Version 2 (October 6, 2026), 2026{\natexlab{b}}.
+
+\bibitem[Tsiokos(2026{\natexlab{c}})]{Tsiokos2026Leverage}
+Ioannis Tsiokos.
+\newblock {Building What a Proof Needs: A Method for Constructing Leverage Layers}.
+\newblock Zenodo preprint v1.0 (October 2, 2026), 2026{\natexlab{c}}.
+
+\bibitem[Ried et~al.(2015)Ried, Agnew, Vermeyden, Janzing, Spekkens, and Resch]{Ried2015_5036}
+Katja Ried, Megan Agnew, Lydia Vermeyden, Dominik Janzing, Robert~W. Spekkens, and Kevin~J. Resch.
+\newblock {A quantum advantage for inferring causal structure}.
+\newblock \emph{Nature Physics}, 11\penalty0 (5):\penalty0 414--420, 2015.
+\newblock \doi{10.1038/nphys3266}.
+
+\bibitem[Allen et~al.(2017)Allen, Barrett, Horsman, Lee, and Spekkens]{Allen2017_9487}
+John-Mark~A. Allen, Jonathan Barrett, Dominic~C. Horsman, Ciar{\'a}n~M. Lee, and Robert~W. Spekkens.
+\newblock {Quantum Common Causes and Quantum Causal Models}.
+\newblock \emph{Physical Review X}, 7\penalty0 (3):\penalty0 031021, 2017.
+\newblock \doi{10.1103/PhysRevX.7.031021}.
+
+\bibitem[Barrett et~al.(2019)Barrett, Lorenz, and Oreshkov]{Barrett2019_0726}
+Jonathan Barrett, Robin Lorenz, and Ognyan Oreshkov.
+\newblock {Quantum Causal Models}, 2019.
+\newblock arXiv:1906.10726.
+
+\bibitem[Struyve(2026)]{Struyve2026_0991}
+Ward Struyve.
+\newblock {Absence of gravitationally induced entanglement in certain semi-classical theories of gravity}.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 59\penalty0 (18):\penalty0 185302, 2026.
+\newblock \doi{10.1088/1751-8121/ae5eb4}.
+
+\bibitem[Lin and Mondal(2026)]{Lin2026_3584}
+Feng-Li Lin and Sayid Mondal.
+\newblock {Can Newtonian gravity produce quantum entanglement?}
+\newblock \emph{Physical Review D}, 113\penalty0 (6):\penalty0 L061901, 2026.
+\newblock \doi{10.1103/fv38-kgkb}.
+
+\bibitem[Di{\'o}si(2026)]{Diosi2026_0852}
+Lajos Di{\'o}si.
+\newblock {No, classical gravity does not entangle quantized matter fields}, 2026.
+\newblock arXiv:2511.00852.
+
+\bibitem[Tang et~al.(2026)Tang, Yang, Xue, Yu, Han, Kan, and Liu]{Tang2026_3675}
+Ziqian Tang, Chen Yang, Hanyu Xue, Haochen Yu, Zizhao Han, Zikuan Kan, and Yulong Liu.
+\newblock {Matter-Mediated Entanglement by Classical Gravity under Realistic Matter Dynamics}, 2026.
+\newblock arXiv:2512.13675.
+
+\bibitem[Vidal and Iyer(2026)]{TibauVidal2026_3429}
+Nicetu~Tibau Vidal and Aditya~Varna Iyer.
+\newblock {Matter-Field Exchange Generates Entanglement, Not Classical Gravity}, 2026.
+\newblock arXiv:2607.03429.
+
+\bibitem[Kafri et~al.(2014)Kafri, Taylor, and Milburn]{Kafri2014_0946}
+D~Kafri, J~M Taylor, and G~J Milburn.
+\newblock {A classical channel model for gravitational decoherence}.
+\newblock \emph{New Journal of Physics}, 16\penalty0 (6):\penalty0 065020, 2014.
+\newblock \doi{10.1088/1367-2630/16/6/065020}.
+
+\bibitem[Tilloy and Di{\'o}si(2016)]{Tilloy2016_8705}
+Antoine Tilloy and Lajos Di{\'o}si.
+\newblock {Sourcing semiclassical gravity from spontaneously localized quantum matter}.
+\newblock \emph{Physical Review D}, 93\penalty0 (2):\penalty0 024026, 2016.
+\newblock \doi{10.1103/PhysRevD.93.024026}.
+
+\bibitem[Blackwell(1953)]{Blackwell1953}
+David Blackwell.
+\newblock {Equivalent Comparisons of Experiments}.
+\newblock \emph{The Annals of Mathematical Statistics}, 24\penalty0 (2):\penalty0 265--272, 1953.
+\newblock \doi{10.1214/aoms/1177729032}.
+
+\bibitem[LeCam(1973)]{LeCam1973}
+L.~LeCam.
+\newblock {Convergence of Estimates Under Dimensionality Restrictions}.
+\newblock \emph{The Annals of Statistics}, 1\penalty0 (1):\penalty0 38--53, 1973.
+\newblock \doi{10.1214/aos/1193342380}.
+
+\bibitem[Ara{\'u}jo et~al.(2015)Ara{\'u}jo, Branciard, Costa, Feix, Giarmatzi, and Brukner]{Araujo2015_3776}
+Mateus Ara{\'u}jo, Cyril Branciard, Fabio Costa, Adrien Feix, Christina Giarmatzi, and {\v{C}}aslav Brukner.
+\newblock {Witnessing causal nonseparability}.
+\newblock \emph{New Journal of Physics}, 17\penalty0 (10):\penalty0 102001, 2015.
+\newblock \doi{10.1088/1367-2630/17/10/102001}.
+
+\bibitem[Branciard(2016)]{Branciard2016_0043}
+Cyril Branciard.
+\newblock {Witnesses of causal nonseparability: an introduction and a few case studies}.
+\newblock \emph{Scientific Reports}, 6\penalty0 (1):\penalty0 26018, 2016.
+\newblock \doi{10.1038/srep26018}.
+
+\bibitem[Rubino et~al.(2017)Rubino, Rozema, Feix, Ara{\'u}jo, Zeuner, Procopio, Brukner, and Walther]{Rubino2017_1683}
+Giulia Rubino, Lee~A. Rozema, Adrien Feix, Mateus Ara{\'u}jo, Jonas~M. Zeuner, Lorenzo~M. Procopio, {\v{C}}aslav Brukner, and Philip Walther.
+\newblock {Experimental verification of an indefinite causal order}.
+\newblock \emph{Science Advances}, 3\penalty0 (3):\penalty0 e1602589, 2017.
+\newblock \doi{10.1126/sciadv.1602589}.
+
+\bibitem[Costa and Shrapnel(2016)]{Costa2016_7106}
+Fabio Costa and Sally Shrapnel.
+\newblock {Quantum causal modelling}.
+\newblock \emph{New Journal of Physics}, 18\penalty0 (6):\penalty0 063032, 2016.
+\newblock \doi{10.1088/1367-2630/18/6/063032}.
+
+\bibitem[Oreshkov(2019)]{Oreshkov2019_7594}
+Ognyan Oreshkov.
+\newblock {Time-delocalized quantum subsystems and operations: on the existence of processes with indefinite causal structure in quantum mechanics}.
+\newblock \emph{Quantum}, 3:\penalty0 206, 2019.
+\newblock \doi{10.22331/q-2019-12-02-206}.
+
+\bibitem[Paunkovi{\'c} and Vojinovi{\'c}(2020)]{Paunkovic2020_9682}
+Nikola Paunkovi{\'c} and Marko Vojinovi{\'c}.
+\newblock {Causal orders, quantum circuits and spacetime: distinguishing between definite and superposed causal orders}.
+\newblock \emph{Quantum}, 4:\penalty0 275, 2020.
+\newblock \doi{10.22331/q-2020-05-28-275}.
+
+\bibitem[Almheiri et~al.(2015)Almheiri, Dong, and Harlow]{Almheiri2015_7041}
+Ahmed Almheiri, Xi~Dong, and Daniel Harlow.
+\newblock {Bulk locality and quantum error correction in AdS/CFT}.
+\newblock \emph{Journal of High Energy Physics}, 2015\penalty0 (4):\penalty0 163, 2015.
+\newblock \doi{10.1007/JHEP04(2015)163}.
+
+\bibitem[Hayden et~al.(2016)Hayden, Nezami, Qi, Thomas, Walter, and Yang]{Hayden2016_1694}
+Patrick Hayden, Sepehr Nezami, Xiao-Liang Qi, Nathaniel Thomas, Michael Walter, and Zhao Yang.
+\newblock {Holographic duality from random tensor networks}.
+\newblock \emph{Journal of High Energy Physics}, 2016\penalty0 (11):\penalty0 9, 2016.
+\newblock \doi{10.1007/JHEP11(2016)009}.
+
+\bibitem[Matsumura(2022{\natexlab{b}})]{Matsumura2022_0324}
+Akira Matsumura.
+\newblock {Role of matter coherence in entanglement due to gravity}.
+\newblock \emph{Quantum}, 6:\penalty0 832, 2022{\natexlab{b}}.
+\newblock \doi{10.22331/q-2022-10-11-832}.
+
+\bibitem[Ollivier et~al.(2004)Ollivier, Poulin, and Zurek]{Ollivier2004_7229}
+Harold Ollivier, David Poulin, and Wojciech~H. Zurek.
+\newblock {Objective Properties from Subjective Quantum States: Environment as a Witness}.
+\newblock \emph{Physical Review Letters}, 93\penalty0 (22):\penalty0 220401, 2004.
+\newblock \doi{10.1103/PhysRevLett.93.220401}.
+
+\bibitem[Horodecki et~al.(2015)Horodecki, Korbicz, and Horodecki]{Horodecki2015_6588}
+R.~Horodecki, J.~K. Korbicz, and P.~Horodecki.
+\newblock {Quantum origins of objectivity}.
+\newblock \emph{Physical Review A}, 91\penalty0 (3):\penalty0 032122, 2015.
+\newblock \doi{10.1103/PhysRevA.91.032122}.
+
+\bibitem[Tsiokos(2026{\natexlab{d}})]{Tsiokos2026VerifiedXIV}
+Ioannis Tsiokos.
+\newblock {Six Birds Verified XIV: Objectivity Without Finality}.
+\newblock Zenodo preprint, 2026{\natexlab{d}}.
+
+\bibitem[Tsiokos(2026{\natexlab{e}})]{Tsiokos2026FoundationsVIII}
+Ioannis Tsiokos.
+\newblock {Six Birds Foundations VIII: A Typed Calculus of Coarse-Graining}.
+\newblock Zenodo preprint, 2026{\natexlab{e}}.
+
+\bibitem[Hardy(2001)]{Hardy2001_1012}
+Lucien Hardy.
+\newblock {Quantum Theory From Five Reasonable Axioms}, 2001.
+\newblock arXiv:quant-ph/0101012.
+
+\bibitem[Chiribella et~al.(2011)Chiribella, D'Ariano, and Perinotti]{Chiribella2011_6451}
+Giulio Chiribella, Giacomo~Mauro D'Ariano, and Paolo Perinotti.
+\newblock {Informational derivation of quantum theory}.
+\newblock \emph{Physical Review A}, 84\penalty0 (1):\penalty0 012311, 2011.
+\newblock \doi{10.1103/PhysRevA.84.012311}.
+
+\bibitem[Hardy(2016)]{Hardy2016_6940}
+Lucien Hardy.
+\newblock {Operational General Relativity: Possibilistic, Probabilistic, and Quantum}, 2016.
+\newblock arXiv:1608.06940.
+
+\bibitem[Hotta et~al.(2026)Hotta, Murk, and Terno]{Hotta2026_5291}
+Masahiro Hotta, Sebastian Murk, and Daniel~R. Terno.
+\newblock {Classical-quantum gravity as quantum gravity in disguise}, 2026.
+\newblock arXiv:2506.15291.
+
+\bibitem[Hawking et~al.(1976)Hawking, King, and McCarthy]{HKM1976}
+S.~W. Hawking, A.~R. King, and P.~J. McCarthy.
+\newblock {A new topology for curved space--time which incorporates the causal, differential, and conformal structures}.
+\newblock \emph{Journal of Mathematical Physics}, 17\penalty0 (2):\penalty0 174--181, 1976.
+\newblock \doi{10.1063/1.522874}.
+
+\bibitem[Malament(1977)]{Malament1977}
+David~B. Malament.
+\newblock {The class of continuous timelike curves determines the topology of spacetime}.
+\newblock \emph{Journal of Mathematical Physics}, 18\penalty0 (7):\penalty0 1399--1404, 1977.
+\newblock \doi{10.1063/1.523436}.
+
+\bibitem[Benincasa and Dowker(2010)]{Benincasa2010_2725}
+Dionigi M.~T. Benincasa and Fay Dowker.
+\newblock {Scalar Curvature of a Causal Set}.
+\newblock \emph{Physical Review Letters}, 104\penalty0 (18):\penalty0 181301, 2010.
+\newblock \doi{10.1103/PhysRevLett.104.181301}.
+
+\bibitem[Dirac(1958)]{Dirac1958}
+Paul Adrien~Maurice Dirac.
+\newblock {The theory of gravitation in Hamiltonian form}.
+\newblock \emph{Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences}, 246\penalty0 (1246):\penalty0 333--343, 1958.
+\newblock \doi{10.1098/rspa.1958.0142}.
+
+\bibitem[Teitelboim(1973)]{Teitelboim1973}
+Claudio Teitelboim.
+\newblock {How commutators of constraints reflect the spacetime structure}.
+\newblock \emph{Annals of Physics}, 79\penalty0 (2):\penalty0 542--557, 1973.
+\newblock \doi{10.1016/0003-4916(73)90096-1}.
+
+\bibitem[Hojman et~al.(1976)Hojman, Kucha{\v{r}}, and Teitelboim]{HKT1976}
+Sergio~A Hojman, Karel Kucha{\v{r}}, and Claudio Teitelboim.
+\newblock {Geometrodynamics regained}.
+\newblock \emph{Annals of Physics}, 96\penalty0 (1):\penalty0 88--135, 1976.
+\newblock \doi{10.1016/0003-4916(76)90112-3}.
+
+\bibitem[Oppenheim and Weller-Davies(2022)]{Oppenheim2022_5112}
+Jonathan Oppenheim and Zachary Weller-Davies.
+\newblock {The constraints of post-quantum classical gravity}.
+\newblock \emph{Journal of High Energy Physics}, 2022\penalty0 (2):\penalty0 80, 2022.
+\newblock \doi{10.1007/JHEP02(2022)080}.
+
+\bibitem[Casini et~al.(2016)Casini, Galante, and Myers]{Casini2016_0528}
+Horacio Casini, Dami{\'a}n~A. Galante, and Robert~C. Myers.
+\newblock {Comments on Jacobson's ``entanglement equilibrium and the Einstein equation''}.
+\newblock \emph{Journal of High Energy Physics}, 2016\penalty0 (3):\penalty0 194, 2016.
+\newblock \doi{10.1007/JHEP03(2016)194}.
+
+\bibitem[Speranza(2016)]{Speranza2016_1380}
+Antony~J. Speranza.
+\newblock {Entanglement entropy of excited states in conformal perturbation theory and the Einstein equation}.
+\newblock \emph{Journal of High Energy Physics}, 2016\penalty0 (4):\penalty0 1--40, 2016.
+\newblock \doi{10.1007/JHEP04(2016)105}.
+
+\bibitem[Tooby-Smith(2024)]{ToobySmith2024_7667}
+Joseph Tooby-Smith.
+\newblock {Formalization of physics index notation in Lean 4}, 2024.
+\newblock arXiv:2411.07667.
+
+\end{thebibliography}

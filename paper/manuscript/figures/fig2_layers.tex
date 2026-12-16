@@ -1,0 +1,142 @@
+\documentclass[tikz,border=1.5mm]{standalone}
+\input{fig_style}
+
+\begin{document}
+% Native canvas: 161.0 mm (+ 3 mm border = 164.0 mm = 464.9 pt <= 468 pt -> 100% print scale!)
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+% Column x-spans (4 columns + three 2.5 mm gutters = 37.5 + 2.5 + 39.5 + 2.5 + 38.0 + 2.5 + 38.5 = 161.0 mm):
+% Col 1: [0, 37.5]     center 18.75
+% Col 2: [40.0, 79.5]  center 59.75
+% Col 3: [82.0, 120.0] center 101.00
+% Col 4: [122.5, 161.0] center 141.75
+
+% Common styles for Q (circle) and G (square) readout nodes
+\tikzset{
+  qcirc/.style={circle, draw=FigBlack, line width=0.8pt, fill=FigWhite, minimum size=6.2mm, inner sep=0.5pt, FigNote},
+  gsq/.style={rectangle, draw=FigBlack, line width=0.8pt, fill=FigLight, minimum size=5.8mm, inner sep=0.5pt, FigNote},
+  lnode/.style={rectangle, rounded corners=1mm, draw=FigBlack, line width=0.9pt, fill=FigPaper, minimum width=9.6mm, minimum height=5.5mm, inner sep=1pt, FigNote},
+  znode/.style={rectangle, rounded corners=0.8mm, draw=FigRule, line width=0.7pt, fill=FigPaper, minimum width=5.6mm, minimum height=5.2mm, inner sep=1pt, FigNote}
+}
+
+% ==================== COLUMN 1: ONE-SIDED SHADOW ====================
+\draw[figFrame, fill=FigWhite] (0, 10) rectangle (37.5, 83);
+\node[FigHead, align=center] at (18.75, 78.2) {1. One-sided shadow};
+\node[FigNote, text=FigMuted] at (18.75, 73.2) {$\mathsf{Shadow}_Q$ or $\mathsf{Shadow}_G$};
+
+% Top chain: Shadow_Q: Z -> O_Q -> O_G
+\node[FigNote, anchor=west] at (2.0, 66.0) {$\mathsf{Shadow}_Q$:};
+\node[znode] (z1a) at (6.0, 58.8) {$Z$};
+\node[qcirc] (q1a) at (18.75, 58.8) {$O_Q$};
+\node[gsq]   (g1a) at (31.5, 58.8) {$O_G$};
+\draw[figThinArrow] (z1a) -- node[above=1pt, FigNote]{$q_Q$} (q1a);
+\draw[figThinArrow] (q1a) -- node[above=1pt, FigNote]{$f$} (g1a);
+
+% Bottom chain: Shadow_G: Z -> O_G -> O_Q
+\node[FigNote, anchor=west] at (2.0, 48.0) {$\mathsf{Shadow}_G$:};
+\node[znode] (z1b) at (6.0, 40.8) {$Z$};
+\node[gsq]   (g1b) at (18.75, 40.8) {$O_G$};
+\node[qcirc] (q1b) at (31.5, 40.8) {$O_Q$};
+\draw[figThinArrow] (z1b) -- node[above=1pt, FigNote]{$q_G$} (g1b);
+\draw[figThinArrow] (g1b) -- node[above=1pt, FigNote]{$g$} (q1b);
+
+\draw[FigGrid, line width=0.5pt] (2.5, 32.2) -- (35.0, 32.2);
+\node[FigNote, text width=34mm, align=center] at (18.75, 21.0) {%
+  Current \& future pairs\\
+  factor on reached image\\
+  (+ lawful package)
+};
+
+% ==================== COLUMN 2: STRICT JOIN ====================
+\draw[figFrame, fill=FigWhite, draw=FigBlack, line width=0.95pt] (40.0, 10) rectangle (79.5, 83);
+\node[FigHead, align=center] at (59.75, 78.2) {2. Strict join};
+\node[FigNote, text=FigMuted] at (59.75, 73.2) {$\mathsf{Join}$};
+
+% Clean refinement diagram: L at top, projections from straight bottom edge of L down to O_Q and O_G; NO ambiguous dashed bar!
+\node[lnode] (L2) at (53.8, 63.8) {$L$};
+\node[qcirc] (Q2) at (46.3, 49.8) {$O_Q$};
+\node[gsq]   (G2) at (61.3, 49.8) {$O_G$};
+\node[znode] (Z2) at (53.8, 37.2) {$Z$};
+\node[rectangle, rounded corners=1mm, draw=FigBlack, line width=0.85pt, fill=FigLight, inner sep=1.4pt, FigNote] (Wobs) at (73.5, 63.8) {$w_{\mathrm{obs}}$};
+
+% Maps from Z upward to O_Q, O_G, L, and paid w_obs track on right
+\draw[figThinArrow] ($(Z2.north)+(-1.4,0)$) -- node[left=1.5pt, FigNote]{$q_Q$} (Q2.south);
+\draw[figThinArrow] ($(Z2.north)+(1.4,0)$) -- node[right=1.5pt, FigNote]{$q_G$} (G2.south);
+% Exact straight-edge attachment on L2.south (zero rounded-corner gap!)
+\draw[figThinArrow, dash pattern=on 3pt off 2pt] ($(L2.south)+(-2.2,0)$) -- (Q2.north);
+\draw[figThinArrow, dash pattern=on 3pt off 2pt] ($(L2.south)+(2.2,0)$) -- (G2.north);
+\draw[figArrow, rounded corners=1.5mm] (Z2.east) -- (73.5, 37.2) -- node[left=1.2pt, pos=0.48, FigNote]{paid} (Wobs.south);
+\draw[figThinArrow, rounded corners=1.5mm] (Z2.west) -- (41.6, 37.2) -- (41.6, 63.8) -- (L2.west);
+
+\draw[FigGrid, line width=0.5pt] (42.5, 32.2) -- (77.0, 32.2);
+\node[FigNote, text width=36.5mm, align=center] at (59.75, 21.0) {%
+  Neither factors through\\
+  the other; $w_{\mathrm{obs}}$ beyond\\
+  $(q_Q,q_G)$, $q_{\mathrm{cmp}}$, \& $q_{\mathrm{sch}}$
+};
+
+% ==================== COLUMN 3: FORECLOSURE ====================
+\draw[figFrame, fill=FigWhite] (82.0, 10) rectangle (120.0, 83);
+\node[FigHead, align=center] at (101.0, 78.2) {3. Foreclosure};
+% Compact centered badge with generous side whitespace (zero border touch!)
+\node[rectangle, rounded corners=0.8mm, draw=FigRule, fill=FigLight, inner xsep=2.2mm, inner ysep=0.6mm, FigNote] at (101.0, 72.4) {\textbf{Row predicate}};
+
+% Upper miniature network: direct matter-matter edge A -- B
+\node[FigNote, anchor=west] at (84.0, 64.2) {Direct row:};
+\node[circle, draw=FigBlack, fill=FigWhite, line width=0.8pt, minimum size=5.6mm, inner sep=0pt, FigNote] (A3u) at (90.5, 56.5) {$A$};
+\node[circle, draw=FigBlack, fill=FigWhite, line width=0.8pt, minimum size=5.6mm, inner sep=0pt, FigNote] (B3u) at (111.5, 56.5) {$B$};
+\draw[line width=1.2pt, draw=FigBlack] (A3u) -- node[above=1pt, FigNote]{direct} (B3u);
+
+% Lower miniature network: larger mediator M icon with clear diagonal bar + intact M letter
+\node[FigNote, anchor=west] at (84.0, 47.8) {Mediated family:};
+\node[circle, draw=FigRule, fill=FigWhite, line width=0.7pt, minimum size=5.4mm, inner sep=0pt, FigNote, text=FigRule] (A3d) at (87.8, 39.8) {$A$};
+\node[rectangle, draw=FigBlack, fill=FigPaper, line width=0.8pt, minimum size=6.6mm, inner sep=0pt, FigNote] (M3) at (101.0, 39.8) {$M$};
+\node[circle, draw=FigRule, fill=FigWhite, line width=0.7pt, minimum size=5.4mm, inner sep=0pt, FigNote, text=FigRule] (B3d) at (114.2, 39.8) {$B$};
+\draw[FigRule, line width=0.7pt, dashed] (A3d) -- (M3) -- (B3d);
+% Clean corner-to-corner bar + crisp white halo behind M so letter stays 100% legible in 1-bit photocopy!
+\draw[FigBlack, line width=1.05pt] ($(M3.south west)+(-1.1,-1.1)$) -- ($(M3.north east)+(1.1,1.1)$);
+\node[FigNote, fill=FigPaper, inner sep=0.5pt] at (101.0, 39.8) {$M$};
+
+\draw[FigGrid, line width=0.5pt] (84.5, 32.2) -- (117.5, 32.2);
+\node[FigNote, text width=35.5mm, align=center] at (101.0, 21.0) {%
+  No lawful row-compatible\\
+  mediated refinement\\
+  within $\mathsf{Hor}=32{,}768$
+};
+
+% ==================== COLUMN 4: UNCLASSIFIED RESIDUAL ====================
+\draw[figFrame, dashed, line width=0.9pt, draw=FigBlack, fill=FigPaper] (122.5, 10) rectangle (161.0, 83);
+\node[FigHead, align=center] at (141.75, 78.2) {4. Unclassified residual};
+\node[FigNote, text=FigMuted] at (141.75, 73.2) {Non-direct row; fits none};
+
+% Stacked Case (4a): Restricted preparation (concrete construction)
+\node[FigNote, anchor=west] at (124.5, 66.4) {\textbf{(4a) Restricted prep.}};
+\node[rectangle, draw=FigBlack, fill=FigWhite, line width=0.75pt, minimum size=4.6mm, inner sep=0pt, FigNote] (D4a) at (127.8, 58.6) {$\times$};
+\node[FigNote, anchor=west, text width=27.5mm, align=left] at (131.2, 58.6) {Fixed mediator\\blocks dephasing};
+\node[FigNote, anchor=west, text=FigRule] at (124.5, 49.8) {Neither shadow $\cdot$ No join};
+
+% Clean thin horizontal separator
+\draw[FigGrid, line width=0.6pt] (125.0, 45.2) -- (158.5, 45.2);
+
+% Stacked Case (4b): Certificate absent (explicit conditional status!)
+\node[FigNote, anchor=west] at (124.5, 40.4) {\textbf{(4b) No cert.\ (cond.)}};
+\node[qcirc, minimum size=5.0mm] (Q4b) at (128.2, 32.2) {$O_Q$};
+\node[gsq, minimum size=4.6mm]   (G4b) at (136.6, 32.2) {$O_G$};
+\node[rectangle, dashed, draw=FigBlack, fill=FigWhite, inner xsep=1.2mm, inner ysep=0.7mm, FigNote] (C4b) at (150.2, 32.2) {$\times$ cert.};
+\node[FigNote, text width=35.5mm, align=center] at (141.75, 19.6) {%
+  Opposite splits;\\
+  conditional residual\\
+  if no join certificate
+};
+
+% ==================== SHARED BASELINE + KEY ====================
+\draw[figFrame, fill=FigLight, draw=FigBlack, line width=0.8pt] (0, 0) rectangle (161.0, 7.4);
+\node[FigLabel] at (80.5, 3.7) {%
+  \textbf{Shared operational state space $Z$}\hspace{4.5mm}%
+  \tikz[baseline=-0.5ex]\node[qcirc, minimum size=3.6mm, inner sep=0pt]{}; Quantum $O_Q$\hspace{3mm}%
+  \tikz[baseline=-0.5ex]\node[gsq, minimum size=3.4mm, inner sep=0pt]{}; Gravity $O_G$\hspace{3mm}%
+  \textsf{No shadows $\not\Rightarrow$ strict join}
+};
+
+\end{tikzpicture}
+\end{document}

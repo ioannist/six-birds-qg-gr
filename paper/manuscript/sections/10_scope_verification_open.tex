@@ -1,0 +1,51 @@
+\section{Conclusions, Scope, Verification, Open Problems, and Availability}\label{sec:scope_open}
+
+\paragraph{Physical conclusions.}
+Three main conclusions follow from the machine-checked framework:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Passive four-sensor underdetermination:} Across all $1{,}215$ symbolic rows, passive force, entanglement, temporal-Bell, and strain-noise records decide zero rows and force worst-case record-only join-decision error $\ge 1/2$ on every row. Even excluding both one-sided shadows leaves a locked-mediator twin unclassified on its mediated row.
+  \item \emph{Sufficient active separation:} On our crossed-apparatus pair under base signal enclosure, a succeeded near-zero real-coherence control outcome (balanced populations, judged by outcomes alone) separates the pair, while apparatus-covering disjoint readout intervals on exact matched opposite-parent pairs rule out both shadows.
+  \item \emph{Transfer and calibrated targets:} Orientation-sensitive frame-transfer laws and two Cartesian-decoupled prospective benchmark blocks (covering BMV entanglement, temporal CHSH visibility, buffered clocks, and two-frequency strain noise) map concrete pre-experimental targets, with zero laboratory data taken.
+\end{enumerate}
+We close by recording the exact empirical, mathematical, verification, and release boundaries of this study.
+
+\subsection{Empirical boundary, open graph reachability, and withheld schedule}\label{subsec:scope_open_problems}
+
+Three boundaries stand outside the proved results of \crefrange{sec:underdetermination}{sec:foundations_s01} and \cref{app:stages03_formal}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Unsettled empirical status:} No laboratory data were taken or analyzed, none of the $1{,}215$ passive symbolic rows is decided (\cref{thm:s4_dual_admission}), and every benchmark in \cref{sec:calibrated_regions} is a pre-experimental design rather than an empirical constraint.
+  On the crossed-apparatus pair, \cref{cor:calibrated_alpha} achieves worst-case join-decision error $\le \alpha$ for every calibrated rate $\alpha \in [0, 1]$ (strictly beating the passive floor $1/2$ whenever $\alpha < 1/2$, without claiming uniqueness or necessity), while certifying $\alpha < 1/2$ and validating provenance metadata (\cref{sec:calibrated_regions}) remain laboratory obligations.
+  % gloss: unrestricted symmetric-move reachability
+  \item \emph{Open graph-reachability problem (\cref{prop:graph_reachability}):} Unrestricted symmetric-move reachability on the $19$ pinned capacitated terminal-cut graph pairs remains open.
+  Across $57$ bounded decision runs, depth-$0$ checks gave $19$ bounded separations (caps: $13$ vertices, $14$ edges), whereas all $38$ positive-depth runs ($19$ at depth~$1$, $19$ at depth~$2$) remain unresolved.
+  The $4{,}314/4{,}314$ cut-polynomial splits (\cref{prop:cut_poly}) are presentation-sensitive diagnostics and do not settle unrestricted reachability.
+  \item \emph{Withheld unbuffered clock schedule (\cref{prop:s4_buffered_clock}):} An earlier unbuffered Newtonian schedule triggered prematurely when the source was off ($t_{\mathrm{off}}^{\mathrm{unbuf}} \in (-5/8, 0)$) and remains withheld; shared helper modules confer zero acceptance on it.
+\end{enumerate}
+
+\subsection{Formal verification and build boundaries}\label{subsec:scope_verification}
+
+Our mechanization uses Lean~4.28.0~\citep{ToobySmith2024_7667}.
+Every tagged Lean theorem compiles with zero unfinished proofs under Lean's three standard logical axioms (propositional extensionality, choice, and quotient soundness).
+These span $112$ isolated strict modules (\gtag{S}), grouped baseline checks across $139$ model-relative reconciled obligations (\gtag{B}, \gtag{R}), and three unbadged auxiliary diagnostics.
+Importing the entire baseline into one environment encounters documented engineering limits: one duplicate default-instance collision (bypassed by four-group inspection over all $5{,}923$ referenced baseline declarations), one strict-warning failure, one default-stack exhaustion, and no whole-repository kernel replay.
+Full obligation breakdowns, Box~\ref{box:verification_summary}, build diagnostics, five superseded attempts, and module anchors appear in \cref{app:verification,app:concordance}.
+
+\subsection{Public repository, disclosures, and availability}\label{subsec:scope_availability}
+
+\paragraph{Self-contained public repository.}
+No manuscript claim relies on private audit logs; every reported result is backed by public Lean~4.28.0 declarations, standalone exact symbolic or rational verification scripts, or self-contained appendix proofs in the public companion repository \url{https://github.com/ioannist/six-birds-qg-gr}.
+All upstream Lean dependencies beyond Mathlib are vendored directly inside the repository's Lean vendor tree, so cloning the repository reproduces the Lean builds and exact Python checks without depending on any external private repository (\cref{app:verification,app:concordance}).
+
+\paragraph{Computational and AI assistance.}
+Generative AI language and coding tools assisted with proof engineering, Lean~4 formalization, symbolic scripting, literature search, and manuscript editing.
+No AI tool is an author, and the author takes full responsibility for all claims, proofs, code, and text.
+Every Lean-tagged theorem is checked mechanically by the Lean~4.28.0 kernel under the standard axioms and scopes above; exact symbolic checks and unmechanized analyses are tagged explicitly throughout.
+
+\paragraph{Code and data availability.}
+The Lean~4.28.0 formalization, Stage~4 symbolic outcome-table script and data, standalone strict Lean verifier, exact symbolic scripts, and file-level SHA-256 evidence index are available in the public repository \url{https://github.com/ioannist/six-birds-qg-gr} under CC~BY~4.0.
+Full module paths and reproduction commands are listed in \cref{app:verification,app:concordance}.
+No experimental laboratory data were generated or analyzed in this study.
+
+\paragraph{Funding and competing interests.}
+This research received no external funding.
+The author declares no competing financial or non-financial interests.

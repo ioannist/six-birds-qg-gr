@@ -1,0 +1,104 @@
+\section{Dynamical Substrates, Classicality Comparators, and Continuum Companions}\label{sec:dynamics_continuum}
+
+To connect the finite operational carrier (\cref{sec:foundations_s01}) to dynamical circuits and continuum spacetimes, Stages~2--3 separate two layers.
+First, \emph{consumed dynamical and stability substrates} (\cref{subsec:s2_dynamics}) build autonomous joint updates, five formal classicality comparators ($\cGPT, \cAlg, \cSec, \cNCart, \cQFT$), and Continuum Bridge~1 ($\delta_{\mathrm{marg}} = 1/4$).
+Bridge~1 supplies Stage~4's continuum-permission integration gate (while the $1{,}215$-row census stands independently) and feeds quantitative margin transfer (\cref{thm:margin_transfer}).
+Second, \emph{optional continuum companions} (\cref{subsec:s3_bridges123}) operate outside the tabletop decision layer: black-hole joint limits (Bridge~2), smeared constraint brackets (Bridge~3), and a four-tier conditional nonlinear Einstein-with-$\Lambda$ theorem discharged on expanding radiation-era FLRW spacetime (Bridge~4).
+Readers focused strictly on tabletop experiments may treat \cref{subsec:s3_bridges123} as optional reading.
+Complete verbatim formal statements appear in \cref{app:s2_dynamics_formal,app:s2_comparators_formal,app:s2_variational_formal,app:s3_bridges123_formal,app:s3_einstein_formal}, with proof sketches and falsifiers in \cref{app:stage_controls}.
+
+\subsection{Consumed dynamical substrates: joint autonomy, five comparators, and Bridge 1}\label{subsec:s2_dynamics}\label{subsec:s2_comparators}\label{subsec:s2_variational_towers}
+
+\paragraph{Autonomous joint dynamics vs.\ parent non-autonomy (\gtag{B}).}
+Even when full joint updates form a deterministic time-homogeneous monoid, projecting onto either quantum or gravitational readouts can lose future-relevant information~\citep{Hardy2016_6940}.
+\Cref{prop:d1_monoids} proves autonomous joint continuation monoids alongside explicit equal-parent, unequal-future-parent counterpairs on both Stage~1 operational tracks (the $2{,}122$ Born selectors and the $64$-dimensional process switch).
+Two controls block over-inference: a final-control label-swap mixes sectors while preserving parent closure, and a bounded random-scan control on $24$ seed permutations exhibits noncommuting updates with exact time-reversal invariance (\cref{app:s2_dynamics_formal}).
+
+\paragraph{Five classicality comparators and quantum-field controls (\gtag{B} / \gtag{S+E} / \gtag{R}).}
+Why do tabletop no-go arguments disagree on the same physical setup~\citep{Galley2022_1441,Ludescher2026_3201,Christopher2025_4300,Matsumura2022_9369,Kafri2014_0946,Tilloy2016_8705,Oppenheim2023_3116,Oppenheim2023_1982,Layton2023_2557,Angeli2026_3030,Hotta2026_5291,Fabiano2026_6075,Hirotani2026_9230}?
+\Cref{thm:d2_comparators} (\cref{app:s2_comparators_formal}) combines general-carrier classical exclusion theorems with selected concrete local-circuit separations (without asserting pairwise separation of all five comparators; \cref{tab:d2_comparators}).
+Specifically, $\cGPT$, $\cAlg$, and $\cNCart$ exclude output entanglement on their declared general operational carriers, whereas $\cSec$ and $\cQFT$ admit local entangling dilations on separable product inputs.
+Three targeted controls audit $\cQFT$ and Stage~4's force threshold directly (\cref{app:s2_comparators_formal}).
+First, an instantiated $17$-step local circuit (singleton gravity plus a two-level quantum occupation field) passes $\cQFT$ and fails $\cGPT$ with $\mathcal{N} \ge 1/8$ (\gtag{S}) and exact $\mathcal{N} = (\sqrt{3}-1)/4 \approx 0.18301$ (\gtag{S+E}, never claiming singleton gravity alone generates entanglement).
+Second, an auxiliary standard-axiom Lean background-flip transformation toggles Stage~4's $\cQFT$ tag across all rows without changing native outputs, force, entanglement, or $\cGPT$.
+Third, a coupling--duration rescaling $(1,1) \to (1/100, 100)$ (\gtag{R}) leaves the $17$-step quantum channel unchanged and force strictly positive while flipping Stage~4's thresholded force classifier.
+
+\begin{table}[tbp]
+\centering
+\caption{Five classicality comparators formalized in Stage~2 (\cref{thm:d2_comparators}, \cref{app:s2_comparators_formal}) and their controlling transformations (negativity $\mathcal{N}$; badges per Box~\ref{box:evidence_legend}).}
+\label{tab:d2_comparators}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{3.6cm} X >{\raggedright\arraybackslash}p{2.2cm} @{}}
+\toprule
+\textbf{Test} & \textbf{Formal Predicate} & \textbf{Key Separation / Control Behavior} & \textbf{Grade} \\
+\midrule
+$\cGPT$ & Atomic frame + operational closure (simplex kinematics) & Excludes entanglement (discard and admitted-effect positive-mass postselection); failed by $17$-step quantum-field control; preserved by background-flip & \gtag{B} (no-go); controls in \cref{app:s2_comparators_formal} \\
+$\cAlg$ & Commuting mediator-access algebra + composite closure & Excludes entanglement for every legal word and separable matter density (incl.\ mixtures) with any mediator density; fails on $17$-step declared alphabet for every access subalgebra (incl.\ full access) while $\cSec$ holds & \gtag{B} \\
+$\cSec$ & All-complex-input Schur applicability + sector-diagonal Gram & Admits entangling $17$-step dilation and separable Pauli $I_4$ control; failed by entangling single-ray phase control & \gtag{B} \\
+$\cNCart$ & Regular Newton--Cartan background primitive law & Excludes entanglement on prescribed source dictionary, separable matter, and classical background preparation & \gtag{B} \\
+$\cQFT$ & Stage~2 singleton-gravity subtheory / Stage~4 background tag & Satisfied by $17$-step control ($\mathcal{N} \ge 1/8$ \gtag{S}; $(\sqrt{3}-1)/4$ \gtag{S+E}; pathway in \cref{app:stage_controls}); toggled blindly by background-flip; force threshold flipped by rescaling & \gtag{B} (Stage~2); \gtag{S+E}, aux.\ Lean, \gtag{R} controls \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Discrete variational prototype, dyadic towers, and Continuum Bridge 1 (\gtag{B}).}
+Completing the $11$-component Stage~2 assembly, \cref{prop:d3_d4} proves a base-dependent discrete fixed-volume variational slope $s_{\mathrm{vol}} = -2\log 3$ (carrying no universal gravitational constant).
+It also refutes sufficiency of vanishing coarse-graining route discrepancy alone for physical Cauchy convergence (requiring an independent summable step bound; \cref{app:s2_variational_formal}).
+Continuum Bridge~1 (\cref{thm:c1_compact}, \cref{app:s3_bridges123_formal}) then proves family-wide unique readout return and explicit two-cutoff norm convergence on every fixed positive-margin compact interior family $\delta_{\mathrm{marg}} \in (0, 1/2]$ (excluding $\delta_{\mathrm{marg}} = 0$):
+\[
+  \lVert \Phi_{\mathrm{int}}(x) - \Phi_{\mathrm{int}, N_{\mathrm{st}}, M_{\mathrm{ord}}}(x) \rVert \le (12 + 8 A_{\mathrm{dec}})\, 2^{-N_{\mathrm{st}}-1} + 4\cdot 2^{-M_{\mathrm{ord}}}.
+\]
+Instantiating $\delta_{\mathrm{marg}} = 1/4$ combines with Stage~2's assembly to supply Stage~4's continuum-permission integration gate and the per-stage error budget consumed by \cref{thm:margin_transfer} (without certifying Bridges~2--4).
+
+\subsection{Optional continuum companions: black holes, constraint brackets, and FLRW Einstein recovery}\label{subsec:s3_bridges123}\label{subsec:s3_einstein}
+
+Why include three continuum companions in a paper centered on tabletop tests?
+They test whether the same operational-readout and negative-control discipline scales beyond finite tabletop circuits to curved black-hole horizons, canonical constraint algebras, and nonlinear Einstein dynamics, while making every imported continuum assumption explicit (\cref{tab:stage3_bridges}).
+
+\begin{table}[tbp]
+\centering
+\caption{Comparison of the four Stage~3 continuum bridges (\cref{thm:c1_compact,thm:c2_black_holes,prop:c3_constraints,thm:c4_einstein}, verbatim in \cref{app:s3_bridges123_formal,app:s3_einstein_formal}; badges per Box~\ref{box:evidence_legend}).}
+\label{tab:stage3_bridges}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.6cm} X >{\raggedright\arraybackslash}p{2.1cm} @{}}
+\toprule
+\textbf{Bridge} & \textbf{Approximants / Target} & \textbf{Topology \& Cutoff Order} & \textbf{Uniformity, Imported Premises \& Transfer Scope} & \textbf{Grade} \\
+\midrule
+Bridge~1 (Thm~\ref{thm:c1_compact}) & Two-cutoff $(N_{\mathrm{st}}, M_{\mathrm{ord}})$ readouts & Fixed margin $0 < \delta_{\mathrm{marg}} \le 1/2$; norm convergence & Family-wide $\exists!\,f$; error $(12 + 8A_{\mathrm{dec}})2^{-N_{\mathrm{st}}-1} + 4\cdot 2^{-M_{\mathrm{ord}}}$; $\delta_{\mathrm{marg}} = 0$ excluded; supplies Stage~4's continuum-permission gate ($\delta_{\mathrm{marg}} = 1/4$) and feeds Thm~\ref{thm:margin_transfer} & \gtag{B} \\
+Bridge~2 (Thm~\ref{thm:c2_black_holes}) & Kruskal, incoming-evap., Kerr & Countable-atlas compact-uniform (Kerr) vs.\ pointwise tangent (spherical) & Fixed words; Kerr memberwise compact-family vs.\ conditional arbitrary-ensemble product return; no Benincasa--Dowker--Glaser import; companion only; distinct from Bridge~4 & \gtag{S} (3-family); \gtag{B} (Kerr atlas, nonstationarity \& controls) \\
+Bridge~3 (Prop~\ref{prop:c3_constraints}) & Three smeared constraint brackets & Vectorwise common-shell-cutoff limit on dense $L^2$ domain & All 3 brackets + Jacobi + fixed-shell anomaly control vs.\ Dirac fixedness and two-point orbit-law trace falsifiers; distinct from Bridge~4 & \gtag{B} \\
+Bridge~4 (Thm~\ref{thm:c4_einstein}) & Ordered $j \to \infty$ then $d \to \infty$; radiation FLRW $t > 0$. & Fixed $0 < r < \rho_{\mathrm{rad}}$; preconnected 4D open $U \subseteq \mathbb{R}^4$. & Supplied infrared first law (Tier~1) \& classical Lemos reduced action (Tier~4). SdS, wrong-coeff.\ \& joint mass-only controls; companion only. & \gtag{B} (Tiers~1--3); \gtag{S} (Tier~4) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Bridge 2: Three-family black-hole joint limits (\gtag{S} / \gtag{B}).}
+Inspired by causal-set reconstruction~\citep{HKM1976,Malament1977,Benincasa2010_2725} without importing a discrete metric convergence theorem, \cref{thm:c2_black_holes} proves joint geometric and regional quantum convergence across stationary Kruskal--Schwarzschild, incoming-evaporating spherical (with pointwise nonstationarity, \gtag{B}), and subextremal rotating Kerr spacetimes (\cref{app:s3_bridges123_formal}).
+Kerr uses a constructed countable-atlas compact-uniform topology distinct from spherical pointwise-tangent limits, and every zero-mass Bayesian conditioning branch is guarded explicitly.
+An explicit finite-stage escape control (\hyperref[rem:c2_controls]{\cref{app:s3_bridges123_formal}}) further proves that a joint obstruction alone never discharges a geometric marginal.
+
+\paragraph{Bridge 3: Smeared constraint brackets (\gtag{B}).}
+On a dense invariant coefficient-space $L^2$ domain over smooth compactly supported collar smearings~\citep{Dirac1958,Teitelboim1973,HKT1976,Oppenheim2022_5112}, \cref{prop:c3_constraints} proves all three smeared hypersurface-deformation commutators, the Jacobi identity, vectorwise common-shell anomaly vanishing (not operator-norm convergence), and pointwise Dirac response-object fixedness.
+Two negative controls delimit scope: a fixed-shell anomaly control shows sampler refinement alone fails to remove a fixed-shell anomaly, and two-point orbit-law trace falsifiers separate signed cancellation from positive trace-class discrepancies (collar geometry stays distinct from Bridge~4; \cref{app:s3_bridges123_formal}).
+
+\paragraph{Bridge 4: Four-tier nonlinear Einstein recovery on radiation-era FLRW (\gtag{B} / \gtag{S}).}
+Entanglement-equilibrium derivations~\citep{Jacobson2016_4753,Casini2016_0528,Speranza2016_1380} leave the cosmological scalar $\Lambda(x)$ position-dependent at linearized order.
+Under explicit $C^3$ metric regularity, covariant stress-energy conservation, calibrated area coefficient $\eta_{\mathrm{ent}} = 1/(4G_N\hbar)$, and universal fourth-order same-volume-ball stationarity on a preconnected open domain $U \subseteq \mathbb{R}^4$, \cref{thm:c4_einstein} (\cref{app:s3_einstein_formal}) proves \emph{both} spacetime constancy $\Lambda(x) = \Lambda_0$ throughout $U$ and the nonlinear Einstein equation
+\[
+  G_{\mu\nu} + \Lambda_0 g_{\mu\nu} = 8\pi G_N T_{\mu\nu} \qquad \text{throughout } U.
+\]
+Box~\ref{box:c4_ledger} separates \emph{imported premises} from \emph{derived outputs} across all four tiers.
+In Tier~4 (\gtag{S}; \hyperref[rem:c4_radiation]{\cref{app:s3_einstein_formal}}), importing the classical spatially flat reduced radiation action of~\citet{Lemos1996} and the local-vacuum modular convention discharges every Tier~3 premise on expanding radiation-era FLRW spacetime ($t > 0$).
+This selects the unique max--min reduced lapse $N_{\mathrm{lapse}}^* = \sqrt{3/(8\pi G_N n_{\mathrm{rad}} E_{\mathrm{rad}})}$, proves $\Lambda_0 = 0$ via a separate escaping-sequence trace criterion, and rules out any wrong area coefficient $\eta' \neq \eta_{\mathrm{ent}}$, without deriving general relativity or $G_N$ from purely quantum kinematics.
+
+\begin{floatdiagbox}{Four-Tier Einstein-Return Dependency Ledger (Full Statements in \cref{app:s3_einstein_formal})}\label{box:c4_ledger}
+\footnotesize
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Tier 1 (Dictionary \& Flat-Chart ID; \gtag{B}):} \emph{Imported premises:} admitted spin-two source, compact future-frame family, $\hbar, G_N, v_4, M_{\mathrm{sam}} > 0$, fixed $0 < r < \rho_{\mathrm{rad}}$, supplied IR first-law derivative. \emph{Derived output:} ordered $j \to \infty$ then $d \to \infty$ reference values, $\eta_{\mathrm{ent}}$-weighted area derivative, equal bulk-entropy/modular first jets, vanishing total variation, and separate $r > 0$ flat-chart modular-integral identity (no $G_N > 0$ needed).
+  \item \textbf{Tier 2 (Local Flat-Chart Returns; \gtag{B}):} \emph{Imported premises:} symmetric forms $(E_{\mathrm{bil}}, T_{\mathrm{bil}})$, calibrated nonzero $\eta_{\mathrm{ent}}, \hbar, G_N$, nowhere-vanishing $c_{\mathrm{dir}}(u)$ with opposite-sign directional identities, all-future-unit stationarity. \emph{Derived output:} $E_{\mathrm{bil}} + \Lambda g_{\mathrm{Lor}} = 8\pi G_N T_{\mathrm{bil}}$ (pointwise $\Lambda$), plus separate constructed reference-geometry return ($\Lambda = 0$).
+  \item \textbf{Tier 3 (Conditional Global Nonlinear Theorem; \gtag{B}):} \emph{Imported premises:} nonempty preconnected open $U \subseteq \mathbb{R}^4$, $C^3$ symmetric invertible Lorentz metric with tetrad, conserved $T_{\mu\nu}$, differentiable $\Lambda(x)$, $\eta_{\mathrm{ent}} = 1/(4G_N\hbar)$, universal fourth-order same-volume-ball stationarity. \emph{Derived output:} constant $\Lambda(x) = \Lambda_0$ throughout $U$ and $G_{\mu\nu} + \Lambda_0 g_{\mu\nu} = 8\pi G_N T_{\mu\nu}$. \emph{Controls:} point-specific 4D SdS check ($M_{\mathrm{SdS}} = \Lambda_0 = 1/10, W_{2323} \neq 0$) plus general volume-factorization and joint mass-only no-go theorems.
+  \item \textbf{Tier 4 (Radiation-FLRW Realization; \gtag{S}):} \emph{Imported premises:} classical spatially flat reduced radiation action of~\citet{Lemos1996}, local-vacuum modular convention, fixed flat reference $\Lambda(x) = 0$, positive $(n_{\mathrm{rad}}, E_{\mathrm{rad}}, G_N, \hbar)$. \emph{Derived output:} unique max--min reduced lapse \eqref{eq:flrw_lapse}, exact geodesic charts, small-$r$/large-$N$ strict opposing slopes, wrong-coefficient exclusion, and \eqref{eq:einstein_global} on $t > 0$ with $\Lambda_0 = 0$ via separate escaping-sequence trace criterion.
+\end{enumerate}
+\end{floatdiagbox}
+
+Having stated every physics result independently of any organizing philosophy, we summarize in \cref{sec:six_birds} the methodology that mapped these branches and controls.

@@ -1,0 +1,114 @@
+\section{Introduction}\label{sec:intro}
+
+% gloss: GIE
+% gloss: BMV
+% gloss: QGEM
+% gloss: CQ
+Tabletop tests of the quantum nature of gravity rely on inequivalent classicality and locality assumptions~\citep{Galley2022_1441,Ludescher2026_3201,DiBiagio2026_2683,Aziz2025_9714}.
+Leading proposals include gravitationally induced entanglement (GIE) in Bose--Marletto--Vedral (BMV) and quantum gravity-induced entanglement of masses (QGEM) interferometers~\citep{Bose2017_6050,Marletto2017_6036,Bose2025_9218}, indefinite-causal-order frameworks~\citep{Oreshkov2012_4464}, gravitational temporal-order Bell inequalities~\citep{Zych2019_0248}, spherical-shell gravitational switches~\citep{Moller2024_0984}, and classical--quantum (CQ) gravity noise bounds~\citep{Oppenheim2023_3116,Oppenheim2023_1982,Fabiano2026_6075,Hirotani2026_9230}.
+Recent debate over whether classical gravity can generate entanglement~\citep{Aziz2025_9714,Marletto2025_9969,DiBiagio2026_2683,Marletto2025_7348,Schneider2026_9242,Sienicki2025_0717,Christopher2025_4300} shows that a single positive entanglement signature does not settle the physics without explicit mediation, locality, and classicality premises.
+We ask a sharper operational question: \emph{which structural relationships between quantum and gravitational descriptions can an observer infer from passive records, and what active interventions and calibrations enable stronger inferences?}
+
+Why can passive multi-sensor data still fail to settle what mediates gravity?
+Picture an experiment running at one fixed coherent operating point that observes Newtonian force, entanglement, and temporal-order correlations.
+Now picture a twin apparatus whose gravitational mediator is permanently locked to that same coherent setting, unable to prepare an alternative dephased control state.
+Because both devices share the same tested coherent state, dynamics, measurement menu, and decoder, they produce identical passive four-sensor statistics.
+% gloss: strict join
+When the original model holds a strict join while its locked twin fails strict-join certification, any passive binary rule deciding strict-join status on that pair suffers worst-case record-only join-decision error $\ge 1/2$, no better than a coin flip.
+
+On our crossed-apparatus pair, sufficient active interventions break this deadlock by probing whether the device can reach a near-zero real-coherence control state.
+Calibrated opposite-parent readout intervals then rule out one-sided reductions across compatible models (a sufficient design template rather than claiming necessity).
+
+Our central physical finding is that passive four-sensor statistics across all $1{,}215$ qualitative outcome combinations cannot decide binary strict-join status better than a coin flip, because strict-join identifiability depends on whether alternative control preparations are reachable.
+For prospective BMV designs, this motivates pairing passive entanglement witnesses with active preparation-reachability checks and independent two-radius force calibration (\cref{sec:interventions_transfer,sec:calibrated_regions}).
+
+Prior studies develop separate pieces of this landscape: generalized probabilistic theory (GPT) no-go theorems~\citep{Galley2022_1441}, unital commutative $C^*$-algebra mediator exclusions~\citep{Ludescher2026_3201}, indefinite-causal-order circuit classifications and experimental surveys~\citep{Wechs2021_8796,Rozema2024_0767}, and classical--quantum noise bounds~\citep{Layton2023_2557,Angeli2026_3030,Fabiano2026_6075,Hirotani2026_9230}.
+% gloss: classicality comparator
+Within our examined literature record (\cref{app:verif_provenance}), we found no single mechanized development that tests passive multi-sensor tables across multiple classicality comparators simultaneously, proves finite-error reduction barriers, and pairs passive countermodels with outcome-based sufficient interventions.
+
+\subsection*{Four structural classes on one state space}
+
+Consider a concrete BMV disagreement: two interferometers become entangled through gravity, yet rival analyses attribute that same correlation to a quantum mediator, a non-additive direct Newtonian coupling, or a non-GPT local shadow (\cref{sec:underdetermination}).
+Because classicality labels alone do not separate these architectures, we place both descriptions on one shared \emph{operational state space} $Z$ carrying two coarse \emph{parent readouts}: a quantum readout $q_Q$ and a gravitational readout $q_G$.
+% gloss: operational state space
+% gloss: parent readout
+% gloss: one-sided shadow
+% gloss: strict join
+% gloss: direct-interaction foreclosure
+% gloss: unclassified residual
+Across reachable preparations, four structural classes ask whether one description reduces to the other (formalized in \cref{sec:setup}):\footnote{Throughout this paper, one-sided shadows are unrelated to randomized classical-shadow tomography, and strict joins are unrelated to lattice or algebra joins (Box~\ref{box:glossary}).}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{One-sided shadows ($\ShadowG$, $\ShadowQ$):} Physically, one description completely determines the other across every reachable preparation and future continuation. In $\ShadowG$, a function of the reached gravitational readout $q_G$ reproduces $q_Q$, and a sequence-dependent function of $q_G$ reproduces future readout pairs; $\ShadowQ$ reverses the roles.
+  % gloss: sibling readouts
+  % gloss: combined-parent strict observable
+  \item \textbf{Strict join ($\JoinLab$):} Physically, neither description reduces to the other and an irreducible joint signature survives. Neither readout factors through the other (\emph{sibling readouts}), and a budget-funded \emph{combined-parent strict observable} fails to factor through $(q_Q, q_G)$, through a finer comparison readout, and through the operation schedule, taken one at a time.
+  % gloss: direct-interaction foreclosure
+  \item \textbf{Direct-interaction foreclosure ($\Foreclose$):} Physically, matter interacts directly rather than through a mediator inside the tested family. No lawfully packaged mediated model compatible with the row exists inside the declared family and finite horizon.
+  \item \textbf{Unclassified residuals:} Physically, the apparatus falls outside all four ideal classes above ($\ShadowG$, $\ShadowQ$, $\JoinLab$, $\Foreclose$): a compatible model on a non-direct row that fits none of the four classes.
+\end{itemize}
+% gloss: classicality comparator
+Crucially, neither a one-sided shadow nor a strict join is a classicality verdict.
+Five \emph{classicality comparators} (generalized probabilistic theory, commuting algebra, Schur channel, Newton--Cartan, and quantum-field background; \cref{sec:setup}) are tracked separately from these four structural classes.
+
+\subsection*{Paper organization and scope}
+
+% gloss: Stages 0--4
+% gloss: row
+% gloss: model admission
+% gloss: signal enclosure
+% gloss: mechanism coverage
+% gloss: join-decision error
+% gloss: acceptance half-width
+% gloss: operational frame map
+% gloss: QRF
+% gloss: OAQEC
+% gloss: FLRW
+\Cref{fig:architecture} maps the paper's spine from passive obstructions (\cref{sec:underdetermination}) through finite-error exclusions and the crossed-preparation apparatus (\cref{sec:robust_crossed}) to active interventions, \emph{operational frame maps} (distinct from physical quantum reference frames, QRF~\citep{CastroRuiz2020_0165,delaHamette2025_5685}; \cref{sec:interventions_transfer}), and calibrated benchmarks (\cref{sec:calibrated_regions}).
+\Cref{sec:foundations_s01} summarizes the operational and dynamical substrates consumed by those theorems.
+\Cref{app:stages03_formal} preserves optional algebraic companions (operator-algebra quantum error-correcting codes, OAQEC~\citep{Harlow2017_3901}, two-qubit Schur channels~\citep{Matsumura2022_9369}, and open cut-graph reachability) alongside continuum black-hole, constraint-bracket, and Friedmann--Lema\^itre--Robertson--Walker (FLRW) Einstein-recovery companions~\citep{Jacobson2016_4753,Lemos1996}.
+In \cref{fig:architecture}, these results form \emph{Stages~0--4}: finite codes and Schur channels (Stage~0), operational state space and $64$D switch (Stage~1), and dynamics with five comparators (Stage~2).
+Continuum bridges form Stage~3, and the passive four-sensor decision layer forms Stage~4.
+
+% lint: program begin
+Methodologically, the Six Birds emergence and proof-planning framework~\citep{Tsiokos2026Emergence,Tsiokos2026WhyMath,Tsiokos2026Leverage} guided path mapping and obstruction discovery across all five stages.
+Every physics theorem in \crefrange{sec:setup}{sec:foundations_s01} and \cref{app:stages03_formal} stands on self-contained operational definitions and standard axioms with no Six Birds familiarity required (\cref{sec:six_birds}).
+% lint: program end
+
+\paragraph{Reading guide and scope.}
+Readers focused on tabletop tests can read \crefrange{sec:setup}{sec:calibrated_regions} and jump straight to \cref{sec:scope_open}; \cref{tab:main_results} indexes the main theorems and their governing premises.
+
+No laboratory measurements were performed, leaving open whether gravity is classical or quantum.
+Compact badges grade every numbered result and control box (Box~\ref{box:evidence_legend}, alongside three unbadged auxiliary Lean diagnostics), and full scope boundaries appear in \cref{sec:scope_open}.
+Prospective benchmarks in \cref{sec:calibrated_regions} use dimensionless units with $\hbar = 1$ (and $G_N = 1/m_p^2$ in the strain-noise block); continuum expressions in \cref{sec:foundations_s01,app:stages03_formal} keep $G_N$ and $\hbar$ explicit.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Summary of main results, plain takeaways, and governing premises across the tabletop arc (\crefrange{sec:underdetermination}{sec:calibrated_regions}).}
+  \label{tab:main_results}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} X >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{0.8cm} @{}}
+    \toprule
+    \textbf{Result} & \textbf{Plain Takeaway} & \textbf{Key Premise / Scope} & \textbf{Sec.} \\
+    \midrule
+    % gloss: strengthened admission
+    \cref{thm:s4_810_unclassified,thm:s4_dual_admission} & $0/1{,}215$ passive rows decided under $B(r)$ and $B_{\mathrm{str}}(r)$; all $810$ non-direct rows admit same-record unclassified models under $B(r)$. & Symbolic four-sensor table; original vs.\ strengthened admission. & \ref{sec:underdetermination} \\
+    \addlinespace[3pt]
+    \cref{thm:s4_passive_floor} & Passive record-only join-decision error is $\ge 1/2$ on every row. & Actively sourced same-statistics pairs $(m, m_{\mathrm{fix}})$. & \ref{sec:underdetermination} \\
+    \addlinespace[3pt]
+    \cref{prop:steep_interpolator,thm:robust_exclusions,thm:crossed_setup,thm:restricted_twin} & Finite-error bounds rule out modulus-bounded or uniformly separated shadows; locking the crossed apparatus yields a twin failing both shadow certificates yet unclassified on its mediated row. & Monotone modulus (modulus-bounded shadows) or uniform gap (unrestricted); buffered $5$-letter apparatus. & \ref{sec:robust_crossed} \\
+    \addlinespace[3pt]
+    \cref{thm:interventional_adequacy,cor:calibrated_alpha} & Under base signal enclosure, a succeeded near-zero real-coherence control outcome plus apparatus-covering disjoint readout intervals on exact matched pairs isolate $m_*$ and exclude both shadows; a separate channel gives error $\le \alpha$. & Balanced-population diagonal window ($h_w=1/8$), exact matched pairs; calibrated $\alpha \in [0, 1]$ (beating $1/2$ for $\alpha < 1/2$). & \ref{sec:interventions_transfer} \\
+    \addlinespace[3pt]
+    \cref{thm:frame_transfer,thm:margin_transfer} & Splits, strictness, and positive factorizations transfer under opposite injectivity/surjectivity laws; margins survive when total error $< \lvert\Delta_N\rvert$. & Commuting operational frame map; supplied discrepancy budget. & \ref{sec:interventions_transfer} \\
+    \addlinespace[3pt]
+    \cref{thm:bmv_negativity,thm:depolarized_chsh,thm:cq_two_freq} & Calibrated regions for BMV negativity, temporal CHSH ($v > 201/(200\sqrt{2})$), and two-frequency CQ disjointness ($u = 13/12$, all $m_p > 0$). & Decoupled prospective model blocks; zero laboratory data. & \ref{sec:calibrated_regions} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{Five-stage architecture (\emph{Stages~0--4}) linking passive underdetermination (\cref{sec:underdetermination}) to four prospective test pillars (\crefrange{sec:robust_crossed}{sec:calibrated_regions}), consumed operational substrates (\cref{sec:foundations_s01}), and optional algebraic/continuum companions (\cref{app:stages03_formal}). Solid arrows mark consumed inputs combined with new constructions in the destination module (never bare sufficiency); dashed arrows mark explicit transport, bridge, or calibration maps; dotted arrows mark conditional or companion links. Double-ruled cards mark independently instantiated models, the grey bracket marks \cref{sec:six_birds}'s methodological overview, and compact badges (\texttt{[B]}, \texttt{[S]}, \texttt{[S+E]}, \texttt{[W]}) are defined in Box~\ref{box:evidence_legend}.}
+  \label{fig:architecture}
+\end{figure}

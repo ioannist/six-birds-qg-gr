@@ -1,0 +1,114 @@
+\section{Observational Underdetermination in Passive Four-Sensor Records}\label{sec:underdetermination}
+
+Can passive observations from four tabletop sensors (force, entanglement, temporal Bell, and strain noise) decide which structural class governs gravity?
+Auditing all $1{,}215$ preregistered symbolic rows (\cref{subsec:setup_classes}) establishes three passive obstructions:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item Under original admission on every one of the $810$ non-direct rows, every compatible model and matching raw record admit a compatible unclassified residual (\cref{thm:s4_810_unclassified}).
+  \item Strengthening admission to enforce separable initial matter and entangling direct gates shifts $180$ primary reasons across the table while still deciding $0/1{,}215$ rows (\cref{thm:s4_dual_admission}).
+  \item Every row admits an actively sourced same-statistics pair with opposite $\JoinLab$ status, forcing worst-case record-only join-decision error $\ge 1/2$ (\cref{thm:s4_passive_floor}, \cref{subsec:s4_acquisition}).
+\end{enumerate}
+
+\subsection{Universal same-record underdetermination and dual-admission census}\label{subsec:s4_census}
+
+Under original admission, even exact raw-record intervals and matching mechanism evidence on a non-direct row never force a compatible model into any of the four interpretation classes ($\JoinLab, \ShadowQ, \ShadowG, \Foreclose$).
+We state this universal obstruction first, then summarize the ordered reporting rule used to classify all $1{,}215$ rows.
+
+\begin{theorem}[Universal 810-row same-record unclassified theorem; \gtag{B}]\label{thm:s4_810_unclassified}
+Let $r$ be any non-direct row (sequentially mediated or unresolved; $810$ of $1{,}215$ rows, equivalently every row where $\Foreclose$ fails in Stage~4 semantics), and let $m \in B(r)$ under original admission.
+Every raw record $d$ satisfying signal enclosure and mechanism coverage for $m$ admits a compatible model $n \in B(r)$ preserving both checks while holding zero certificates: $\neg\mathrm{cert}(r, \ell, n)$ for every $\ell \in \{\JoinLab, \ShadowQ, \ShadowG, \Foreclose\}$.
+\end{theorem}
+
+In plain terms, passive raw-record checks on any non-direct row under original admission never force a compatible model into one of the four classes.
+Only the $405$ direct-interaction rows escape, because direct-interaction foreclosure covers them.
+
+\paragraph{Construction idea.}
+Each Stage~4 model specifies three preparation \emph{selection slots}: the allowed matter state, the \emph{switch-target} qubit fed into the causal-order switch, and the mediator control state (subject to the \emph{positive-order constraint} that both causal-order branches retain nonzero probability weight).
+Starting from any $m \in B(r)$, we construct $n$ in three steps:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Free slots and empty menu:} Free all three selection slots (keeping the positive-order constraint) and erase the finite measurement menu.
+  \item \emph{Preserve admission and records:} Because the operating preparation, sensor values, direct slot, and prepared matter state are unchanged, $n$ remains in $B(r)$ and preserves both signal enclosure and mechanism coverage for $d$.
+  \item \emph{Defeat all certificates:} Freeing the switch-target choice produces two reached states with equal $q_G$ and unequal $q_Q$ that an empty menu cannot distinguish, defeating quantum readout recognition and all three model-level certificates ($\ShadowQ, \ShadowG, \JoinLab$). Since $\Foreclose$ fails on non-direct rows, $n$ holds zero certificates (with $n = m$ allowed whenever $m$ is already certificate-free).
+\end{enumerate}
+
+This empty-menu construction shows why bare passive signal enclosure fails to enforce observational structure, motivating \cref{thm:s4_passive_floor}'s sharper obstruction in which the measurement menu remains intact.
+
+One might suspect that original admission $B(r)$ leaves every row undecided only because it admits pre-entangled initial matter or trivial identity direct gates.
+Auxiliary standard-axiom Lean diagnostics (\cref{app:verif_release,app:stage4_controls}) confirm both loopholes.
+Unchanged-output models with an empty native word and identity direct gate exist on all $90$ eligible positive-entanglement rows ($60$ also null-compatible), and the original direct-row $\JoinLab$ witness used an identity direct gate on all $405$ direct rows.
+Strengthened admission $B_{\mathrm{str}}(r)$ closes both loopholes by enforcing separable initial matter on every row and an entangling direct gate on direct rows, yet still decides zero rows (\cref{tab:s4_census}).
+
+\begin{theorem}[Dual-admission 1,215-row census; \gtag{S} / \gtag{B+E}]\label{thm:s4_dual_admission}
+Comparing original admission $B(r)$ against strengthened admission $B_{\mathrm{str}}(r)$ across all $1{,}215$ rows:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Nonseparable realization \gtag{S}:} Every $m \in B_{\mathrm{str}}(r)$ on a positive-entanglement row starts with separable matter and outputs a nonseparable native matter state.
+  \item \emph{Support and coverage invariance \gtag{S} / \gtag{B+E}:} Every row is inhabited under both rules with identical label support: $\{\JoinLab, \ShadowQ, \ShadowG, \Foreclose\}$ on the $405$ direct rows and $\{\JoinLab, \ShadowQ, \ShadowG\}$ on the $810$ non-direct rows. Under both rules, row $r$ is covered if and only if $r$ is direct.
+  \item \emph{Primary-reason shift \gtag{S}:} Strengthening admission shifts $180$ rows out of \emph{no contact} ($420 \to 240$): $150$ direct rows move to \emph{multiple competing labels} ($255 \to 405$) and $30$ non-direct rows move to \emph{unclassified model} ($540 \to 570$; \cref{tab:s4_census}).
+  \item \emph{Zero conclusive rows \gtag{S}:} Neither admission rule decides any row ($0/1{,}215$ conclusive on the symbolic row domain).
+\end{enumerate}
+\end{theorem}
+
+In plain terms, no passive qualitative sign pattern singles out one interpretation class even after enforcing separable inputs and entangling direct gates.
+Any null uncoupled model forces its direct-interaction gate to factor as a local product $U_A \otimes U_B$, preserving product-state separability (excluding non-identity product gates as well as the identity).
+Hence no null model survives on any of the $405$ direct-interaction rows, shifting all $150$ formerly null-compatible direct rows to \emph{multiple competing labels}.
+Meanwhile, uncovered non-direct rows split into $240$ \emph{no contact} and $570$ \emph{unclassified model} rows (\cref{tab:s4_census}).
+
+\paragraph{Ordered reporting rule.}
+Stage~4 marks a row conclusive only if six guards pass: (i)~nonempty compatibility, (ii)~no null uncoupled model, (iii)~full coverage, (iv)~singleton label support, (v)~no missing relevant observation, and (vi)~no unchecked guard.
+Force and entanglement are always relevant, temporal Bell is relevant under sequential positive entanglement, and strain is relevant under negative entanglement and negative temporal Bell.
+Otherwise it outputs the first failing reason in priority order:
+\begin{gather*}
+  \text{\emph{inconsistent row}} \;>\;
+  \text{\emph{no contact}} \;>\;
+  \text{\emph{unclassified model}} \\
+  \;>\; \text{\emph{multiple competing labels}} \;>\;
+  \text{\emph{missing obs.}} \;>\;
+  \text{\emph{unchecked guard}},
+\end{gather*}
+retaining lower-priority failures as secondary diagnostics.
+
+\paragraph{Census scope.}
+Two structural conventions govern \cref{tab:s4_census}.
+First, the primary-reason Boolean criteria (\cref{app:stage4_controls}) depend on force, entanglement, temporal Bell, and mechanism ($81$ patterns replicated across strain noise and comparator); second, selecting a comparator indexes rows without restricting compatible models to satisfy that comparator.
+Requiring an entangling direct gate tests causal entangling capacity on product probes rather than physical source attribution.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Stage~4 dual-admission census across all $1{,}215$ preregistered symbolic rows by primary undetermined reason ($0/1{,}215$ conclusive under both rules; \gtag{S} for dual-admission equivalence and counts, corroborated \gtag{B+E} on the frozen $1{,}215$-row table). Every row supports at least $\{\JoinLab, \ShadowQ, \ShadowG\}$, and the $405$ direct rows also support $\Foreclose$. Under $B_{\mathrm{str}}(r)$, the $405$ \emph{multiple competing labels} rows are exactly the $405$ direct rows; higher-priority reasons govern the $810$ non-direct rows (competing labels stay in secondary flags). Original-admission diagnostics ($90$ unchanged-output rows, $60$ null-compatible, $405$ identity-direct witnesses; \cref{app:verif_release}) and Boolean criteria appear in \cref{app:stage4_controls}.}
+  \label{tab:s4_census}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Primary undetermined reason} & \textbf{Original $B(r)$} & \textbf{Strengthened $B_{\mathrm{str}}(r)$} & \textbf{Shift} \\
+    \midrule
+    No contact (null-model compatible) & 420 & 240 & $-180$ \\
+    Multiple competing labels & 255 & 405 & $+150$ \\
+    Unclassified model & 540 & 570 & $+30$ \\
+    \midrule
+    Conclusive rows & 0 & 0 & $0$ \\
+    \textbf{Total rows} & \textbf{1,215} & \textbf{1,215} & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Three passive-row countermodels.}
+Writing each row as (force, mechanism, entanglement, temporal order, strain, comparator), \cref{tab:countermodels} summarizes three explicit countermodels proving that positive signals alone still fail to force classicality verdicts or entanglement floors (full parameter tiers and auxiliary Lean scope in \cref{app:s4_boolean_controls,app:verif_release}).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Three passive-row countermodels refuting naive signal-to-verdict shortcuts (\cref{app:s4_boolean_controls}).}
+  \label{tab:countermodels}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.6cm} X >{\raggedright\arraybackslash}p{1.4cm} @{}}
+    \toprule
+    \textbf{Row Tuple} & \textbf{Model} & \textbf{Signals \& Conclusion} & \textbf{Grade} \\
+    \midrule
+    $(+,\text{seq},+,-,-,\cGPT)$ & Lawful interacting-bus ($\le \Hor$) & Force $1$, $\mathcal{N}=1/2$, $p_{\mathrm{br}}=1/2$, $\mathcal{S}_{\mathrm{CHSH}}=0$; holds $\ShadowG$ yet fails $\cGPT$ (refutes $\ShadowG \Rightarrow \cGPT$). & \gtag{B} \\
+    \addlinespace
+    $(+,\text{seq},-,-,+,\kappa)$ & Classical non-environmental noise & Force $1$, $\mathcal{N}=0$, PSD $3\times 10^{-8}$, passes $\cGPT$; collides on any validly classified record that encloses and mechanism-covers it with a lawful non-$\cGPT$ rival and an unclassified model (no uniform entanglement gap on any enclosing, mechanism-covering record). & \gtag{B} \\
+    \addlinespace
+    $(+,\text{unres},-,?,+,\cGPT)$ & $16$-level path-journal mediator & Zero negativity on all separable inputs. Given supplied $m_p > 0$, independent positive source mass, spectral law, PSD above positive threshold $S_{\mathrm{pos}} = 1.01\times 10^{-46}$ (Tier~3 strong-signal regime $\ge 2S_{\mathrm{pos}}$), and enclosing/mechanism-covering record checks, it defeats any uniform negativity floor and admits same-record unclassified alternatives (\cref{app:s4_boolean_controls}). & aux.\ Lean \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Together, \cref{thm:s4_810_unclassified,thm:s4_dual_admission} and \cref{tab:countermodels} show why qualitative symbolic rows and single-comparator arguments stall under both admission rules.
+We now turn to finite-shot four-sensor statistics and prove a sharper quantitative floor: passive record-only join-decision error is at least $1/2$ on every row.

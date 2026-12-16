@@ -1,0 +1,214 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{framed}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=linkGray,citecolor=linkGray,urlcolor=linkGray]{hyperref}
+\usepackage[noabbrev,capitalize]{cleveref}
+\usepackage{orcidlink}
+\input{includes/release_metadata.tex}
+\urlstyle{same}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[C]{\scriptsize Automorph Inc. \enskip \texttt{ioannis@automorph.io} \enskip \ifpaperhasdoi DOI: \href{https://doi.org/\paperdoi}{\paperdoi} \enskip \fi\textcopyright\ \manuscriptyear \enskip CC-BY 4.0 \enskip \manuscriptversion}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\setlength{\emergencystretch}{2em}
+\hyphenation{ex-act}
+
+% Balanced float parameters (eliminates half-empty float pages while keeping figures near text)
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\definecolor{linkGray}{gray}{0.15}
+\definecolor{ruleGray}{gray}{0.72}
+\definecolor{shadecolor}{gray}{0.95}
+
+% Uniform angle-bracketed small-caps evidence-grade macro (Box 1 & Table F.1)
+\newcommand{\grade}[1]{\ensuremath{\langle}\upshape\mdseries\textsc{#1}\ensuremath{\rangle}}
+% Compact badge for theorem/proposition/remark headers (mapped 1:1 in Box 1 & Fig. 1)
+\newcommand{\gtag}[1]{\upshape\mdseries\textsf{[#1]}}
+
+% Diagnostic Box environment (Boxes 1-7; separate from Table 1-3 & Table F.1)
+\newcounter{diagbox}
+\newenvironment{diagbox}[1]{%
+  \needspace{12\baselineskip}%
+  \refstepcounter{diagbox}%
+  \begin{shaded}%
+  \noindent\textbf{Box~\thediagbox: #1}%
+  \par\nopagebreak\smallskip\small
+}{%
+  \end{shaded}\par\smallskip
+}
+
+% Unbreakable floating Diagnostic Box (prevents orphaned headers and blank half-pages)
+\newsavebox{\diagboxsave}
+\newenvironment{floatdiagbox}[2][tbp]{%
+  \begin{table}[#1]%
+  \refstepcounter{diagbox}%
+  \begin{lrbox}{\diagboxsave}%
+  \begin{minipage}{\dimexpr\linewidth-16pt\relax}%
+  \noindent\textbf{Box~\thediagbox: #2}%
+  \par\nopagebreak\smallskip\small
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \setlength{\fboxsep}{8pt}%
+  \noindent\colorbox{shadecolor}{\usebox{\diagboxsave}}%
+  \end{table}%
+}
+
+% Clean upright physics theorem style with crisp grayscale top/bottom hairlines (zero indent, clear visual boundaries)
+\newtheoremstyle{physres}%
+  {4pt}{4pt}{\normalfont}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{physres}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\thmtoprule}{\par\addvspace{7pt}\noindent\textcolor{ruleGray}{\rule{\linewidth}{0.45pt}}\par\nobreak\vspace{-3pt}}
+\newcommand{\thmbotrule}{\par\nobreak\vspace{-2pt}\noindent\textcolor{ruleGray}{\rule{\linewidth}{0.35pt}}\par\addvspace{7pt}}
+\AddToHook{env/theorem/before}{\thmtoprule}
+\AddToHook{env/theorem/after}{\thmbotrule}
+\AddToHook{env/proposition/before}{\thmtoprule}
+\AddToHook{env/proposition/after}{\thmbotrule}
+\AddToHook{env/lemma/before}{\thmtoprule}
+\AddToHook{env/lemma/after}{\thmbotrule}
+\AddToHook{env/corollary/before}{\thmtoprule}
+\AddToHook{env/corollary/after}{\thmbotrule}
+\AddToHook{env/definition/before}{\thmtoprule}
+\AddToHook{env/definition/after}{\thmbotrule}
+\AddToHook{env/remark/end}{\unskip\nobreak\hfill\textcolor{ruleGray}{$\lozenge$}}
+
+% Clean proof-outline environment for Appendix B proof sketches
+\newenvironment{proofsketch}[1][Proof outline]{\begin{proof}[#1]}{\end{proof}}
+
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+
+% Canonical operator/label helpers
+\newcommand{\JoinLab}{\mathsf{Join}}
+\newcommand{\ShadowQ}{\mathsf{Shadow}_Q}
+\newcommand{\ShadowG}{\mathsf{Shadow}_G}
+\newcommand{\Foreclose}{\mathsf{Foreclosure}}
+\newcommand{\Hor}{\mathsf{Hor}}
+\newcommand{\cGPT}{\mathsf{GPT}}
+\newcommand{\cAlg}{\mathsf{Alg}}
+\newcommand{\cSec}{\mathsf{Sec}}
+\newcommand{\cNCart}{\mathsf{NCart}}
+\newcommand{\cQFT}{\mathsf{QFT}}
+
+\title{\vspace*{-1.4cm}\Large\textbf{Observational Underdetermination and Interventional Identifiability at the Quantum-Gravity Interface}}
+
+\author{Ioannis Tsiokos\,\orcidlink{0009-0009-7659-5964}}
+\date{\manuscriptdate\vspace*{-0.55cm}}
+\hypersetup{
+  pdftitle={Observational Underdetermination and Interventional Identifiability at the Quantum-Gravity Interface},
+  pdfauthor={Ioannis Tsiokos}
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{firstpage}
+\vspace*{-0.45cm}
+
+\begin{abstract}
+Can passive tabletop measurements (gravitationally induced entanglement, gravitational quantum switches, or classical--quantum strain noise) determine whether gravity is classical or quantum?
+Existing no-go arguments rely on inequivalent classicality criteria, leaving competing mediator architectures unresolved.
+Modeling quantum and gravitational descriptions as two coarse readouts on one state space, we distinguish one-sided reductions from irreducible joins while tracking classicality criteria and unclassified models separately.
+Across 1,215 symbolic outcome rows (four sensors, three interaction mechanisms, five criteria), two model-selection rules decide zero cases.
+Every row admits two actively sourced models with identical four-sensor statistics yet opposite join status, forcing worst-case record-only join-decision error $\ge 1/2$.
+We prove sufficient finite-error bounds to rule out reductions and build a finite crossed-preparation apparatus whose locked-mediator twin remains passively indistinguishable yet fits none of the four classes on its mediated outcome row.
+Sufficient active interventions break this tie on that pair: under base signal enclosure, a succeeded near-zero real-coherence control outcome (balanced populations, judged by outcomes alone) separates the two models, and exact matched opposite-parent pairs enclosed by apparatus-covering disjoint readout intervals rule out both reductions across compatible models.
+Orientation-sensitive frame-transfer rules pair with calibrated entanglement, temporal CHSH, and two-frequency strain benchmarks.
+% lint: program begin
+Guided by Six Birds (no familiarity needed) and backed by Lean 4 proofs (standard axioms) for its mechanized results, this formal design uses zero laboratory data, leaving gravity's nature open.
+% lint: program end
+\end{abstract}
+\vspace*{-0.3cm}
+
+\begin{shaded}
+\noindent\textbf{What is new (takeaways for experimenters)}\par\nopagebreak\vspace{1.5pt}\footnotesize
+% gloss: one-sided shadow
+% gloss: strict join
+\begin{enumerate}[leftmargin=1.3em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  % gloss: row
+  % gloss: model admission
+  % gloss: original admission
+  % gloss: strengthened admission
+  % gloss: mechanism coverage
+  % gloss: join-decision error
+  % gloss: unclassified residual
+  \item \textbf{Passive sensors hit a coin-flip wall (\cref{sec:underdetermination}):} Combining force, entanglement, temporal-Bell, and strain sensors across $1{,}215$ symbolic rows, neither original nor strengthened model admission settles any case ($0/1{,}215$). On all $810$ non-direct rows under original admission, every matching record admits an unclassified residual; on every row, two actively sourced models share identical four-sensor statistics yet opposite join status (worst-case join-decision error $\ge 1/2$).
+  \item \textbf{Ruling out one-sided reductions does not certify a join (\cref{sec:robust_crossed}):} Finite-error closeness alone never excludes arbitrary reduction. We prove sufficient finite-error bounds and construct one finite crossed-preparation apparatus; locking its mediator yields a twin that fails both shadow certificates yet remains unclassified on its mediated row.
+  % gloss: signal enclosure
+  % gloss: acceptance half-width
+  % gloss: judged by outcomes alone
+  \item \textbf{Sufficient active controls break the deadlock (\cref{sec:interventions_transfer}):} On that pair under base signal enclosure, a succeeded near-zero real-coherence control outcome with balanced populations (acceptance half-width $h_w = 1/8$, judged by outcomes alone, not certifying a diagonal state) separates the two models. Adding exact matched opposite-parent pairs enclosed by apparatus-covering disjoint readout intervals excludes both shadows across compatible models (omitting them leaves a third compatible model); a separate calibrated channel achieves error $\le \alpha$, strictly beating $1/2$ once calibration establishes $\alpha < 1/2$.
+  % gloss: CHSH
+  % gloss: BMV
+  % lint: program begin
+  \item \textbf{Concrete prospective tests (\cref{sec:interventions_transfer,sec:calibrated_regions}):} Orientation-sensitive frame-transfer rules show which experimental distinctions survive changes of description. Three calibrated benchmarks then map concrete laboratory targets for BMV entanglement, temporal CHSH visibility, and two-frequency classical--quantum strain noise, backed by consumed foundations (\cref{sec:foundations_s01}), Six Birds methodology (\cref{sec:six_birds}), and full scope boundaries (\cref{sec:scope_open}; \textbf{zero laboratory measurements were performed}).
+  % lint: program end
+\end{enumerate}
+\end{shaded}
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip
+
+\input{sections/01_intro}
+\input{sections/02_setup}
+\input{sections/03a_underdetermination_census}
+\input{sections/03b_acquisition_and_lower_bound}
+\input{sections/04_robust_exclusion_and_crossed}
+\input{sections/05a_interventional_adequacy}
+\input{sections/05b_frame_transfer}
+\input{sections/06_calibrated_regions}
+\input{sections/07_foundations_stages0_1}
+\input{sections/09_six_birds_methodology}
+\input{sections/10_scope_verification_open}
+
+\clearpage
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\counterwithin{table}{section}
+\input{sections/app_g_stages03_formal}
+\input{sections/app_a_proofs}
+\input{sections/app_b_stage4_controls}
+\input{sections/app_cd_extension_and_stage_controls}
+\input{sections/app_ef_verification_index}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

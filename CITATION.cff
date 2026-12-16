@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this paper, Lean 4 formalization, or verification scripts, please cite this work as below."
+title: "Observational Underdetermination and Interventional Identifiability at the Quantum-Gravity Interface"
+type: software
+authors:
+  - family-names: "Tsiokos"
+    given-names: "Ioannis"
+    affiliation: "Automorph Inc."
+    email: "ioannis@automorph.io"
+    orcid: "https://orcid.org/0009-0009-7659-5964"
+repository-code: "https://github.com/ioannist/six-birds-qg-gr"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.24815086"
+license: "CC-BY-4.0"
+keywords:
+  - "quantum gravity"
+  - "gravitationally induced entanglement"
+  - "indefinite causal order"
+  - "classical-quantum gravity"
+  - "operational quantum theory"
+  - "Lean 4"
+  - "formal verification"
+  - "Six Birds"
+abstract: >-
+  Lean 4.28.0 formalization, exact symbolic verification scripts, Stage 4
+  symbolic outcome table (1,215 rows), and LaTeX manuscript investigating
+  observational underdetermination, finite-error factorization exclusions,
+  crossed-preparation apparatuses, non-circular interventional identifiability,
+  operational frame transfer, and prospective calibrated tests at the
+  quantum--gravity interface. No laboratory measurements were performed.

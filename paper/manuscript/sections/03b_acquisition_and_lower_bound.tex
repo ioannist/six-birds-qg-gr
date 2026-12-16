@@ -1,0 +1,110 @@
+\subsection{Record acquisition and the passive join-decision floor}\label{subsec:s4_acquisition}
+
+Even if qualitative symbolic rows never isolate one class, could finite-shot four-sensor statistics distinguish a strict join from a preparation-restricted non-join model?
+Using statistical experiment comparison~\citep{Blackwell1953,LeCam1973}, we construct on every one of the $1{,}215$ rows a same-statistics pair with opposite $\JoinLab$ status, forcing passive record-only join-decision error $\ge 1/2$, and summarize the four-sensor acquisition budget (\cref{tab:s4_sensors}, Box~\ref{box:stat_accounting}).
+Here \emph{active sourcing} means the gravitating source is actively coupled during the protocol (distinct from the source-off transport branch analyzed in \cref{sec:robust_crossed}).
+
+\begin{theorem}[Row-wise passive join-decision lower bound; \gtag{S}]\label{thm:s4_passive_floor}
+On every one of the $1{,}215$ symbolic rows $r$, passive four-sensor statistics cannot decide $\JoinLab$ better than a coin flip.
+Specifically, there exists an actively sourced same-statistics pair $(m, m_{\mathrm{fix}})$ with opposite $\JoinLab$ status obeying
+\begin{equation}\label{eq:passive_join_floor}
+  \max\bigl(1 - f(\mu_m),\, f(\mu_{m_{\mathrm{fix}}})\bigr) \ge \frac{1}{2}
+\end{equation}
+for every real-valued functional $f : \mathcal{P} \to \mathbb{R}$ on four-sensor distributions (worst-case join-decision error for any binary rule $f(\mu) \in [0, 1]$).
+Both models satisfy $B_{\mathrm{str}}(r)$, active sourcing, and all $14$ acquisition eligibility conditions (\cref{app:s4_acquisition_controls}), sharing identical product laws $\mu_m = \mu_{m_{\mathrm{fix}}}$, raw-record decoding ($\ge 19/20$ acquisition, preserving comparator, mechanism, and requested signs), and $B_{\mathrm{str}}(q)$ compatibility on every acquired row $q$.
+Whereas $m$ leaves matter, target, and mediator selectors free subject to the positive-order constraint and holds $\JoinLab$ at every acquired $q$, its mediator-locked twin $m_{\mathrm{fix}}$ obeys
+\begin{equation}\label{eq:mfix_certs}
+  \mathrm{cert}(q', \ell, m_{\mathrm{fix}}) \iff \ell = \Foreclose \;\wedge\; q'_{\mathrm{mech}} = \text{direct}
+\end{equation}
+across all rows $q'$ and classes $\ell$.
+\end{theorem}
+
+\paragraph{Physical content and twin construction.}
+The substantive content of \cref{thm:s4_passive_floor} is the existence of same-statistics twins encoding a physical difference in preparation access.
+In $m$, the matter, target, and mediator selectors vary freely subject to the positive-order constraint.
+We form $m_{\mathrm{fix}}$ by locking the mediator preparation slot to $m$'s tested coherent operating point while leaving the tested state, remaining selectors, measurement menu, sensor values, and decoder unchanged.
+On $m$, any lawful matching package reaches a diagonal control state via idempotent dephasing, whereas locking the coherent mediator forbids reaching any diagonal state.
+
+\paragraph{Why the $1/2$ floor holds and its scope.}
+Because $\mu_m = \mu_{m_{\mathrm{fix}}}$, inequality~\eqref{eq:passive_join_floor} follows algebraically for every real functional $f$ (attained at $1/2$ by a constant coin flip for $f \in [0, 1]$).
+This bound is scoped to active sourcing (not automatically transferring to the buffered source-off transport run in \cref{sec:robust_crossed}); here $m_{\mathrm{fix}}$ denotes this general row-wise locked twin, whereas \cref{sec:robust_crossed} constructs its specific crossed-apparatus counterpart $m_{\mathrm{twin}}$ on row $r_*$.
+
+\paragraph{Click impossibility vs.\ finite-shot four-sensor acquisition.}
+Can a single finite-copy instrument measure negativity directly as a click probability?
+No (\gtag{R}; proved in \cref{app:f03_click}): across the opposite-phase Bell-mixture line $\rho(\lambda) = \lambda\lvert\Phi^+\rangle\langle\Phi^+\rvert + (1-\lambda)\lvert\Phi^-\rangle\langle\Phi^-\rvert$, any fixed $n$-copy click probability is a degree-$\le n$ polynomial in $\lambda$, whereas negativity $\lvert\lambda - 1/2\rvert$ is non-analytic at $\lambda = 1/2$.
+
+Nonlinear multi-setting estimators bypass that obstruction.
+Our four-sensor acquisition protocol combines four independent finite-sample binary blocks under one product sampling law (\cref{tab:s4_sensors}).
+Its $14$ model-and-apparatus eligibility conditions group into row/mechanism admission, Newtonian/temporal/spectral source laws, pulse-response cap, and $1/100$ branch-mass gap (full list, guarded CHSH, baseline protocols, and $45 \to 20$ normalization in \cref{app:s4_acquisition_controls}).
+
+An outcome is \emph{acquired} when its raw record classifies as valid, passes error-model readiness and signal enclosure, and meets every requested precision width (plus mechanism and temporal readiness when applicable).
+A union bound across all four blocks bounds total enclosure failure by $\le 11/400$ ($2.75\%$), yielding per-experiment acquisition $\ge 389/400 \ge 19/20$ (\gtag{S}; ideal per-experiment acquisition only, not simultaneous across rows, uniform over all compatible models, or posterior confidence; Box~\ref{box:stat_accounting}).
+The finite-shot sample counts in \cref{tab:s4_sensors} are constructive concentration-inequality upper bounds proving \cref{thm:s4_passive_floor}'s high-probability acquisition (with $10^{84}$ driven by the $10^{-47}$ strain width alongside the estimator scale and failure budget), not proposed laboratory runtimes.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Four-sensor finite-shot acquisition budget (\gtag{S}; full estimator formulas and $14$ eligibility conditions in \cref{app:s4_acquisition_controls}). Total union-bound failure is $\le 11/400$, giving per-experiment acquisition $\ge 389/400 \ge 19/20$.}
+  \label{tab:s4_sensors}
+  \small
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.1cm} X >{\raggedright\arraybackslash}p{1.9cm} @{}}
+    \toprule
+    \textbf{Sensor Block} & \textbf{Settings $\times$ Trials} & \textbf{Estimator \& Precision Width} & \textbf{Failure Cap} \\
+    \midrule
+    Force contrast & $2 \times 10^8$ & Two-setting Newtonian contrast; width $\le 1/100$ & $\le 1/200$ \\
+    \addlinespace[3pt]
+    Tomography & $16 \times 1.6384 \times 10^{12}$ & Uniform rational-grid two-qubit tomography; width $= 1/200$ & $\le 1/100$ \\
+    \addlinespace[3pt]
+    Temporal parity & $4 \times 4 \times 10^{10}$ & Branch probability ($\le 1/10$) \& unclipped guarded $\mathcal{S}_{\mathrm{CHSH}}$ (width $1/2$ if $\hat{p}_{\mathrm{br}} \ge 1/200$, else $[0,0]$; \cref{app:s4_acquisition_controls}) & $\le 1/100$ \\
+    \addlinespace[3pt]
+    Strain pulse & $1 \times 10^{84}$ & Single-setting strain-noise pulse; width $\le 10^{-47}$ (theoretical) & $\le 1/400$ \\
+    \midrule
+    \textbf{Combined} & \textbf{Product sampling law} & \textbf{Union bound across all four independent blocks} & $\mathbf{\le 11/400}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{floatdiagbox}[tbp]{Statistical Accounting Scopes (\gtag{S}; Full Details in \cref{app:s4_acquisition_controls})}\label{box:stat_accounting}
+\footnotesize
+Under the $14$ eligibility conditions and product sampling law, four-sensor acquisition holds across three scopes:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1pt]
+  \item \textbf{Universal eligible-pair bound:} Every eligible pair $(r, m)$ obeys failure $\le 11/400$ (acquisition $\ge 389/400 \ge 19/20$).
+  \item \textbf{All-$1{,}215$-row existential bound:} Every row $r$ admits an eligible $m \in B_{\mathrm{str}}(r)$ with acquisition $\ge 19/20$ decoding to a valid row $q$ preserving comparator, mechanism, and requested signs ($m \in B_{\mathrm{str}}(q)$).
+  \item \textbf{Headline buffered-witness scope:} On all $45$ sequential, positive-entanglement, positive-order rows (collapsed to $20$ normalized rows in \cref{app:s4_acquisition_controls}), the buffered $\ShadowG$ witness (\cref{subsec:s4_buffered_clock}) achieves acquisition $\ge 389/400$ under both admission rules while keeping the row report at \emph{unclassified model}.
+\end{itemize}
+\end{floatdiagbox}
+
+\subsection{Mapping the 2025--26 entanglement-mediation debate onto the table}\label{subsec:s4_literature}
+
+Connected directly to \cref{thm:s4_810_unclassified,thm:s4_dual_admission}, five premise-restricted operator adapters clarify why recent analyses of gravitationally induced entanglement~\citep{Aziz2025_9714,Marletto2025_9969,Struyve2026_0991,Lin2026_3584,Diosi2026_0852,DiBiagio2026_2683,Marletto2025_7348,Schneider2026_9242,Sienicki2025_0717,Tang2026_3675,TibauVidal2026_3429} reach opposing verdicts on the same qualitative setup.
+
+\begin{proposition}[Premise-restricted mapping of five 2025--26 GIE proposals; \gtag{B} / \gtag{R}]\label{prop:s4_gie_adapters}
+We construct five premise-restricted model adapters representing mechanisms from Aziz--Howl~\citep{Aziz2025_9714}, Marletto--Oppenheim--Vedral--Wilson (MOVW)~\citep{Marletto2025_7348}, Di~Biagio~\citep{DiBiagio2026_2683}, Schneider--Huggett--Linnemann (SHL)~\citep{Schneider2026_9242}, and Sienicki--Sienicki~\citep{Sienicki2025_0717} (\gtag{B} for exact operator equations; \gtag{R} for literature interpretation).
+Their conclusions separate by source regularization, cutoff order, initial separability, local-product channels, and direct-pair couplings rather than comparator choice alone (Box~\ref{box:gie_proposals} and \cref{app:s4_literature_controls}).
+\end{proposition}
+
+\begin{floatdiagbox}[tbp]{How Five 2025--26 GIE Proposals Map onto the Outcome Table}\label{box:gie_proposals}
+\footnotesize
+Premise-restricted formal adapters (\gtag{B}) paired with reviewed source readings (\gtag{R}; classical-channel benchmarks~\citep{Kafri2014_0946,Tilloy2016_8705}).
+Full quantitative bounds and three perturbative cutoff controls (window non-flatness, stationary external-leg phase signs, and bare-global exterior vanishing) appear in \cref{app:s4_literature_controls}:
+\par\smallskip\noindent
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{0.16\linewidth} >{\raggedright\arraybackslash}p{0.40\linewidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Position} & \textbf{Mechanized Model Return \& Premises} & \textbf{Explicit Boundary / Control} \\
+\midrule
+Aziz--Howl \citep{Aziz2025_9714} & Separates occupation dictionary, finite-time exchange, static vs.\ moving readouts, finite-regulator nonzero signal, fixed-box limits, sharp-source divergence, and exterior vanishing. & No finite positive sharp-distribution canonical Newton source; fixed-box conditional densities converge with zero negativity; unconditioned exterior success vanishes separately from conditional ratios. \\
+\addlinespace[3pt]
+MOVW \citep{Marletto2025_7348} & Angle-$\theta$ truncation contrast: exact product rotation gives $0$ signal, while 2nd/4th-order Taylor truncations yield $\theta^4$ and $(2/9)\theta^6$ artifacts; causal-trigger non-mediation. & Constructed exterior cutoff and regulator defeat $o(g_c^2)$ coupling error (coupling $g_c$) for eventually normalized product spin families (constructed regulator family, not arbitrary cutoffs). \\
+\addlinespace[3pt]
+Di~Biagio \citep{DiBiagio2026_2683} & Spacelike causal-intervention independence, classical-trigger non-mediation, and finite direct Newtonian pair Hamiltonian yielding nonseparability from $\lvert ++\rangle$. & Non-additive pair Hamiltonian in a finite effective model; asserts no relativistic field reduction. \\
+\addlinespace[3pt]
+SHL \citep{Schneider2026_9242} & Same-connection zero relative work; fixed-background Newton--Cartan separability across regular sources, separable matter, and classical geometry. & Constant potential gauge shift gives zero relative work vs.\ nonzero naive static action; eliminated pair Hamiltonian is non-additive. \\
+\addlinespace[3pt]
+Sienicki--Sienicki \citep{Sienicki2025_0717} & Random-local-unitary channel separability with exact classical-register discard and trace preservation on mixed separable inputs. & Pre-entangled identity-channel boundary shows initial separability is substantive; shares actual-source and trigger controls. \\
+\bottomrule
+\end{tabularx}
+\end{floatdiagbox}
+
+Three separate perturbative control modules (\gtag{B}; full bounds in \cref{app:s4_literature_controls}) further isolate why perturbative GIE analyses diverge.
+Boundary responses can shift by $> 50\%$ across a spectral window, printed versus balanced phase signs alter the diagonal external-leg Wick term, and taking the exterior spatial cutoff to infinity drives unconditioned spin success to zero separately from normalized conditional ratios.
+
+Because passive four-sensor records stall on every row and suffer join-decision error $\ge 1/2$, we turn in \cref{sec:robust_crossed} to finite-error shadow exclusions, the buffered gravitational clock, and one crossed-preparation apparatus built for active intervention.

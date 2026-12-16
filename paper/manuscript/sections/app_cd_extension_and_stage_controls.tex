@@ -1,0 +1,296 @@
+\section{Extension Controls for Sections 4--6}\label{app:ext_controls}
+
+This appendix archives the positive and negative controls supporting \crefrange{sec:robust_crossed}{sec:calibrated_regions}, specifying the exact boundary witnesses that prevent overclaiming from finite-error exclusions, interventional checks, operational frame maps, or calibrated benchmarks.
+Unless marked otherwise, each control carries the \gtag{S} or \gtag{S+E} badge noted in its subsection (Box~\ref{box:evidence_legend}).
+
+\subsection{Finite-error exclusion and crossed-apparatus controls}\label{app:ext_r1_r2}
+
+Four sets of controls delimit \cref{prop:steep_interpolator,thm:robust_exclusions,thm:crossed_setup,thm:restricted_twin}, guarding against tight-boundary overclaims, Hilbert-space or classical-mediation conflation, preparation cross-leakage, and witness estimator instability.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \emph{Sharp $2$-Lipschitz equality boundary (\gtag{S}):} Assume independent input and output discrepancy laws $\Delta_{\mathrm{in}}, \Delta_{\mathrm{out}}$, Lipschitz slope $K = 2$, and error budgets $\eta_{\mathrm{in}} = \eta_{\mathrm{out}} = 1/100$.
+  Whenever four simultaneous measurement enclosures ($\le 1/100$) hold on one shared input pair $(x, y)$ with measured discrepancies $\hat{\Delta}_{\mathrm{in}} \le 1/10$ and $\hat{\Delta}_{\mathrm{out}} > 13/50$, every $2$-Lipschitz factorization is excluded universally.
+  Conversely, the lawful $2$-Lipschitz map $x \mapsto 2x$ attains $\hat{\Delta}_{\mathrm{out}} = 13/50$ at $\hat{\Delta}_{\mathrm{in}} = 1/10$ under all four enclosures for the Boolean fixture
+  \[
+    \bigl(q_{\mathrm{in}}(\mathrm{false}), q_{\mathrm{in}}(\mathrm{true})\bigr) = \bigl(0,\, \tfrac{3}{25}\bigr), \quad
+    \bigl(q_{\mathrm{out}}(\mathrm{false}), q_{\mathrm{out}}(\mathrm{true})\bigr) = \bigl(0,\, \tfrac{6}{25}\bigr),
+  \]
+  with measured values $(1/100, 11/100)$ and $(-1/100, 25/100)$.
+  \item \emph{Four concrete physical split and foreclosure controls (\gtag{S+E}):}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=2pt]
+    \item On the nominal quantum switch (injectively represented by valid switch process matrices), varying sector-$0$ gravitational weight from $1/3$ to $2/3$ at identical $q_Q$ gives exact real-part gap $1/3$.
+    For any input discrepancy law, monotone modulus $\omega_{\mathrm{mod}}$, and nonnegative budgets $\eta_{\mathrm{in}}, \eta_{\mathrm{out}}$, absolute output discrepancy excludes $\omega_{\mathrm{mod}}$-regular factorization of that real weight whenever $2\eta_{\mathrm{out}} + \omega_{\mathrm{mod}}(2\eta_{\mathrm{in}}) < 1/3$.
+    \item On the faithfully represented Hilbert-space comparison model, that same sector-$0$ weight split at equal $q_Q$ excludes $\ShadowQ$ and every $\ShadowQ$ certificate across all rows despite faithful Hilbert-space representation.
+    \item On the fair classical mediator, every two-qubit density $\rho$ yields a normalized trace-$1$ classical--quantum joint state, yet varying the input from $\lvert 00\rangle$ to $\lvert +0\rangle$ at equal mediator weights $(1/2, 1/2)$ separates the real $((0,0),(1,0))$ entry of $q_Q$ by $1/4$.
+    Under the same discrepancy, monotonicity, and nonnegativity hypotheses, absolute output discrepancy excludes $\omega_{\mathrm{mod}}$-regular factorization of that real entry whenever $2\eta_{\mathrm{out}} + \omega_{\mathrm{mod}}(2\eta_{\mathrm{in}}) < 1/4$.
+    \item For every comparator $\kappa$, on the all-negative sequentially mediated row, a non-null lawful mediated witness with positive coupling $2/\sqrt{10{,}001}$ lies inside the declared mediated family and horizon $\Hor = 32{,}768$.
+    It satisfies lawful common-record compatibility, row guards, and a $\ShadowQ$ certificate (while excluding $\ShadowG$), refuting universal non-refinement on that common record.
+    Because an uncoupled null model also fits that same common record, valid classification still produces the \emph{no-contact} report; separately, $\Foreclose$ holds on row $r$ if and only if $r$ is a direct-interaction row.
+  \end{enumerate}
+  \item \emph{Crossed-apparatus leakage controls (\gtag{S}):}
+  Generically, if changing either seed of a model's adopted preparation plan alters the opposite parent readout, both source independence and $\JoinLab$ fail for that model.
+  Concretely, replace the crossed apparatus's adopted preparation plan by either a quantum-to-gravitational leak (target $\lvert 1\rangle$ forcing mediator weight $2/3$) or a gravitational-to-quantum leak (weight $2/3$ forcing target $\lvert 1\rangle$).
+  Both modified plans break source independence and their bundled strict-join package certificates without refuting $\JoinLab$ on the unchanged apparatus.
+  \item \emph{Switch witness estimator-sensitivity control (\gtag{R}; \hyperref[rem:switch_sensitivity]{Witness-sensitivity Remark in \cref{app:s1_switch_formal}}).}
+  Inverting the $16$ local projectors per party across $16^3 = 4{,}096$ settings ($1 + 5\cdot 4{,}096 = 20{,}481$ primitive calls) without reading stored dual tables yields exactly $613$ nonzero real weights with $\ell_1$-norm $1{,}154$.
+  Under uniform simultaneous per-setting absolute probability error $\varepsilon_{\mathrm{prob}}$, score error is at most $1{,}154\,\varepsilon_{\mathrm{prob}}$, so $\varepsilon_{\mathrm{prob}} < 1/18{,}464$ suffices to preserve the coherent negative sign ($-1/16$).
+  Under an auxiliary one-independent-trial-per-setting model (not implied by primitive-call payment), single-sweep variances equal $81{,}637/2{,}048$ (real coherent), $78{,}277/2{,}048$ (dephased), and $79{,}221/2{,}048$ (imaginary coherent).
+  Along convex mixtures $g_{\mathrm{mix}} W_{\mathrm{coh}} + (1 - g_{\mathrm{mix}}) W_{\mathrm{deph}}$ ($g_{\mathrm{mix}} \in [0, 1]$) of the coherent and dephased switch process matrices $W_{\mathrm{coh}}$ and $W_{\mathrm{deph}}$, the expected witness $31/16 - 2 g_{\mathrm{mix}}$ crosses zero at $g_{\mathrm{mix}} = 31/32$.
+\end{enumerate}
+
+\subsection{Non-circularity controls and optional-field semantics for interventional adequacy}\label{app:ext_r3}
+
+\paragraph{Optional-field and metadata semantics (\gtag{S}).}
+Within any non-circular interventional record $d^+$ (\cref{subsec:interventional_records}), instrument-provenance metadata logs calibration identifiers and nominal tolerances without certifying physical coverage.
+An optional source on/off reading carries individually optional rational intervals for the model's on-state force signal and branch-$0$ absolute CHSH score, imposing no constraint on off-state fields; an optional witness-and-recombination field imposes no compatibility constraint.
+
+Nine explicit controls guard \cref{thm:interventional_adequacy,prop:interventional_laws,cor:calibrated_alpha} against circularity, hidden command dependence, and acceptance half-width overclaims (\gtag{S}, except the explicitly marked \gtag{W} general converse in item~4):
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Command-label invariance:} Changing only the requested preparation command on a control-coherence reading leaves compatibility unchanged on every model.
+  \item \emph{Failed preparation attempts:} Any control reading marked failed satisfies control-reading compatibility vacuously on every model without weakening base signal enclosure or other record constraints.
+  \item \emph{Silent old-state reading:} Requesting a diagonal control state while reporting coherent $\operatorname{Re}\rho_{01} \in [3/8, 5/8]$ and populations $\rho_{00}, \rho_{11} \in [3/8, 5/8]$ remains control-reading compatible with both the crossed apparatus $m_*$ and its mediator-locked twin $m_{\mathrm{twin}}$.
+  \item \emph{Half-width disjointness and overlap witnesses:} For rational $h_w \ge 0$, the symmetric intervals $[-h_w, h_w]$ (center $0$) and $[1/2 - h_w, 1/2 + h_w]$ (center $1/2$) are strictly disjoint for every $h_w < 1/4$, touch at $1/4$ for $h_w = 1/4$, and overlap at $1/4$ for $h_w = 3/8$.
+  Meanwhile, $m_{\mathrm{twin}}$ itself remains excluded for every $h_w < 1/2$ because its coherence $1/2$ stays outside $[-h_w, h_w]$; the general converse that both intervals contain $1/4$ for all $h_w \ge 1/4$ is \gtag{W}.
+  \item \emph{Third-model survivor without readout intervals:} Under base signal enclosure for $m_*$, omitting calibrated readout intervals admits a distinct third compatible model (with capacity $131{,}073$) for every rational $h_w \ge 0$, blocking singleton identification from coherence-and-population checks alone.
+  \item \emph{Empty, unclassified, and label-supporting family separation:} Replacing the base force interval on row $r_*$ (which requires force $> 26/1000 = 13/500$) with $[0, 1/100]$ yields a conflicting record $d^+_{\mathrm{bad}}$ with an empty compatible family $B^+(r_*, d^+_{\mathrm{bad}}) = \emptyset$.
+  This empty family is mutually exclusive from inhabited unclassified families (witnessed by $\{m_{\mathrm{twin}}\}$) and label-supporting families.
+  For any passive base record enclosing $m_*$, the full combined record at $h_w = 1/8$ witnesses label support via $\{m_*\}$, isolating $\JoinLab$ on $\{m_*, m_{\mathrm{twin}}\}$ rather than across the full enlarged compatible family.
+  \item \emph{Provenance, audit, error-model, and spectrum classifier controls:} Relabeling a raw record's provenance domain tag leaves raw-record classification and signal enclosure invariant universally.
+  Omitting all three mechanism-evidence fields forces an unresolved mechanism.
+  Marking the error model unvalidated forces readiness to fail and collapses all four observable row coordinates to unknown, while omitting the strain spectrum on an otherwise valid record preserves valid classification with an unknown strain coordinate.
+  \item \emph{Calibrated Bernoulli product realization:} Coupling the shared passive four-sensor law on $\{m_*, m_{\mathrm{twin}}\}$ with $\operatorname{Bernoulli}(1 - \alpha)$ on $m_*$ and $\operatorname{Bernoulli}(\alpha)$ on $m_{\mathrm{twin}}$ yields disjoint measurable decision slices.
+  These slices achieve exact error $0$ at $\alpha = 0$ and error $\le \alpha$ across all $\alpha \in [0, 1]$ ($\le 1/20$ at $\alpha = 1/20$) without deriving empirical calibration.
+  \item \emph{Separation of passive lower bounds:} The passive four-sensor $\ge 1/2$ join-decision floor on $\{m_*, m_{\mathrm{twin}}\}$ is established independently of the row-wise sourced Stage~4 lower bound in \cref{thm:s4_passive_floor}.
+\end{enumerate}
+
+\subsection{Operational frame-transfer and margin-survival controls}\label{app:ext_r4}
+
+Six control groups bound \cref{thm:frame_transfer,prop:frame_counterexamples,thm:margin_transfer} (\gtag{S}, with exact symbolic corroboration on the witness values and margins), guarding against non-injective readout collapse, non-surjective state maps, uncalibrated or dephased causal-order mimics, comparator non-transfer, and margin-equality failure:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Four generic non-transfer counterexamples and budget-certificate necessity:}
+  (a) Collapsing $R_{\mathrm{obs}}$ to a constant on a two-state Boolean frame destroys combined-parent strictness even with surjective $\mathcal{T}$, making $w_{\mathrm{obs}}$ factor through $(q_Q, q_G)$ in the destination.
+  (b) Collapsing $R_Q$ to a constant breaks positive factorization $q_G = f \circ q_Q$ even when $\mathcal{T}$ is surjective and $R_G$ is injective.
+  (c) Embedding a two-state source frame into a three-state destination with an unreached state (where destination $(q_Q, q_G)$ takes $(0, 0)$ and $(0, 1)$ on states $0$ and $2$) breaks positive factorization off $\operatorname{im}(\mathcal{T})$ even when $R_Q, R_G, R_{\mathrm{obs}}$ are identities.
+  (d) A state bijection $\mathcal{T}$ and readout bijections commuting on all passive readouts fail intervention transfer when source dynamics act trivially while destination dynamics flip the Boolean state.
+  (e) Separately, even an identity operational frame map preserving strictness fails to transfer an auxiliary budget inequality ($2 \le 3$ in the source versus $\neg(5 \le 3)$ in the destination).
+  \item \emph{Positive affine rescaling and nominal pullback:} On $m_*$, the commuting map $w_{\mathrm{obs}} \mapsto 2w_{\mathrm{obs}} + 3$ sends $-1/16 \mapsto 23/8$ and $31/16 \mapsto 55/8$, doubling the strict gap from $2$ to $4$ and transferring comparison and schedule non-factorization.
+  Separately, pulling $m_*$ back onto the positive nominal operational state space preserves its $64$-dimensional process matrix and matches the nominal terminal witness probe.
+  \item \emph{Directed static chronological map and time-delocalized boundary:} A directed static map (trivial intervention alphabet, identity readout maps) embeds positive-diagonal chronological switch preparations into the static crossed frame without asserting injectivity of $\mathcal{T}$.
+  It transports the exact witness contrast ($-1/16$ versus $31/16$, gap $2$) and combined-parent strictness forward.
+  In the companion time-delocalized representation~\citep{Oreshkov2019_7594}, evaluating the bit-flip operator confirms that neither its delocalized input-port nor output-port image equals its designated time-local tensor-factor representation.
+  \item \emph{Two causal-order non-transfer controls:} The uncalibrated definite-order controller implements a setting-independent two-order mixture (order weight $1/2$, definite causal order within each selected single-use run) reproducing every native word and instrument-tree output and runtime witness $-1/16$.
+  Conditional on the selected $A$-first branch, however, it fails unitary calibration at a reachable probability-one bit-flip invocation, producing physical target-$0$ readout $1$ versus advertised readout $0$.
+  The dephased causal-mixture escape matches initial $(q_Q, q_G)$ and the dephased process, yet differs by $1/2$ on the empty-word Hadamard recombination test and scores $31/16$ versus $-1/16$ (gap $2$).
+  \item \emph{Same-model comparator non-transfer:} The $17$-step quantum-field mediator control lies in $B(r)$ on its positive-$\cQFT$ row, matches the field-mediated reduced two-qubit state, satisfies $\mathcal{N} \ge 1/8 > 11/1000$, passes $\cQFT$, and fails $\cGPT$, refuting both universal and row-conditioned $\cQFT \Rightarrow \cGPT$ transfer.
+  \item \emph{Quantitative margin boundary and continuum companions:} Assuming the discrepancy bound $\lvert\Delta_{\mathrm{phys}} - 1/2\rvert \le 1/8 + 1/8 + 1/16 = 5/16$ at $\Delta_N = 1/2$ enforces $\Delta_{\mathrm{phys}} \ge 3/16 > 0$.
+  At equality $(e_{\mathrm{disc}}, e_{\mathrm{model}}, e_{\mathrm{cal}}) = (1/4, 3/16, 1/16)$ (total error $1/2$), there exists a compatible physical contrast $\Delta_{\mathrm{phys}} = 0$ satisfying $\lvert\Delta_{\mathrm{phys}} - 1/2\rvert \le 1/2$.
+  Continuum Bridges~2 and~4 (\cref{thm:c2_black_holes,thm:c4_einstein}) are explicitly recorded as continuum companions rather than instances of Continuum Bridge~1's Lipschitz transfer theorem.
+\end{enumerate}
+
+\subsection{Sixteen calibrated-benchmark controls}\label{app:ext_r5}
+
+Sixteen explicit controls verify the boundaries of \cref{thm:bmv_negativity,prop:buffered_clock_r5,thm:depolarized_chsh,thm:cq_two_freq}, indexed with individual grades in \cref{tab:r5_controls} (badges per Box~\ref{box:evidence_legend}; items~11 and~16 record narrower script checks separately from their \gtag{S} Lean proofs).
+They group into the joint witness (item~1), BMV, clock, and source controls (items~2--7), temporal CHSH controls (items~8--11), CQ strain-noise controls (items~12--14 environmental, item~15 non-environmental), and the provenance audit (item~16).
+Here Block~1 parameters are coupling $b$, pulse duration $T_p$, visibility $v$, temporal CHSH $\mathcal{S}_{\mathrm{CHSH}}$, and clock lapse $\lambda_b$; Block~2 parameters are decoherence $d_0$, Planck-mass parameter $m_p$, cutoff $\mu$, frequency $\Omega$, normalized margin $u$, and strain PSD $S_h$:
+
+\begin{table}[tbp]
+  \centering
+  \caption{Summary and individual evidence grades of the $16$ calibrated-benchmark controls in \cref{app:ext_r5} (badges per Box~\ref{box:evidence_legend}; full verbatim specifications follow in the numbered list).}
+  \label{tab:r5_controls}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.92}
+  \begin{tabularx}{\textwidth}{@{} r l >{\raggedright\arraybackslash}p{4.3cm} X @{}}
+    \toprule
+    \textbf{\#} & \textbf{Grade} & \textbf{Control} & \textbf{Core Verified Return} \\
+    \midrule
+    1 & \gtag{S} & Joint Cartesian product witness & Simultaneous Block~1 $(1,150\pi,1)$ and Block~2 tangent survival \\
+    2 & \gtag{S+E} & $2\pi$-recurrence unresolved datum & $\mathcal{N}=0$ leaves $b>0$ unresolved ($(1,300\pi,0)$ vs.\ $(0,150\pi,0)$) \\
+    3 & \gtag{S+E} & Weak-phase defeat \& force rejection & $\forall\varepsilon>0\,\exists b>0$ with $0<\mathcal{N}<\varepsilon$; $b\in[1/2,1]$ rejects $b=0$ \\
+    4 & \gtag{S+E} & Four-point controlled-phase table & $\phi \in \{0, \pi/2, \pi, 2\pi\} \mapsto \mathcal{N} \in \{0, \sqrt{2}/4, 1/2, 0\}$ \\
+    5 & \gtag{S+E} & Buffered clock & $t_{\mathrm{trig}} \in (3/8, 2]$, completion $< t_{\mathrm{finish}}$, branch-$0$ at $b=0$ \\
+    6 & \gtag{R} & Withheld unbuffered clock contrast & Fires early in $(-5/8, 0)$ at $b=0$; explicitly withheld \\
+    7 & \gtag{S+E} & Exchanged-source control ($b=1/2$) & Inverse-distance holds yet fails unit calibration \& $[1,1]$ force \\
+    8 & \gtag{S+E} & Exact CHSH boundary non-detection & Equality $v = v_* = 201/(200\sqrt{2})$ fails strict detection \\
+    9 & \gtag{S+E} & Positive CHSH witness ($v=3/4$) & Branch mass $1/2 \ge 1/100$ and $3\sqrt{2}/2 - 1/100 > 2$ \\
+    10 & \gtag{S+E} & Low-probability branch gate & Mass $99/10^4 < 1/100$ fails even at $\mathcal{S}_{\mathrm{CHSH}} = -2\sqrt{2}$ \\
+    11 & \gtag{S}\textsuperscript{a} & Unrestricted real-$v$ identity & Branch mass $1/2$ and score $-2\sqrt{2}v$ for all $v \in \mathbb{R}$ \\
+    12 & \gtag{S+E} & Tangent survival vs.\ $u=9/10$ & At $(100,30,1)$, $u=1$ unique $d_0$; $u=9/10$ rejects all $d_0>0$ \\
+    13 & \gtag{S+E} & Two-frequency disjointness \& $99/10^{48}$ & At $\mu=30, u=13/12$, $d_+(300)<d_-(100)$ ($\forall m_p>0$); inclusive vs.\ strict $99/10^{48}$ \\
+    14 & \gtag{S+E} & Sub-threshold zero-support band & $\Omega\le 2\mu \Rightarrow S_h=0$; $(100,50,1)$ leaves $d_0\le 1$ unresolved \\
+    15 & \gtag{S+E} & Non-environmental noise control & Compatible $\cGPT$-classical witness with PSD $3/10^8$ at $\Omega=100$ \\
+    16 & \gtag{S}\textsuperscript{a} & Four-field provenance audit & Universal domain-tag invariance; synthetic relabeling fails 3 fields \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip\raggedright\scriptsize
+  \textsuperscript{a}Items~11 and~16 carry narrower symbolic script checks separately from their \gtag{S} Lean theorems (see numbered entries below).
+\end{table}
+\FloatBarrier
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Joint compatible Cartesian product witness (\gtag{S}):} On Block~1, $(b, T_p, v) = (1, 150\pi, 1)$ satisfies $b \in [1/2, 1]$, $\mathcal{N} = 1/2 \in [1/4, 1/2]$, $\lvert\mathcal{S}_{\mathrm{CHSH}}(1)\rvert = 2\sqrt{2} > 2 + 1/100$, and clock lapse $\lambda_1(10) \in (0, 1)$.
+  On Block~2, setting $(m_p, \mu) = (1, 30)$ with
+  \[
+    d_0 = \sqrt{\frac{B_{\mathrm{CQ}}(100, 30, 1)}{A_{\mathrm{CQ}}(100, 30)}},
+    \qquad
+    S_h(100) \le 2\sqrt{A_{\mathrm{CQ}}(100, 30)\, B_{\mathrm{CQ}}(100, 30, 1)}
+  \]
+  (and $\Omega_2 = 300$ unconstrained) confirms simultaneous compatibility across both decoupled blocks without artificial coupling.
+  \item \emph{$2\pi$-recurrence unresolved source datum:} Fixing exact $\mathcal{N} = 0$ with unconstrained coupling $b \in [0, 1]$ and unconstrained temporal-CHSH and clock-lapse observations leaves $b > 0$ unresolved via compatible witnesses $(b, T_p, v) = (1, 300\pi, 0)$ and $(0, 150\pi, 0)$.
+  \item \emph{Weak-phase floor defeat and zero-coupling rejection:} Within the registered phase and calibration domain, for every $\varepsilon > 0$ some $b > 0$ gives positive phase $\phi > 0$ and strictly positive negativity $0 < \mathcal{N}(\phi) < \varepsilon$ at $T_p = 150\pi$; separately, calibrated force data $b \in [1/2, 1]$ reject $b = 0$.
+  \item \emph{Exact four-point controlled-phase checkpoints:} At $(b, T_p) = (0, 150\pi), (1, 75\pi), (1, 150\pi), (1, 300\pi)$, phase $\phi$ takes values $0, \pi/2, \pi, 2\pi$ with exact two-qubit negativities $0, \sqrt{2}/4, 1/2, 0$.
+  \item \emph{Buffered clock timing and source-off preservation:} Across $b \in [0, 1]$, every trigger instant $t_{\mathrm{trig}}$ lies in $(3/8, 2]$ and satisfies $t_{\mathrm{trig}} + 100 + t_{\mathrm{hold}} + 100 < t_{\mathrm{finish}}$ (with hold duration $t_{\mathrm{hold}}$ and finish time $t_{\mathrm{finish}}$ as in \cref{prop:buffered_clock_r5}).
+  At $b = 0$, the schedule implements the fixed ordered branch-$0$ gate product; at $b = 1$, arrival and temporal operations coincide.
+  \item \emph{Withheld unbuffered clock contrast (\gtag{R}):} The unbuffered Newtonian clock schedule (\cref{prop:s4_buffered_clock}) fires before transport completion in $(-5/8, 0)$ when $b = 0$ and remains withheld.
+  \item \emph{Exchanged-source gravitational control:} A half-strength Newtonian source ($b = 1/2$) satisfies the inverse-distance law with potential $-1/200$ at separation $100$ (versus $-1/100$ for unit source) and force signal $1/2$, while failing unit-source calibration, shared-source identity, and unit-force enclosure $[1, 1]$.
+  \item \emph{Exact CHSH boundary non-detection:} At $v = v_* = 201/(200\sqrt{2})$, the strict threshold $2 < \lvert\mathcal{S}_{\mathrm{CHSH}}(v)\rvert - 1/100$ fails at equality.
+  \item \emph{Positive CHSH detection witness:} At $v = 3/4$, branch mass $1/2 \ge 1/100$ and $2 < 3\sqrt{2}/2 - 1/100$ satisfy temporal detection.
+  \item \emph{Low-probability branch-mass gate control:} A branch of probability mass $99/10^4 < 1/100$ fails detection even at maximal signed CHSH score $-2\sqrt{2}$ (magnitude $2\sqrt{2}$).
+  \item \emph{Unrestricted real-$v$ algebraic branch identity (\gtag{S}; nonnegative symbolic check):} Lean proves branch mass $1/2$ and signed score $-2\sqrt{2} v$ algebraically for every real $v \in \mathbb{R}$, kept distinct from the physical benchmark $v \in [0, 1]$ and from the symbolic script declaring $v \ge 0$.
+  \item \emph{Unique tangent survival and single-frequency exclusion:} At $(\Omega, \mu, m_p) = (100, 30, 1)$ (where $(100^2 - 4\cdot 30^2)^{1/2} = 80$ and the source threshold factor $(\Omega^2 - 4\mu^2)^{3/2}$ equals $512{,}000$), margin ratio $u = 1$ admits unique $d_0 = (B_{\mathrm{CQ}}/A_{\mathrm{CQ}})^{1/2}$, whereas $u = 9/10$ uniformly rejects every $d_0 > 0$.
+  \item \emph{Two-frequency joint disjointness and sensitivity-boundary distinction:} At $\Omega_1 = 100, \Omega_2 = 300, \mu = 30, u = 13/12$, Lean proves individual feasibility and $d_+(300) < d_-(100)$ for every $m_p > 0$ (instantiated at $m_p = 1$); exact symbolic code corroborates the $m_p$-independent ratio $(d_-(100)/d_+(300))^2 = 1{,}152{,}784/673{,}569 > 1$.
+  Separately, the point interval $[99/10^{48}, 99/10^{48}]$ yields inclusive negative classification and negative threshold compatibility, whereas $S_h(100) = 99/10^{48}$ violates the strict below-sensitivity predicate.
+  \item \emph{Sub-threshold zero-support compatibility and unresolved datum:} Whenever $\Omega \le 2\mu$, $S_h(\Omega) = 0$ identically; at $(\Omega, \mu, m_p) = (100, 50, 1)$ with observed $S_h(100) = 0$ ($\Omega_2 = 300$ unconstrained), both $d_0 = 1$ and $d_0 = 2$ survive, leaving $d_0 \le 1$ unresolved.
+  \item \emph{Non-environmental alternative-noise control:} For every comparator $\kappa$, on its comparator-indexed positive-strain row, there exists a compatible model with a non-environmental noise source obeying the spectral law and predicted strain power spectral density $3/10^8$ at $\Omega = 100$.
+  This existential witness satisfies positive-threshold compatibility, within-refinement membership, and $\cGPT$ classicality, preventing universal exclusion of all classical--quantum noise mechanisms.
+  \item \emph{Four-field provenance-gated admissibility control (\gtag{S}; narrower benchmark script):} Lean proves universally that relabeling any raw record's domain tag leaves classification and signal enclosure invariant.
+  Relabeling the synthetic normalized unit-force record as empirical satisfies the empirical-domain tag yet fails the remaining three provenance fields (normalized-model-only flag, independent laboratory calibration, and verified source identity) and fails force enclosure on the half-strength exchanged model.
+  The narrower symbolic script checks scalar-classifier invariance and three provenance conditions on that test instance without proving the universal raw-record theorem or the fourth source-identity condition.
+\end{enumerate}
+
+\section{Stages 0--3 Auxiliary Controls and Stage 2--3 Proof Sketches}\label{app:stage_controls}
+
+This appendix records the auxiliary negative controls for Stages~0--1 and pairs positive proof sketches with explicit negative falsifiers for Stages~2--3, auditing the consumed substrates summarized in \cref{sec:foundations_s01} and the formal companion theorems in \cref{app:stages03_formal}.
+Every result retains the evidence badge of its parent section, keeping positive derivations strictly separate from negative controls.
+
+\subsection{Stages 0--1 auxiliary controls}\label{app:s01_aux_controls}
+
+Four control groups bound the finite-interface, modular, mediation, and switch results of \cref{sec:foundations_s01} (\gtag{B}, except explicitly marked \gtag{B+E} and \gtag{R} items):
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Core amplification and nonlinear squaring controls (\cref{thm:oaqec,prop:adequacy_residual}):}
+  Ordinary matrix transpose is positive on every finite system.
+  Yet its block amplification on the normalized two-qubit Bell state gives quadratic form $-1$ on the unnormalized singlet vector (squared norm $2$; $-1/2$ after normalization), refuting complete positivity without Kraus structure.
+  Companion core controls reject deleting off-diagonal ancilla blocks, wrong tensor-index swaps, and dropping Kraus completeness (the zero map loses trace), while verifying $2 \to 3$ isometric inclusion and empty-ancilla behavior.
+  Separately, on the $8$-dimensional three-qubit family (Family~A of \cref{prop:adequacy_residual,prop:finite_int}), the Hermitian operator $X \otimes X \otimes I$ recovers the parameter linearly, whereas squaring it yields the identity and constant expectation $1$.
+  This constant squared readout forces pairwise prediction error at least $1/4$ and refutes target return, separating linear minimum repair from nonlinear distortion.
+  \item \emph{Conditioning, rare-branch failure, and sparse-parity tensor-network boundary controls (\cref{prop:jensen_switch,thm:modular_firstlaw}):}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{Rare-branch posterior variance and mean-field controls:} Take a uniform binary source $s_{\mathrm{val}} \in \{0, 1\}$ with a three-report channel assigning probability $3/4$ to the true value and $1/4$ to an ambiguous report $u = 2$, paired with decoder $u = 1 \mapsto 1$ and $u \in \{0, 2\} \mapsto 0$. Report $u = 2$ has mass $1/4$ and posterior variance $1/4$, while global mismatch is $\varepsilon_{\mathrm{glob}} = 1/8$, defeating naive $\operatorname{Var}(\text{posterior}) \le (1 - 0)^2 \varepsilon_{\mathrm{glob}}$ on both the abstract law and its Born-selected quantum density (whereas posterior-error and global-average bounds hold). Separately, a grouped deterministic channel on a degenerate three-sector source yields zero branch defect without center purity, and a fixed global mean-field comparator yields signed response difference $-1/4$ (branch response minus global mean-field prediction) even on a perfectly resolved branch.
+    \item \emph{Sparse-parity $254$-mask partition:} Complementing \cref{thm:modular_firstlaw}(4), the $254$ proper region masks ($8{,}128$ enumerated cuts) partition into $248$ diagonal-support masks and $6$ coherent-block masks (with $68$ intersecting tied-cut masks). Only masks $15$ and $240$ pass both wedge-isometry tests, while all $252$ off-bridge masks show nonzero derivative mismatch at $t = 0$ against the specified quantum-capacity law.
+  \end{enumerate}
+  \item \emph{Schur-channel counterexamples, obsolete phase boundary, and noisy-decoder regimes (\cref{thm:schur_mediation}):}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Record-sufficiency counterexamples:} A pure-mediator dilation with branches $(I, X, X, -X)$ yields a perfect binary record on $(0, 0)$ versus $(1, 1)$ alongside a strictly nonseparable two-qubit output (negative partial-transpose eigenvalue), showing one-pair records fail to force separability without uniform Gram identification.
+    Conversely, a maximally mixed mediator with Pauli branches yields complete dephasing ($\Gamma = I_4$) with identical conditional states and zero readable binary pairs for every error cap $\delta_{\mathrm{err}} < 1/2$.
+    \item \emph{Obsolete phase boundary:} At visibility $r_{\mathrm{vis}} = 1/2$ and phase $\phi$ satisfying $\sin(\phi/2) = 3/5$, the uniform-phase state satisfies the obsolete candidate bound $r_{\mathrm{vis}} \le 1/\sqrt{1 + 8\sin^2(\phi/2)}$ yet is non-PPT with exact negativity $1/40$, refuting that formula.
+    \item \emph{Noisy-decoder regimes:} Under noisy majority decoding with the false-tie convention on even $M_{\mathrm{rep}}$, assume one common measurable vote family that is conditionally independent under each target probability law.
+    Within-target i.i.d.\ error probabilities $p_x \in [0, 1]$ give exact binomial counts and tails; homogeneous caps $p_x \le \delta_{\mathrm{err}}$ with $0 \le \delta_{\mathrm{err}} < 1/2$ add Hoeffding concentration $\exp(-2 M_{\mathrm{rep}}(1/2 - \delta_{\mathrm{err}})^2)$.
+    Heterogeneous coordinatewise caps $\le \delta_{\mathrm{err}}$ ($0 \le \delta_{\mathrm{err}} < 1/2$) yield a binomial upper envelope (not an exact binomial law) plus the same Hoeffding bound; at $M_{\mathrm{rep}} = 0$, decoding false yields exact error $0$ at target false and $1$ at target true on any outcome space.
+  \end{enumerate}
+  \item \emph{Multi-preparation integration, census control, and feedback boundary (\cref{prop:finite_int,prop:sibling_census,prop:trilemma_status}; \hyperref[rem:feedback_score]{Remark (Exact rational feedback score) in \cref{app:s1_switch_formal}}):}
+  In Stage~0's finite assembly, the $8$-dimensional graph input differs from the dynamical witness input.
+  Coherent versus perfect-record mediator settings yield distinct decoded quantum outputs on that dynamical input.
+  Across Stage~1's $2{,}122$ retained selectors (reusing $1{,}304$ matrix codes), a lossless shared-spectrum-dependent $32$-state permutation readout yields an injective gravitational readout.
+  Both the quantum readout and full join factor through that dependent readout, confirming that sibling readouts are not a pipeline artifact.
+  Finally, on the $64$-dimensional switch, retaining a consumed public classical report wire yields a complete rectangular-Kraus feedback controller.
+  At second-party setting and report $0$ (for every final setting), its second-party marginals equal $1/4$ versus $0$ at first-party settings $0$ and $2$.
+  Erasing that wire defeats bare $64$-dimensional process-matrix reproduction, while exact rational evaluation gives witness score $61/16$ (\gtag{B+E}), neither reproducing $-1/16$ nor refuting the calibrated causal-order trilemma (paired with the switch sensitivity control in \cref{app:ext_r1_r2}, \gtag{R}).
+\end{enumerate}
+
+\subsection{Stage 2 positive proof sketches and negative controls}\label{app:s2_sketches_controls}
+
+This subsection pairs concise proof mechanisms with explicit negative controls for the consumed dynamical and comparator substrates (\cref{prop:d1_monoids,thm:d2_comparators}, \hyperref[rem:d2_qft_control]{Remarks in \cref{app:s2_comparators_formal}}) and the Stage~2 variational/tower companion (\cref{prop:d3_d4}).
+
+\paragraph{Autonomous continuation monoids and discriminating controls (\cref{prop:d1_monoids}; \gtag{B}).}
+\emph{Strategy:} Verify monoid closure and invariant preservation on each track's full continuation carrier, then exhibit equal-parent counterpairs and two switch-specific negative controls.
+On Track~A (all $2{,}122$ event-ledger selector cases, \cref{app:s2_dynamics_formal}), composing lawful steps advances elapsed time additively, appends emitted schedules, and preserves lawfulness and unit probability mass.
+Case~$0$ witnesses equal-parent divergence at every positive step count with positive surviving branch mass.
+On Track~B (stored-program $64$-dimensional switch models carrying process matrix plus program list, terminal channel, phase counter, elapsed time, and schedule), monoid composition preserves projector validity, trace~$4$, and probability validity while admitting coupled non-product updates.
+The coherent-versus-classical recombination pair at matched metadata witnesses parent non-autonomy.
+
+\emph{Negative controls.} Two switch-specific controls bound this separation.
+First, the complete nonselective final-control label-swap channel ($0 \leftrightarrow 1$) genuinely exchanges sector payloads and weights yet still induces well-defined descended evolutions through full dephasing and both matrix-defined sector parents.
+Second, the bounded two-branch random-scan control on the $24$-permutation presentation (where distinct permutations need not map to distinct native states) proves noncommuting native updates, lumpable native kernels, detailed balance, and a stationary product law.
+It further preserves exact time-reversal invariance of all finite-horizon physical and native recordings, distinct from the deterministic history-logging dispatcher.
+
+\paragraph{Classicality comparator exclusions (\cref{thm:d2_comparators}; \gtag{B}).}
+\emph{Strategy:} Construct a uniform local sequential $A M_{\mathrm{med}}/B M_{\mathrm{med}}$ schedule from controlled-Schur unitaries (with corner-residual reduction on $\dim M_{\mathrm{med}} = 1$), then separate $\cGPT$, $\cAlg$, and $\cNCart$ exclusions by their respective mediator-algebra closures.
+For any four-unitary table $(U_{00}, U_{01}, U_{10}, U_{11})$ on $\dim M_{\mathrm{med}} \ge 2$, a preparation-independent schedule reproduces the controlled dilation and any supplied external dynamical-record convention (taking record stability externally).
+On $\dim M_{\mathrm{med}} = 1$, a two-gate schedule succeeds when corner residual $U_{11}(U_{01}U_{00}^\dagger U_{10})^\dagger = I$, and every local schedule fails on $\lvert ++\rangle$ otherwise.
+Direct exclusions separate three sets of premises.
+For $\cGPT$, simplex mediator states, full hypercube effects, allowed local mediated operations, separable initial matter, and product mediator exclude entanglement under discard and positive-mass postselection (zero-mass vanishing).
+For $\cAlg$, a commutative mediator-access $*$-subalgebra with composite observable closure excludes entanglement for every legal word and every tensor-product preparation of a separable matter density (including mixtures) with an arbitrary mediator density.
+For $\cNCart$, a regular source dictionary with its prescribed schedule, separable initial matter, and an independently prepared classical background exclude output entanglement directly.
+
+\paragraph{Exact $17$-step quantum-field mediator pathway (\hyperref[rem:d2_qft_control]{Remark in \cref{app:s2_comparators_formal}}; \gtag{S} / \gtag{S+E} / \gtag{R}).}
+\emph{Strategy:} Compile $\operatorname{diag}(I_2, X, X, -X)$ from seven local matter--mediator unitaries generated by scaled projectors, bound the partial transpose of the reduced two-qubit output via a Rayleigh quotient, and check single-letter deletion minimality.
+Couple two matter qubits $(A, B)$ to a two-level quantum occupation field $M_{\mathrm{med}}$ with singleton central gravity (zero direct $AB$ gates) to compile $\operatorname{diag}(I_2, X, X, -X)$.
+Label the seven letters $\mathrm{am}$ ($\mathrm{CNOT}_{A\to M_{\mathrm{med}}}$), $\mathrm{bm}$ ($\mathrm{CNOT}_{B\to M_{\mathrm{med}}}$), $\mathrm{mb}$ (reverse $\mathrm{CNOT}_{M_{\mathrm{med}}\to B}$), $\mathrm{az}$ ($\mathrm{CZ}_{A M_{\mathrm{med}}}$), $\mathrm{av}$ (controlled-$\sqrt{X}$ on $A M_{\mathrm{med}}$), $\mathrm{bv}$ (controlled-$\sqrt{X}$ on $B M_{\mathrm{med}}$), and $\mathrm{bvd}$ (controlled-$\sqrt{X}^\dagger$ on $B M_{\mathrm{med}}$).
+Each letter $k$ is generated at unit coupling and duration ($g_{\mathrm{cpl}} = t_{\mathrm{dur}} = 1$) via $\exp(-i\theta_k P_k)$ ($P_k^2 = P_k = P_k^\dagger$; $\theta_k = \pi$ for reflections, $-\pi/2$ for $\mathrm{av}, \mathrm{bv}$, $+\pi/2$ for $\mathrm{bvd}$).
+With bridge $\mathrm{br} = (\mathrm{am}, \mathrm{mb}, \mathrm{am}, \mathrm{mb})$ (compiling $\mathrm{CNOT}_{A\to B}$) and Toffoli block $\mathrm{tof} = (\mathrm{bv}, \mathrm{br}, \mathrm{bvd}, \mathrm{br}, \mathrm{av})$, applied left-to-right in circuit time order, the $17$-step schedule $(\mathrm{am}, \mathrm{bm}, \mathrm{tof}, \mathrm{az}, \mathrm{bm}, \mathrm{az}, \mathrm{bm})$ expands to
+\[
+  (\mathrm{am}, \mathrm{bm}, \mathrm{bv}, \mathrm{am}, \mathrm{mb}, \mathrm{am}, \mathrm{mb}, \mathrm{bvd}, \mathrm{am}, \mathrm{mb}, \mathrm{am}, \mathrm{mb}, \mathrm{av}, \mathrm{az}, \mathrm{bm}, \mathrm{az}, \mathrm{bm}),
+\]
+compiling $\operatorname{diag}(I_2, X, X, -X)$ (single-letter deletion minimality verified in exact symbolic script, \gtag{R}).
+On $\lvert ++\rangle\langle ++\rvert \otimes \lvert 0\rangle\langle 0\rvert$, tracing out $M_{\mathrm{med}}$ yields partial-transpose quadratic form $-1/2$ on $(-1, 1, 1, 1)$ (squared norm~$4$, Rayleigh quotient $-1/8$), proving $\mathcal{N} \ge 1/8 > 11/1000$ (\gtag{S}), while exact symbolic diagonalization gives eigenvalues $\{1/4, 1/4, (1\pm\sqrt{3})/4\}$ and $\mathcal{N} = (\sqrt{3} - 1)/4$ (\gtag{S+E}).
+For the companion universal background-flip transformation and $(g_{\mathrm{cpl}}, t_{\mathrm{dur}}) = (1, 1) \mapsto (1/100, 100)$ rescaling control (\gtag{R}), see \hyperref[rem:d2_bg_flip]{Remarks in \cref{app:s2_comparators_formal}}.
+
+\paragraph{Discrete variational slope and dyadic towers (\cref{prop:d3_d4}; \gtag{B}).}
+\emph{Positive sketch.} On the weighted two-point antichain (point masses $p_{\mathrm{at}}, 2q_{\mathrm{at}}$, volume $p_{\mathrm{at}} + 2q_{\mathrm{at}}$, energy $q_{\mathrm{at}}$) at base $(1/4, 1/10)$, natural-log binary entropy $h(p) = -p\log p - (1-p)\log(1-p)$ has derivatives $h'(1/4) = \log 3$ and $h'(1/10) = 2\log 3$.
+Along any fixed-volume tangent $v_{\mathrm{tan}} = (v_1, v_2)$ satisfying $v_1 + 2v_2 = 0$, the total entropy derivative $h'(1/4) v_1 + h'(1/10) v_2 = (\log 3)(v_1 + 2v_2)$ vanishes identically.
+Combining this active-edge balance with the independently zero inactive edge-$1$ coordinate reconstructs $d(\mathrm{cap})(v_{\mathrm{tan}}) = s_{\mathrm{vol}}\, d(E_{\mathrm{gr}})(v_{\mathrm{tan}})$ with $s_{\mathrm{vol}} = -2\log 3$, realized nontrivially at $v_{\mathrm{tan}} = (-2, 1)$ (matter-energy slope $+1$, area-entropy slope $-2\log 3$).
+For contracting paths with starting amplitude $0 < a_{\mathrm{amp}} \le 1$ and contracting ratio $0 < r_{\mathrm{con}} < 1$, geometric contraction inside the compact closed-validity set yields convergence to the coherent switch with positive summable forward and reverse log-likelihood majorants.
+For dyadic reached stochastic towers along $2^{-m}$, the decoded payloads $\Phi_{\mathrm{ret}}(n)$ and constant velocity component $v_{\mathrm{vel}}$ satisfy an independently proved summable step estimate $\operatorname{dist}(\Phi_{\mathrm{ret}}(n), \Phi_{\mathrm{ret}}(n+1)) = 2^{-(n+1)}\lVert(v_{\mathrm{vel}}, 0)\rVert$.
+Strictly separate from route and insertion accounting, this telescopes directly to $\operatorname{dist}(\Phi_{\mathrm{ret}}(m), \Phi_{\mathrm{ret}}(n)) \le 2^{-m}\lVert(v_{\mathrm{vel}}, 0)\rVert$ for $m \le n$.
+
+\emph{Negative controls.} Alongside the affine modular tautology at the constructed faithful reference density (unrestricted with respect to volume, geometric-response, and stationarity constraints, while requiring a self-adjoint trace-zero tangent), seven falsifiers delimit the discrete variational law.
+First, the inactive-edge vector $(0, 1)$ lies in the incidence kernel without vanishing; second, the unconstrained tangent $(1, 0)$ breaks stationarity; third, the wrong-volume tangent $(1, -1)$ breaks stationarity.
+Fourth, shifting the base to $(1/4, 1/4)$ breaks stationarity along $(-2, 1)$; fifth, every slope $k_{\mathrm{sl}} \neq -2\log 3$ fails on $(-2, 1)$.
+Sixth, the flat state $p_{\mathrm{at}} = 1/2$ has zero binary-entropy derivative; seventh, $p_{\mathrm{at}} = 1/2$ forces a cut tie between active and competitor cuts.
+For towers, repeating a fixed comparison produces strictly positive nonsummable audits.
+Moreover, an alternating-payload reset sequence achieves zero route discrepancy and zero summable insertion budgets at constant native parents, yet fails to be Cauchy and has no physical limit (even and odd probabilities stay separated), refuting insertion-only tail convergence.
+
+\subsection{Stage 3 positive proof sketches and negative controls}\label{app:s3_sketches_controls}
+
+This subsection outlines proof mechanisms and negative falsifiers for Continuum Bridge~1 (consumed by \cref{sec:underdetermination,subsec:margin_transfer}) and optional Bridges~2--4 (\cref{thm:c1_compact,thm:c2_black_holes,prop:c3_constraints,thm:c4_einstein}, \hyperref[rem:c4_radiation]{Remark in \cref{app:s3_einstein_formal}}), cross-referencing full formal statements in \cref{app:s3_bridges123_formal,app:s3_einstein_formal}.
+
+\paragraph{Compact returns and black-hole limits (\cref{thm:c1_compact,thm:c2_black_holes} and \hyperref[rem:c2_controls]{Remark in \cref{app:s3_bridges123_formal}}).}
+\emph{Strategy:} Pair compactness and two-cutoff prefix/jet bounds on Bridge~1 (\gtag{B}) with separate chart-atlas (Kerr) and pointwise-tangent (spherical) convergence plus zero-mass guards on Bridge~2 (\gtag{S} / \gtag{B}), bounded by escape controls.
+On Bridge~1 ($\delta_{\mathrm{marg}} \in (0, 1/2]$), independent projection, coherence, prefix surjectivity, finite-test cutoffs, and readout-return arguments alongside compactness and closed validity deliver zero route error, unit amplification, family-wide unique readout functions ($\exists!\, f$), and bound~\eqref{eq:c1_two_cutoff} (linear decoding norm $A_{\mathrm{dec}}$).
+On Bridge~2, all three black-hole branches share a zero-mass guard returning unnormalized limits without zero division.
+Kerr uses a countable compact-chart atlas $K_j$ (shared stages dominating the prefix master cutoff) for compact-uniform metric and memberwise compact-family quantum limits plus a conditional global product theorem.
+Kruskal calibrates $M_{\mathrm{bh}}^2$ from the square root of the $M_{\mathrm{bh}}^4$ volume ratio, and incoming-evaporating spacetime recovers lapse and mass via finite-order rational-threshold decoders (pointwise nonstationary).
+Both spherical branches share cofinal native stages $S \to \infty$ and independently cofinal amplitude cutoffs $N \to \infty$.
+
+\emph{Negative controls (\gtag{B}).} On Bridge~1, three controls exhibit changing-pool escape, nonconvergent full payloads under weak projection convergence, and persistent nonvanishing error budgets, paired with the missing-limit obstruction interface of \cref{thm:c1_compact}(3).
+On Bridge~2, a finite-stage escape control on an enlarged carrier converges compact-uniformly geometrically while its quantum component has no Cauchy cofinal subsequence, refuting marginal exclusion from a joint obstruction alone.
+Separately, the constructed rotating Kerr witness refutes every topological missing-limit obstruction certificate on its own admitted family.
+
+\paragraph{Smeared constraint brackets and confinement (\cref{prop:c3_constraints}; \gtag{B}).}
+\emph{Strategy:} Intertwine compactly supported smooth collar smearings on a common invariant dense $L^2$ domain with finite-site encoders to prove all three brackets, Jacobi identity, and vectorwise shell-cutoff anomaly vanishing, then apply Dirac-law swap-involution fixedness before listing four falsifiers.
+Full bracket formulas and response-pair definitions $x = (t, (u, v))$, $J(t, (u, v)) = (t, (v, u))$, and $\psi_-(x) = (\frac{1}{2}(u - v), \frac{1}{2}(v - u))$ appear in \cref{prop:c3_constraints}.
+Four controls delimit these returns:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item A fixed-shell finite-source control retains a stage-independent strictly positive $L^2$ anomaly norm at every good sampler stage.
+  \item Under the equal-weight two-point orbit law on $\{x, Jx\}$ ($Jx \neq x$), $\psi_-$ has zero expectation while the trace-class discrepancy ledger operator has positive trace $\lVert\psi_-(x)\rVert^2 > 0$. Consider the constructed finite-source response object obtained from the evaluated smooth profile of the finite-source ket at each good sampler stage, under independent positive collar length, perturbation parameter, sampler mass, and admitted chart. For that object, this positive trace equals half the squared finite-source anomaly amplitude.
+  \item A nonseparating sum readout $u + v$ has vanishing odd part despite $Jx \neq x$, and an exceptional nonfixed object sits at Dirac measure zero.
+  \item Two conditional obstruction interfaces govern persistent bracket anomalies and positive off-fixed confinement mass (each vacuous on empty families and refuted by any same-family positive witness).
+\end{enumerate}
+
+\paragraph{Four-tier Einstein return and radiation-era FLRW (\cref{thm:c4_einstein} and \hyperref[rem:c4_radiation]{Remark in \cref{app:s3_einstein_formal}}).}
+\emph{Strategy:} Compose ordered sequential flat-chart limits (Tier~1), future-unit polarization (Tier~2), contracted Bianchi constancy on connected $U$ (Tier~3), and the constructed six-beam radiation FLRW instantiation (Tier~4), delimited by SdS, algebraic, wrong-coefficient, and Kruskal no-go controls.
+Referring to \cref{thm:c4_einstein}, \hyperref[rem:c4_radiation]{Remark in \cref{app:s3_einstein_formal}}, and Box~\ref{box:c4_ledger} for full formal hypotheses, the proof architecture links the four tiers as follows (\gtag{B} Tiers~1--3; \gtag{S} Tier~4):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Tier~1 $\to$ Tier~2:} Ordered sequential limits ($j \to \infty$, then $d \to \infty$) identify the area and modular first jets and equate the continuum curved-ball modular integral on the flat spatial exponential chart $\Psi$ with the limiting bulk modular derivative. Polarizing the future-unit identities of \cref{thm:c4_einstein}(2) at $\eta_{\mathrm{ent}} = 1/(4G_N\hbar)$ yields $E_{\mathrm{bil}} + \Lambda g_{\mathrm{Lor}} = 8\pi G_N T_{\mathrm{bil}}$, alongside a separate reference-geometry local return at $\Lambda = 0$.
+  \item \emph{Tier~2 $\to$ Tier~3:} Under universal fourth-order same-volume-ball stationarity on preconnected open $U \subseteq \mathbb{R}^4$, Tier~2 applies pointwise. Combining covariant conservation $\nabla^\mu T_{\mu\nu} = 0$ with contracted Bianchi $\nabla^\mu G_{\mu\nu} = 0$ forces $\nabla_\mu \Lambda(x) = 0$ throughout $U$, establishing spacetime constancy $\Lambda(x) = \Lambda_0$ (including along time) and \eqref{eq:einstein_global} in supplied-geodesic and canonical-chart variants.
+  \item \emph{Tier~4 discharge (\gtag{S}):} Importing the classical spatially flat reduced radiation action~\citep{Lemos1996} and local-vacuum convention selects the unique max--min reduced lapse~\eqref{eq:flrw_lapse} and six-beam conserved stress with exact geodesic charts on $t > 0$. At every admitted radius $r$ and resolution $N$, finite-resolution area and matter slopes cancel exactly, and at fixed $r$ they converge as $N \to \infty$ to opposite modular values $\mp\mathcal{M}(r)$ (strictly opposing signs for small $r > 0$). This discharges Tier~3 at $\Lambda(x) = 0$ while the escaping-sequence trace criterion certifies $\Lambda_0 = 0$.
+\end{enumerate}
+
+\emph{Negative controls.} A point-specific four-dimensional Schwarzschild--de Sitter check at $(0, 1, \pi/2, 0)$ ($M_{\mathrm{SdS}} = \Lambda_0 = 1/10$, lapse $23/30 > 0$, Weyl component $W_{2323} \neq 0$) verifies $G_{\mu\nu} + \Lambda_0 g_{\mu\nu} = 0$ and contracted Bianchi without checking Tier~3's global antecedents (\gtag{B}).
+Local algebraic controls (\gtag{B}) verify that skew-symmetric bilinear forms vanish on diagonal evaluation, rest-frame testing alone misses spatial components, and wrong-coefficient or wrong-sign substitutions fail.
+On Tier~4, an explicit uniqueness control rules out every wrong area coefficient $\eta' \neq \eta_{\mathrm{ent}}$ (\gtag{S}).
+Finally, the local negative interface (\gtag{B}) specifies any target whose volume is constant near the base point and whose area does not have derivative zero there (without requiring a nonzero derivative to exist).
+Any accepted volume-factorization certificate expressing area as a function of volume excludes local matching of that target (refuted by any admitted matching candidate for that same target, whereas a single failed path on a plane candidate never forecloses).
+Instantiating this interface proves the joint mass-only Kruskal no-go theorem against the discrete witness curve of \cref{prop:d3_d4} under arbitrary (affine or non-affine) volume calibrations.

@@ -1,0 +1,150 @@
+\subsection{Orientation-sensitive operational frame transfer}\label{subsec:frame_transfer}
+
+\Cref{subsec:interventional_adequacy} established interventional identifiability inside one fixed operational description.
+Suppose an experimenter translates a microscopic BMV simulator into a reduced laboratory readout across different state parameterizations, readout scalings, or intervention alphabets.
+That translation can erase strictness by merging witness values, or break positive factorization by collapsing a parent readout or omitting reachable destination states.
+Even a passive readout bijection can fail to commute with interventions.
+To determine exactly what survives translation, we define commuting operational frame maps and separate forward transfer laws for splits, strictness, and positive factorization.
+Practically, our sufficient forward-transfer laws protect an experimental split via injectivity on the split-off readout alone.
+By contrast, guaranteeing forward transfer of positive factorization uses destination state surjectivity together with injectivity on the factoring parent readout (without establishing full shadow certificates or claiming universal necessity).
+
+\paragraph{Operational frames and commuting operational frame maps.}
+An \emph{operational frame} $F = (Z, O_Q, O_G, O_{\mathrm{obs}}, \mathcal{A};\, q_Q, q_G, w_{\mathrm{obs}}, \operatorname{step})$ consists of an operational state space $Z$, readout spaces $O_Q, O_G, O_{\mathrm{obs}}$, parent readouts $q_Q: Z \to O_Q$ and $q_G: Z \to O_G$, a distinguishing readout $w_{\mathrm{obs}}: Z \to O_{\mathrm{obs}}$, and single-step operations $\operatorname{step}_a: Z \to Z$ indexed by $a \in \mathcal{A}$.
+Finite intervention words $u = (a_1, \dots, a_k)$ act sequentially via $\operatorname{run}_F(u, x)$ (with the empty word fixing $x$).
+% gloss: operational frame map
+% gloss: QRF
+An \emph{operational frame map} $(\mathcal{T}, \tau, R_Q, R_G, R_{\mathrm{obs}}): F \to F'$ is a readout-and-intervention-preserving translation between two operational descriptions, distinct from physical quantum reference frame (QRF) covariance~\citep{Oreshkov2019_7594,Wechs2021_8796,delaHamette2025_5685,Paunkovic2020_9682,CastroRuiz2020_0165,Rozema2024_0767}.
+Specifically, writing primes for the components of $F'$, it comprises a state map $\mathcal{T}: Z \to Z'$, an intervention map $\tau: \mathcal{A} \to \mathcal{A}'$, and readout-transfer maps $R_i: O_i \to O'_i$ ($i \in \{Q, G, \mathrm{obs}\}$) satisfying four commuting squares for all $x \in Z$ and $a \in \mathcal{A}$ (\cref{fig:frame_transfer}(a)):
+\begin{equation}\label{eq:frame_map_squares}
+  q'_i \circ \mathcal{T} = R_i \circ q_i \quad (i \in \{Q, G, \mathrm{obs}\}), \qquad
+  \mathcal{T}\bigl(\operatorname{step}_a(x)\bigr) = \operatorname{step}'_{\tau(a)}\bigl(\mathcal{T}(x)\bigr),
+\end{equation}
+writing $q_{\mathrm{obs}} = w_{\mathrm{obs}}$ and $q'_{\mathrm{obs}} = w'_{\mathrm{obs}}$.
+In plain terms, applying a readout or single-step operation before translating agrees with translating first and applying the destination map.
+For instance, rescaling a real witness readout by $w_{\mathrm{obs}} \mapsto 2w_{\mathrm{obs}} + 3$ while keeping states, parents, and operations fixed defines a commuting operational frame map with injective $R_{\mathrm{obs}}$.
+
+\begin{theorem}[Orientation-sensitive forward frame transfer; \gtag{S+E}]\label{thm:frame_transfer}
+Let $(\mathcal{T}, \tau, R_Q, R_G, R_{\mathrm{obs}}): F \to F'$ be a commuting operational frame map satisfying \eqref{eq:frame_map_squares}.
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{All-word intervention commutation:} For every finite intervention word $u$ and every $x \in Z$, applying $\tau$ letter-wise to obtain $\tau(u)$ yields $\mathcal{T}(\operatorname{run}_F(u, x)) = \operatorname{run}_{F'}(\tau(u), \mathcal{T}(x))$ and $w'_{\mathrm{obs}}(\operatorname{run}_{F'}(\tau(u), \mathcal{T}(x))) = R_{\mathrm{obs}}(w_{\mathrm{obs}}(\operatorname{run}_F(u, x)))$.
+  \item \emph{Pair-local and global opposite-parent split transfer:} If states $x, y \in Z$ satisfy $q_Q(x) = q_Q(y)$ and $R_G(q_G(x)) \neq R_G(q_G(y))$, then $(q'_Q, q'_G)$ admits a split pair (requiring no global injectivity).
+  Globally, injective $R_G$ transfers every $q_G$-over-$q_Q$ split (equal $q_Q$, distinct $q_G$), and symmetrically injective $R_Q$ transfers every $q_Q$-over-$q_G$ split (equal $q_G$, distinct $q_Q$).
+  \item \emph{Combined-parent strictness and comparison/schedule transfer:} If $R_{\mathrm{obs}}$ is injective, every combined-parent strict observable $w_{\mathrm{obs}}$ in $F$ transfers to a combined-parent strict observable $w'_{\mathrm{obs}}$ in $F'$.
+  Separately, if comparison and schedule readouts satisfy commuting squares $q'_{\mathrm{cmp}} \circ \mathcal{T} = R_{\mathrm{cmp}} \circ q_{\mathrm{cmp}}$ and $q'_{\mathrm{sch}} \circ \mathcal{T} = R_{\mathrm{sch}} \circ q_{\mathrm{sch}}$ alongside source splits $(q_{\mathrm{cmp}}, w_{\mathrm{obs}})$ and $(q_{\mathrm{sch}}, w_{\mathrm{obs}})$, then injective $R_{\mathrm{obs}}$ also transfers non-factorization of $w'_{\mathrm{obs}}$ through $q'_{\mathrm{cmp}}$ and $q'_{\mathrm{sch}}$.
+  \item \emph{Forward positive factorization (opposite injectivity orientation):} If $\mathcal{T}$ is surjective and $R_Q$ is injective, positive factorization $q_G = f \circ q_Q$ on the reached image $q_Q(Z)$ transfers forward to $q'_G = f' \circ q'_Q$ on the reached image $q'_Q(Z')$.
+  Symmetrically, surjective $\mathcal{T}$ paired with injective $R_G$ transfers $q_Q = g \circ q_G$ on $q_G(Z)$ forward to $q'_Q = g' \circ q'_G$ on $q'_G(Z')$.
+  \item \emph{Conditional composite membership and side-certificate necessity:} Transferring a composite predicate combining strictness with extra destination certificate obligations requires supplying those extra obligations separately.
+  Even an identity operational frame map preserving combined-parent strictness can satisfy a source cost cap ($2 \le 3$) while violating a destination cost cap ($5 \not\le 3$).
+\end{enumerate}
+\end{theorem}
+
+In plain terms, these forward laws are sufficient rather than necessary, pair opposite readout injectivities for splits versus positive factorization plus destination surjectivity for factorization, and never transfer auxiliary budget certificates automatically (\cref{fig:frame_transfer}(a)).
+
+The orientation reversal between items~(2) and~(4) reflects the logical direction of fiber constancy:
+\begin{align*}
+  \text{Split pushforward:}\quad
+    & q_Q(x)=q_Q(y),\; q_G(x)\neq q_G(y) \\
+    & \qquad \xrightarrow{\;\text{inj. } R_G\;} q'_Q(\mathcal{T}x)=q'_Q(\mathcal{T}y),\; q'_G(\mathcal{T}x)\neq q'_G(\mathcal{T}y), \\
+  \text{Factorization pullback:}\quad
+    & q'_Q(x')=q'_Q(y') \\
+    & \qquad \xrightarrow{\;\text{surj. }\mathcal{T},\;\text{inj. } R_Q\;} q_Q(x)=q_Q(y) \Rightarrow q_G(x)=q_G(y) \Rightarrow q'_G(x')=q'_G(y').
+\end{align*}
+
+Because these hypotheses are sufficient conditions, they establish when transfer is guaranteed without claiming that global injectivity or surjectivity is universally necessary for every individual frame.
+
+\begin{proposition}[Non-transfer counterexamples, concrete bridges, and physical controls; \gtag{S+E}]\label{prop:frame_counterexamples}
+Four finite counterexamples refute automatic operational frame transfer (\cref{fig:frame_transfer}(b)), while five concrete bridges and physical controls (\cref{tab:frame_controls}) test transfer across rescalings, chronological switches, time-delocalized ports, causal-order escapes, and comparators:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Four generic non-transfer counterexamples:} Three commuting operational frame maps show that dropping individual hypotheses breaks transfer: (i)~a constant $R_{\mathrm{obs}}$ with surjective $\mathcal{T}$ destroys strictness; (ii)~a constant $R_Q$ with surjective $\mathcal{T}$ and injective $R_G$ destroys $q_G = f \circ q_Q$. Likewise, (iii)~a non-surjective $\mathcal{T}$ into a three-state frame with identity readout maps destroys positive factorization via an unreached state. Separately, outside the commuting class, (iv)~identity state and readout maps paired with disagreeing operations ($0 \mapsto 0$ vs.\ $0 \mapsto 1$) refute automatic intervention transfer from passive agreement alone.
+  \item \emph{Concrete bridges and physical controls (\cref{tab:frame_controls}):} Affine rescaling on $m_*$ and the static chronological bridge transport strictness forward (no state injectivity claimed on the chronological map). Conversely, time-delocalized port bit flips, two causal-order trilemma escapes, and the $\cQFT$-vs.-$\cGPT$ mediator control exhibit concrete physical non-transfer boundaries.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Concrete operational frame bridges and physical non-transfer controls (\cref{prop:frame_counterexamples}, \gtag{S+E}; full details in \cref{app:ext_controls}).}
+  \label{tab:frame_controls}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm} X @{}}
+    \toprule
+    \textbf{Bridge / Control} & \textbf{Direction} & \textbf{Exact Mechanized Return \& Boundary} \\
+    \midrule
+    Affine rescaling \& nominal pullback & Positive transfer & On $m_*$, $w_{\mathrm{obs}} \mapsto 2w_{\mathrm{obs}} + 3$ ($-1/16 \mapsto 23/8$, $31/16 \mapsto 55/8$) doubles strict gap $2 \to 4$ and transfers $q_{\mathrm{cmp}}/q_{\mathrm{sch}}$ non-factorization; $m_*$ pulls back to Stage~1's positive-weight nominal state space with matching process matrix and terminal witness probe. \\
+    \addlinespace
+    Static chronological bridge & Positive transfer & Directed static map (trivial intervention, identity readouts, no state injectivity) maps positive-diagonal switch preparations to the static crossed frame, transporting gap $2$ ($-1/16$ vs.\ $31/16$). Independently, the underlying chronological return (\cref{sec:foundations_s01}) holds algebraically for arbitrary target vectors and control densities, giving full report-indexed process-output matrix equality on all finite words, Born event values (normalized on normalized targets), and witness trace identity. \\
+    \addlinespace
+    Time-delocalized bit-flip boundary~\citep{Oreshkov2019_7594} & Boundary control & Lifted local operations preserve completeness, zero-outcome tracking, and domain locality, and trusted local realizations coincide with domain-local calibrated ones. Neither delocalized input- nor output-port bit flip equals its designated time-local tensor factor (not ruling out arbitrary tensor identifications). \\
+    \addlinespace
+    Two causal-order escapes (\cref{prop:trilemma_status}) & Physical non-transfer & (i)~Uncalibrated definite-order controller (weight $1/2$, definite order per single-use run) matches all native words, instrument trees, and score $-1/16$, yet fails $A$-first unitary calibration at a probability-$1$ bit flip ($1$ vs.\ $0$). (ii)~Dephased mixture matches initial $(q_Q, q_G)$ and dephased process, yet differs by $1/2$ on empty-word Hadamard recombination ($1/2$ vs.\ $1$) and scores $31/16$ vs.\ $-1/16$. \\
+    \addlinespace
+    QFT mediator control (\cref{thm:d2_comparators}) & Comparator non-transfer & Singleton gravity plus quantum occupation field passes $\cQFT$ and fails $\cGPT$ inside its row's compatible family with $\mathcal{N} \ge 1/8 > 11/1000$, refuting universal and row-conditioned $\cQFT \Rightarrow \cGPT$ transfer. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+In plain terms, both the affine rescaling (which doubles the gap to $4$) and the static chronological map (which preserves gap $2$) preserve strict separation, whereas passive agreement, causal-order escapes, and single-comparator checks never transfer automatically (\cref{app:ext_controls}).
+In particular, counterexample~(1)(ii) establishes that adding destination surjectivity to the split-transfer hypotheses does not suffice to transfer positive factorization, confirming the orientation reversal of \cref{thm:frame_transfer}.
+
+\begin{remark}[Contrast with physical quantum reference frames]\phantomsection\label{rem:qrf_contrast}
+Operational frame maps translate abstract state spaces, intervention alphabets, and readout maps without assuming diffeomorphism invariance, physical clock transformations, or physical QRF covariance~\citep{Oreshkov2019_7594,CastroRuiz2020_0165,Paunkovic2020_9682,Wechs2021_8796,Rozema2024_0767,delaHamette2025_5685}.
+Conversely, a physical change of quantum coordinates does not automatically satisfy the readout-injectivity or state-surjectivity hypotheses of \cref{thm:frame_transfer}.
+Establishing an empirical operational frame map between two laboratory descriptions therefore remains an independent physical modeling and calibration obligation.
+\end{remark}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_frame_transfer.pdf}
+  \caption{Orientation-sensitive operational frame transfer and non-transfer counterexamples (\cref{thm:frame_transfer,prop:frame_counterexamples}, \gtag{S+E}; badges: Box~\ref{box:evidence_legend}). \textbf{(a)} A commuting operational frame map $(\mathcal{T}, \tau, R_Q, R_G, R_{\mathrm{obs}})$ transfers opposite-parent splits under injectivity on the split-off readout, strictness under injective $R_{\mathrm{obs}}$, and positive factorization under surjective $\mathcal{T}$ paired with injectivity on the \emph{opposite} (factoring) readout map. \textbf{(b)} Four counterexamples refute automatic transfer when witness injectivity, parent injectivity, state surjectivity, or operation agreement is dropped.}
+  \label{fig:frame_transfer}
+\end{figure}
+
+\subsection{Discrepancy-conditioned margin survival and continuum transfer}\label{subsec:margin_transfer}
+
+If an active intervention establishes a nonzero discrete separation $\Delta_N$ inside a finite-stage model, when does that separation survive discretization, modeling, and calibration errors in the physical or continuum observable?
+\Cref{thm:margin_transfer} proves sharp additive-error survival conditions and instantiates them across the compact interior family of \cref{sec:foundations_s01}.
+
+\begin{theorem}[Margin survival and compact-family transfer; \gtag{S+E}]\label{thm:margin_transfer}
+Quantitative contrast survival separates into three linked guarantees:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Endpoint accumulation and discrepancy-conditioned lower bound:} Whenever real endpoint readings satisfy $\lvert a_{\mathrm{phys}} - a_N\rvert \le e_a$ and $\lvert b_{\mathrm{phys}} - b_N\rvert \le e_b$, their contrasts obey $\lvert(a_{\mathrm{phys}} - b_{\mathrm{phys}}) - (a_N - b_N)\rvert \le e_a + e_b$.
+  For any real contrasts $\Delta_{\mathrm{phys}}, \Delta_N$ and error terms $e_{\mathrm{disc}}, e_{\mathrm{model}}, e_{\mathrm{cal}}$ with total budget $e_{\mathrm{tot}} \coloneqq e_{\mathrm{disc}} + e_{\mathrm{model}} + e_{\mathrm{cal}}$ satisfying the supplied discrepancy inequality
+  \begin{equation}\label{eq:margin_discrepancy}
+    \lvert\Delta_{\mathrm{phys}} - \Delta_N\rvert \le e_{\mathrm{tot}} = e_{\mathrm{disc}} + e_{\mathrm{model}} + e_{\mathrm{cal}},
+  \end{equation}
+  the physical contrast obeys the quantitative lower bound
+  \begin{equation}\label{eq:margin_lb}
+    \lvert\Delta_N\rvert - e_{\mathrm{tot}} \le \lvert\Delta_{\mathrm{phys}}\rvert.
+  \end{equation}
+  \item \emph{Strict-excess separation, sign survival, and sharp equality boundary:} Under \eqref{eq:margin_discrepancy}, strict excess $e_{\mathrm{tot}} < \lvert\Delta_N\rvert$ implies $\lvert\Delta_{\mathrm{phys}}\rvert > 0$ and $\Delta_{\mathrm{phys}} \neq 0$, preserving sign:
+  \[
+    \begin{aligned}
+      e_{\mathrm{tot}} < \Delta_N &\implies 0 < \Delta_N - e_{\mathrm{tot}} \le \Delta_{\mathrm{phys}}, \\
+      e_{\mathrm{tot}} < -\Delta_N &\implies \Delta_{\mathrm{phys}} \le \Delta_N + e_{\mathrm{tot}} < 0.
+    \end{aligned}
+  \]
+  At $\Delta_N = 1/2$, choosing $(e_{\mathrm{disc}}, e_{\mathrm{model}}, e_{\mathrm{cal}}) = (1/8, 1/8, 1/16)$ ($e_{\mathrm{tot}} = 5/16$) forces $\Delta_{\mathrm{phys}} \ge 3/16 > 0$.
+  Conversely, at exact equality $(e_{\mathrm{disc}}, e_{\mathrm{model}}, e_{\mathrm{cal}}) = (1/4, 3/16, 1/16)$ ($e_{\mathrm{tot}} = 1/2 = \lvert\Delta_N\rvert$), $\Delta_{\mathrm{phys}} = 0$ remains permitted.
+  \item \emph{Compact-family Lipschitz diagnostic transfer:} Fix any positive margin $\delta_{\mathrm{marg}} > 0$ and any element $x$ of Continuum Bridge~1's compact interior parameter family (\cref{thm:c1_compact}, nonempty for $\delta_{\mathrm{marg}} \in (0, 1/2]$).
+  Specializing \eqref{eq:body_bridge1} at equal state and order cutoffs $N_{\mathrm{st}} = M_{\mathrm{ord}} = N$ (with decoder norm constant $A_{\mathrm{dec}}$), write $y(x) = \Phi_{\mathrm{int}}(x)$ for the limiting observable vector and $y_N(x) = \Phi_{\mathrm{int}, N, N}(x)$ for its stage-$N$ approximation; these obey the inherited \gtag{B} bound
+  \[
+    \lVert y(x) - y_N(x)\rVert \le \varepsilon_{\mathrm{cut}}(N) \coloneqq (12 + 8A_{\mathrm{dec}})\,2^{-N-1} + 4\cdot 2^{-N} \to 0.
+  \]
+  For any $K$-Lipschitz scalar diagnostic $h$ ($K \ge 0$, $\lvert h(u) - h(v)\rvert \le K\lVert u - v\rVert$), write $\Delta_{\mathrm{phys}} = h(y(x))$ and $\Delta_N = h(y_N(x))$. Then:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt,topsep=1.5pt]
+    \item $\lvert\Delta_{\mathrm{phys}} - \Delta_N\rvert \le K\varepsilon_{\mathrm{cut}}(N)$ for every $N \in \mathbb{N}$;
+    \item any finite stage $N$ with $K\varepsilon_{\mathrm{cut}}(N) < \lvert\Delta_N\rvert$ certifies $\Delta_{\mathrm{phys}} \neq 0$;
+    \item whenever $\Delta_{\mathrm{phys}} \neq 0$, there exists $N_0 \in \mathbb{N}$ such that every $N \ge N_0$ satisfies both $K\varepsilon_{\mathrm{cut}}(N) < \lvert\Delta_N\rvert$ and same-sign preservation $\Delta_N \Delta_{\mathrm{phys}} > 0$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+In plain terms, a discrete contrast survives physical or continuum translation whenever the supplied error budget stays strictly below $\lvert\Delta_N\rvert$, whereas equality already admits zero contrast.
+On the compact interior family, vanishing discretization error delivers strict separation and same-sign survival past an instance-dependent stage $N_0$ whenever a Lipschitz diagnostic is nonzero at the chosen limiting observable vector $y(x)$.
+
+Two scope boundaries keep \cref{thm:margin_transfer} strictly calibrated.
+First, the worked $3/16$ residual example illustrates part~(2) on fixed rational numbers and is distinct from the general stage-dependent compact-family budget $K\varepsilon_{\mathrm{cut}}(N)$ in part~(3).
+Second, two exact continuum companions from \cref{app:stages03_formal} accompany these transfer laws without serving as laboratory transfer maps.
+They are Continuum Bridge~2 (three-family black-hole joint limits, \cref{thm:c2_black_holes}) and Continuum Bridge~4 (the prepared radiation-era FLRW realization of Einstein's equation at $\Lambda_0 = 0$, \cref{thm:c4_einstein}).
+Applying \eqref{eq:margin_discrepancy} to an actual experiment still requires an independently calibrated physical transfer map and empirical error budget.
+
+With interventional identifiability and operational frame-transfer conditions established, \cref{sec:calibrated_regions} constructs prospective calibrated compatible parameter sets across three tabletop benchmark programs.

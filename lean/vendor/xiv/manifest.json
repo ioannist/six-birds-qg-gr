@@ -1,0 +1,1215 @@
+{
+  "schema": "OWNED_XIV_HELPER_SOURCE_CLOSURE_V1",
+  "original_obligations": [
+    "I.SOURCE",
+    "I.TOOLCHAIN"
+  ],
+  "modules": [
+    {
+      "module": "PureTensorBlockOverlap",
+      "owned_source": {
+        "path": "lean/vendor/xiv/PureTensorBlockOverlap.lean",
+        "sha256": "0a87b83a82ede34bf165dc48e96e05ffcfb58b48a59f7555404a4be5c388bb80"
+      },
+      "accepted_source": {
+        "path": ".runtime_cache/p754/runtime_state_pure_tensor_block_overlap/20261025T132959808370Z/PureTensorBlockOverlap.lean",
+        "sha256": "0a87b83a82ede34bf165dc48e96e05ffcfb58b48a59f7555404a4be5c388bb80"
+      },
+      "genuine_existing_object": {
+        "path": ".runtime_cache/p754/runtime_state_pure_tensor_block_overlap/20261025T132959808370Z/PureTensorBlockOverlap.olean",
+        "sha256": "ad9fa700c0b883bda74a647b8c80b0d13036fd948464e6808c27a6bb5ff239be"
+      },
+      "literal_imports": [
+        "Lean.Util.CollectAxioms",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Star.BigOperators",
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.LinearAlgebra.Matrix.RowCol",
+        "LogarithmicBlockThreshold"
+      ],
+      "declaration_header_index": [
+        {
+          "line": 20,
+          "header": "def normalized {A : Type*} [Fintype A] (a : A \u2192 \u2102) : Prop :="
+        },
+        {
+          "line": 24,
+          "header": "def pairing {A : Type*} [Fintype A] (a b : A \u2192 \u2102) : \u2102 :="
+        },
+        {
+          "line": 31,
+          "header": "def tensorKet (a : \u2200 i, M i \u2192 \u2102) (x : \u2200 i, M i) : \u2102 := \u220f i, a i (x i)"
+        },
+        {
+          "line": 33,
+          "header": "theorem tensorKet_apply (a : \u2200 i, M i \u2192 \u2102) (x : \u2200 i, M i) :"
+        },
+        {
+          "line": 37,
+          "header": "theorem tensor_mass (a : \u2200 i, M i \u2192 \u2102) :"
+        },
+        {
+          "line": 44,
+          "header": "theorem normalized_tensor (a : \u2200 i, M i \u2192 \u2102)"
+        },
+        {
+          "line": 53,
+          "header": "theorem pairing_tensor (a b : \u2200 i, M i \u2192 \u2102) :"
+        },
+        {
+          "line": 59,
+          "header": "theorem pairing_tensor_norm (a b : \u2200 i, M i \u2192 \u2102) :"
+        },
+        {
+          "line": 65,
+          "header": "theorem outer_tensor_entry (a b : \u2200 i, M i \u2192 \u2102) (x y : \u2200 i, M i) :"
+        },
+        {
+          "line": 71,
+          "header": "theorem pairing_self (a : (\u2200 i, M i) \u2192 \u2102) (ha : normalized a) :"
+        },
+        {
+          "line": 75,
+          "header": "theorem pairing_swap (a b : (\u2200 i, M i) \u2192 \u2102) :"
+        },
+        {
+          "line": 83,
+          "header": "def selectedKet (S : Finset (Fin n)) (a : \u2200 i, F i \u2192 \u2102) :"
+        },
+        {
+          "line": 86,
+          "header": "theorem selectedKet_apply (S : Finset (Fin n)) (a : \u2200 i, F i \u2192 \u2102)"
+        },
+        {
+          "line": 89,
+          "header": "theorem normalized_selected (S : Finset (Fin n)) (a : \u2200 i, F i \u2192 \u2102)"
+        },
+        {
+          "line": 93,
+          "header": "theorem pairing_selected (S : Finset (Fin n)) (a b : \u2200 i, F i \u2192 \u2102) :"
+        },
+        {
+          "line": 98,
+          "header": "theorem pairing_selected_norm (S : Finset (Fin n)) (a b : \u2200 i, F i \u2192 \u2102)"
+        },
+        {
+          "line": 106,
+          "header": "theorem pairing_selected_norm_sq (S : Finset (Fin n)) (a b : \u2200 i, F i \u2192 \u2102)"
+        },
+        {
+          "line": 112,
+          "header": "theorem pairing_selected_normSq (S : Finset (Fin n)) (a b : \u2200 i, F i \u2192 \u2102)"
+        },
+        {
+          "line": 119,
+          "header": "theorem selected_empty_apply (a : \u2200 i, F i \u2192 \u2102)"
+        },
+        {
+          "line": 124,
+          "header": "theorem pairing_empty (a b : \u2200 i, F i \u2192 \u2102) :"
+        },
+        {
+          "line": 129,
+          "header": "theorem pairing_empty_norm (a b : \u2200 i, F i \u2192 \u2102) :"
+        },
+        {
+          "line": 134,
+          "header": "def scalarComparison {A : Type*} [Fintype A] (a b : A \u2192 \u2102) : \u211d :="
+        },
+        {
+          "line": 137,
+          "header": "theorem selected_comparison_eq_blockError (S : Finset (Fin n))"
+        },
+        {
+          "line": 145,
+          "header": "theorem selected_scalar_iff_threshold (S : Finset (Fin n))"
+        },
+        {
+          "line": 156,
+          "header": "theorem normalized_pair_and_scalar_threshold (S : Finset (Fin n))"
+        },
+        {
+          "line": 167,
+          "header": "theorem empty_scalar_comparison (a b : \u2200 i, F i \u2192 \u2102) :"
+        }
+      ],
+      "source_commit": null,
+      "provenance": "Accepted generated owner retained in this repository runtime cache; content identified by exact source/object hashes, not a source Git commit."
+    },
+    {
+      "module": "ScalarRedundancyNativeCoding",
+      "owned_source": {
+        "path": "lean/vendor/xiv/ScalarRedundancyNativeCoding.lean",
+        "sha256": "ea41f5b4191b0c323bba9009970fc0fa3ca0cb949d59271ee2f2ebb241837845"
+      },
+      "accepted_source": {
+        "path": ".runtime_cache/p757/runtime_state_scalar_redundancy_native_coding/20261025T135239245460Z/ScalarRedundancyNativeCoding.lean",
+        "sha256": "ea41f5b4191b0c323bba9009970fc0fa3ca0cb949d59271ee2f2ebb241837845"
+      },
+      "genuine_existing_object": {
+        "path": ".runtime_cache/p757/runtime_state_scalar_redundancy_native_coding/20261025T135239245460Z/ScalarRedundancyNativeCoding.olean",
+        "sha256": "d6cb6f9503cf9b67785d0d134f748d452eeeb8a8fe884640c517d4aa8dcc1f0e"
+      },
+      "literal_imports": [
+        "Lean.Util.CollectAxioms",
+        "DisjointBlockPacking",
+        "LogarithmicBlockThreshold",
+        "XIVIdealRepetition"
+      ],
+      "declaration_header_index": [
+        {
+          "line": 20,
+          "header": "def scalarEligible {n : \u2115} (r \u03b4 : \u211d) (S : Finset (Fin n)) : Prop :="
+        },
+        {
+          "line": 23,
+          "header": "def scalarRedundancy (n : \u2115) (r \u03b4 : \u211d) : \u2115 := n / blockThreshold r \u03b4"
+        },
+        {
+          "line": 26,
+          "header": "def maximumBlocks (n : \u2115) (r \u03b4 : \u211d) :"
+        },
+        {
+          "line": 30,
+          "header": "theorem scalarEligible_iff_size {n : \u2115} {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 35,
+          "header": "theorem scalar_count_le {n m : \u2115} {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 43,
+          "header": "theorem maximumBlocks_card (n : \u2115) (r \u03b4 : \u211d)"
+        },
+        {
+          "line": 48,
+          "header": "theorem maximumBlocks_disjoint (n : \u2115) (r \u03b4 : \u211d) :"
+        },
+        {
+          "line": 52,
+          "header": "theorem maximumBlocks_eligible (n : \u2115) {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 59,
+          "header": "theorem exists_scalar_blocks_iff_count_le {n m : \u2115} {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 75,
+          "header": "theorem scalar_redundancy_attained_maximum (n : \u2115) {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 88,
+          "header": "theorem scalarRedundancy_zero_carrier (r \u03b4 : \u211d) : scalarRedundancy 0 r \u03b4 = 0 := by"
+        },
+        {
+          "line": 91,
+          "header": "theorem scalar_count_zero_carrier {m : \u2115} {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 102,
+          "header": "theorem derived_publicTests_card (n : \u2115) (r \u03b4 : \u211d) :"
+        },
+        {
+          "line": 106,
+          "header": "theorem derived_codeword_is_repetition (n : \u2115) (r \u03b4 : \u211d) (world : Bool) :"
+        },
+        {
+          "line": 112,
+          "header": "theorem derived_groupDistance (n : \u2115) (r \u03b4 : \u211d) (a b : Bool) (hab : a \u2260 b) :"
+        },
+        {
+          "line": 117,
+          "header": "theorem derived_targetDistance (n : \u2115) (r \u03b4 : \u211d) :"
+        },
+        {
+          "line": 123,
+          "header": "theorem derived_robust_erasure_iff (n : \u2115) (r \u03b4 : \u211d) (b : \u2115) :"
+        },
+        {
+          "line": 129,
+          "header": "theorem derived_known_erasure_decoder_iff (n : \u2115) (r \u03b4 : \u211d) (b : \u2115) :"
+        },
+        {
+          "line": 135,
+          "header": "theorem derived_unknown_corruption_decoder_iff (n : \u2115) (r \u03b4 : \u211d) (b : \u2115) :"
+        },
+        {
+          "line": 140,
+          "header": "theorem zero_carrier_no_erasure_decoder (r \u03b4 : \u211d) (b : \u2115) :"
+        },
+        {
+          "line": 147,
+          "header": "theorem zero_carrier_no_corruption_decoder (r \u03b4 : \u211d) (b : \u2115) :"
+        },
+        {
+          "line": 152,
+          "header": "theorem derived_commonRoot_targetDistance (n : \u2115) (r \u03b4 : \u211d)"
+        },
+        {
+          "line": 158,
+          "header": "theorem derived_commonRoot_cannot_correct_one_group (n : \u2115) (r \u03b4 : \u211d)"
+        },
+        {
+          "line": 163,
+          "header": "theorem control11_twentieth : scalarRedundancy 11 (9 / 10) (1 / 20) = 1 := by"
+        },
+        {
+          "line": 166,
+          "header": "theorem control22_twentieth : scalarRedundancy 22 (9 / 10) (1 / 20) = 2 := by"
+        },
+        {
+          "line": 169,
+          "header": "theorem control11_hundredth : scalarRedundancy 11 (9 / 10) (1 / 100) = 0 := by"
+        },
+        {
+          "line": 172,
+          "header": "theorem control22_hundredth : scalarRedundancy 22 (9 / 10) (1 / 100) = 1 := by"
+        },
+        {
+          "line": 177,
+          "header": "theorem scalar_maximum_and_ideal_code (n : \u2115) {r \u03b4 : \u211d}"
+        }
+      ],
+      "source_commit": null,
+      "provenance": "Accepted generated owner retained in this repository runtime cache; content identified by exact source/object hashes, not a source Git commit."
+    },
+    {
+      "module": "LogarithmicBlockThreshold",
+      "owned_source": {
+        "path": "lean/vendor/xiv/LogarithmicBlockThreshold.lean",
+        "sha256": "7f3c15155cde47bd8d59189f775c46e18171c1fc1e7a969cac6a50e0f713a517"
+      },
+      "accepted_source": {
+        "path": ".runtime_cache/p741/runtime_state_logarithmic_block_threshold/20261025T124524611025Z/LogarithmicBlockThreshold.lean",
+        "sha256": "7f3c15155cde47bd8d59189f775c46e18171c1fc1e7a969cac6a50e0f713a517"
+      },
+      "genuine_existing_object": {
+        "path": ".runtime_cache/p741/runtime_state_logarithmic_block_threshold/20261025T124524611025Z/LogarithmicBlockThreshold.olean",
+        "sha256": "0820e761f6d3665072bae4d00dd40cc0bb358d05dd8c1331a33f3a9ad0f47e59"
+      },
+      "literal_imports": [
+        "Lean.Util.CollectAxioms",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "declaration_header_index": [
+        {
+          "line": 15,
+          "header": "def tolerance (\u03b4 : \u211d) : \u211d := 4 * \u03b4 * (1 - \u03b4)"
+        },
+        {
+          "line": 17,
+          "header": "def logarithmicSize (r \u03b4 : \u211d) : \u211d :="
+        },
+        {
+          "line": 20,
+          "header": "def blockThreshold (r \u03b4 : \u211d) : \u2115 := Nat.ceil (logarithmicSize r \u03b4)"
+        },
+        {
+          "line": 22,
+          "header": "def scalarError (s : \u211d) : \u211d := (1 - Real.sqrt (1 - s)) / 2"
+        },
+        {
+          "line": 24,
+          "header": "def blockError (r : \u211d) (k : \u2115) : \u211d := scalarError (r ^ (2 * k))"
+        },
+        {
+          "line": 26,
+          "header": "theorem tolerance_pos {\u03b4 : \u211d} (h\u03b40 : 0 < \u03b4) (h\u03b4half : \u03b4 < 1 / 2) :"
+        },
+        {
+          "line": 31,
+          "header": "theorem tolerance_lt_one {\u03b4 : \u211d} (h\u03b4half : \u03b4 < 1 / 2) :"
+        },
+        {
+          "line": 38,
+          "header": "theorem logarithmic_denominator_neg {r : \u211d} (hr0 : 0 < r) (hr1 : r < 1) :"
+        },
+        {
+          "line": 42,
+          "header": "theorem logarithmicSize_pos {r \u03b4 : \u211d} (hr0 : 0 < r) (hr1 : r < 1)"
+        },
+        {
+          "line": 49,
+          "header": "theorem blockThreshold_pos {r \u03b4 : \u211d} (hr0 : 0 < r) (hr1 : r < 1)"
+        },
+        {
+          "line": 53,
+          "header": "theorem power_le_iff_logarithmicSize_le {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 67,
+          "header": "theorem power_le_iff_blockThreshold_le {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 73,
+          "header": "theorem power_le_iff_natural_ceiling {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 79,
+          "header": "theorem blockThreshold_power_attained {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 84,
+          "header": "theorem power_strictly_fails_below_threshold {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 92,
+          "header": "theorem scalarError_le_iff {s \u03b4 : \u211d} (hs0 : 0 \u2264 s) (hs1 : s \u2264 1)"
+        },
+        {
+          "line": 106,
+          "header": "theorem blockError_le_iff_power {r \u03b4 : \u211d} (hr0 : 0 \u2264 r) (hr1 : r \u2264 1)"
+        },
+        {
+          "line": 111,
+          "header": "theorem scalar_block_formula_le_iff {r \u03b4 : \u211d} (hr0 : 0 \u2264 r) (hr1 : r \u2264 1)"
+        },
+        {
+          "line": 117,
+          "header": "theorem blockError_le_iff_blockThreshold_le {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 123,
+          "header": "theorem blockThreshold_error_attained {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 128,
+          "header": "theorem blockThreshold_minimal {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 133,
+          "header": "theorem blockThreshold_isLeast {r \u03b4 : \u211d}"
+        },
+        {
+          "line": 139,
+          "header": "theorem empty_block_error (r : \u211d) : blockError r 0 = 1 / 2 := by"
+        },
+        {
+          "line": 142,
+          "header": "theorem zero_overlap_positive_block (k : \u2115) (hk : 0 < k) : blockError 0 k = 0 := by"
+        },
+        {
+          "line": 146,
+          "header": "theorem one_overlap_error (k : \u2115) : blockError 1 k = 1 / 2 := by"
+        },
+        {
+          "line": 149,
+          "header": "theorem zero_overlap_eligible_iff {\u03b4 : \u211d} (h\u03b40 : 0 \u2264 \u03b4) (h\u03b4half : \u03b4 < 1 / 2)"
+        },
+        {
+          "line": 162,
+          "header": "theorem one_overlap_no_eligible_block {\u03b4 : \u211d} (h\u03b4half : \u03b4 < 1 / 2) (k : \u2115) :"
+        },
+        {
+          "line": 167,
+          "header": "theorem interior_no_zero_error_block {r : \u211d} (hr0 : 0 < r) (hr1 : r < 1) (k : \u2115) :"
+        },
+        {
+          "line": 175,
+          "header": "theorem control_delta_twentieth_fail7 :"
+        },
+        {
+          "line": 179,
+          "header": "theorem control_delta_twentieth_pass8 :"
+        },
+        {
+          "line": 183,
+          "header": "theorem control_delta_twentieth_threshold8 : blockThreshold (9 / 10) (1 / 20) = 8 := by"
+        },
+        {
+          "line": 196,
+          "header": "theorem control_delta_hundredth_fail15 :"
+        },
+        {
+          "line": 200,
+          "header": "theorem control_delta_hundredth_pass16 :"
+        },
+        {
+          "line": 204,
+          "header": "theorem control_delta_hundredth_threshold16 : blockThreshold (9 / 10) (1 / 100) = 16 := by"
+        }
+      ],
+      "source_commit": null,
+      "provenance": "Accepted generated owner retained in this repository runtime cache; content identified by exact source/object hashes, not a source Git commit."
+    },
+    {
+      "module": "DisjointBlockPacking",
+      "owned_source": {
+        "path": "lean/vendor/xiv/DisjointBlockPacking.lean",
+        "sha256": "786f98375e76ccdb52466cf4d69743c37406c83e6268af2e8f777fd2478cabd9"
+      },
+      "accepted_source": {
+        "path": ".runtime_cache/p739/runtime_state_disjoint_block_packing/20261025T124341562074Z/DisjointBlockPacking.lean",
+        "sha256": "786f98375e76ccdb52466cf4d69743c37406c83e6268af2e8f777fd2478cabd9"
+      },
+      "genuine_existing_object": {
+        "path": ".runtime_cache/p739/runtime_state_disjoint_block_packing/20261025T124341562074Z/DisjointBlockPacking.olean",
+        "sha256": "54e73dff7e5fd67aa8bf2efa8fe29f7b2f7d22583d4ecc8a7b1d185705a52e45"
+      },
+      "literal_imports": [
+        "Lean.Util.CollectAxioms",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Fin.Embedding",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Logic.Equiv.Fin.Basic"
+      ],
+      "declaration_header_index": [
+        {
+          "line": 19,
+          "header": "theorem count_mul_le {n k m : \u2115} (B : Fin m \u2192 Finset (Fin n))"
+        },
+        {
+          "line": 35,
+          "header": "theorem count_le_div {n k m : \u2115} (hk : 0 < k)"
+        },
+        {
+          "line": 42,
+          "header": "def productEmbedding {n k m : \u2115} (h : m * k \u2264 n) : Fin m \u00d7 Fin k \u21aa Fin n :="
+        },
+        {
+          "line": 45,
+          "header": "theorem productEmbedding_val {n k m : \u2115} (h : m * k \u2264 n)"
+        },
+        {
+          "line": 50,
+          "header": "def blockEmbedding {n k m : \u2115} (h : m * k \u2264 n) (i : Fin m) : Fin k \u21aa Fin n where"
+        },
+        {
+          "line": 55,
+          "header": "def canonicalBlocks {n k m : \u2115} (h : m * k \u2264 n) (i : Fin m) : Finset (Fin n) :="
+        },
+        {
+          "line": 58,
+          "header": "theorem canonicalBlocks_card {n k m : \u2115} (h : m * k \u2264 n) (i : Fin m) :"
+        },
+        {
+          "line": 62,
+          "header": "theorem canonicalBlocks_disjoint {n k m : \u2115} (h : m * k \u2264 n) :"
+        },
+        {
+          "line": 77,
+          "header": "theorem exists_exact_blocks_of_mul_le {n k m : \u2115} (h : m * k \u2264 n) :"
+        },
+        {
+          "line": 83,
+          "header": "theorem exists_blocks_iff_count_le_div {n k m : \u2115} (hk : 0 < k) :"
+        },
+        {
+          "line": 96,
+          "header": "theorem attained_maximum (n k : \u2115) (hk : 0 < k) :"
+        },
+        {
+          "line": 109,
+          "header": "theorem count_eq_zero_of_carrier_zero {k m : \u2115} (hk : 0 < k)"
+        },
+        {
+          "line": 116,
+          "header": "theorem count_eq_zero_of_too_large {n k m : \u2115} (hk : 0 < k) (hnk : n < k)"
+        },
+        {
+          "line": 125,
+          "header": "theorem zero_size_no_upper_bound (n R : \u2115) :"
+        }
+      ],
+      "source_commit": null,
+      "provenance": "Accepted generated owner retained in this repository runtime cache; content identified by exact source/object hashes, not a source Git commit."
+    },
+    {
+      "module": "XIVIdealRepetition",
+      "owned_source": {
+        "path": "lean/vendor/xiv/XIVIdealRepetition.lean",
+        "sha256": "1b80cb6c5d058fd5e04dc6797b1125c26c6dbe356d73779bd2d2fa9b5213eb19"
+      },
+      "accepted_source": {
+        "path": ".runtime_cache/p735/runtime_state_xiv_ideal_repetition/20261025T122905325857Z/XIVIdealRepetition.lean",
+        "sha256": "1b80cb6c5d058fd5e04dc6797b1125c26c6dbe356d73779bd2d2fa9b5213eb19"
+      },
+      "genuine_existing_object": {
+        "path": ".runtime_cache/p735/runtime_state_xiv_ideal_repetition/20261025T122905325857Z/XIVIdealRepetition.olean",
+        "sha256": "0193e92d8cd894b432d3ba31c5d9cf31e664a3126a103b3f438f5daca2d1cce3"
+      },
+      "literal_imports": [
+        "Lean.Util.CollectAxioms",
+        "NativeXIVSourcePort"
+      ],
+      "declaration_header_index": [
+        {
+          "line": 25,
+          "header": "def lawfulTests (M : \u2115) : LawfulTests Bool (Fin M) (fun _ => Unit) (Fin M) where"
+        },
+        {
+          "line": 42,
+          "header": "def publicTests (M : \u2115) : PublicTestSet (lawfulTests M) := \u27e8Finset.univ\u27e9"
+        },
+        {
+          "line": 44,
+          "header": "def distinctGroup (M : \u2115) : Fin M \u2192 Fin M := id"
+        },
+        {
+          "line": 45,
+          "header": "def commonRootGroup (M : \u2115) : Fin M \u2192 Unit := fun _ => ()"
+        },
+        {
+          "line": 47,
+          "header": "theorem publicTests_card (M : \u2115) : (publicTests M).tests.card = M := by"
+        },
+        {
+          "line": 50,
+          "header": "theorem calibrated_bit (M : \u2115) (t : Fin M) (world : Bool) :"
+        },
+        {
+          "line": 53,
+          "header": "theorem exported_bit (M : \u2115) (t : Fin M) (world : Bool) :"
+        },
+        {
+          "line": 59,
+          "header": "theorem codeword_reading (M : \u2115) {G : Type*} [DecidableEq G]"
+        },
+        {
+          "line": 65,
+          "header": "def distinctTranscriptReadout (M : \u2115)"
+        },
+        {
+          "line": 70,
+          "header": "theorem distinct_codeword_is_repetition (M : \u2115) (world : Bool) :"
+        },
+        {
+          "line": 75,
+          "header": "theorem testSeparators_unequal (M : \u2115) (a b : Bool) (hab : a \u2260 b) :"
+        },
+        {
+          "line": 82,
+          "header": "theorem groupSeparators_unequal (M : \u2115) {G : Type*} [DecidableEq G]"
+        },
+        {
+          "line": 88,
+          "header": "theorem groupDistance_eq_usedGroups (M : \u2115) {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 96,
+          "header": "theorem targetDistance_eq_usedGroups (M : \u2115) {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 113,
+          "header": "def corruptionDecodable (M : \u2115) {G : Type*} [DecidableEq G]"
+        },
+        {
+          "line": 120,
+          "header": "theorem robust_erasure_iff_usedGroups (M : \u2115) {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 130,
+          "header": "theorem known_erasure_decoder_iff_usedGroups (M : \u2115) {G : Type*}"
+        },
+        {
+          "line": 140,
+          "header": "theorem unknown_corruption_decoder_iff_usedGroups (M : \u2115) {G : Type*}"
+        },
+        {
+          "line": 148,
+          "header": "theorem distinct_groupDistance (M : \u2115) (a b : Bool) (hab : a \u2260 b) :"
+        },
+        {
+          "line": 152,
+          "header": "theorem distinct_targetDistance (M : \u2115) :"
+        },
+        {
+          "line": 156,
+          "header": "theorem distinct_robust_erasure_iff (M b : \u2115) :"
+        },
+        {
+          "line": 161,
+          "header": "theorem distinct_known_erasure_decoder_iff (M b : \u2115) :"
+        },
+        {
+          "line": 166,
+          "header": "theorem distinct_unknown_corruption_decoder_iff (M b : \u2115) :"
+        },
+        {
+          "line": 172,
+          "header": "theorem injective_usedGroups_card (M : \u2115) {G : Type*} [DecidableEq G]"
+        },
+        {
+          "line": 177,
+          "header": "theorem injective_groupDistance (M : \u2115) {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 182,
+          "header": "theorem injective_targetDistance (M : \u2115) {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 187,
+          "header": "theorem injective_known_erasure_decoder_iff (M : \u2115) {G : Type*}"
+        },
+        {
+          "line": 194,
+          "header": "theorem injective_unknown_corruption_decoder_iff (M : \u2115) {G : Type*}"
+        },
+        {
+          "line": 200,
+          "header": "theorem commonRoot_usedGroups (M : \u2115) (hM : 0 < M) :"
+        },
+        {
+          "line": 206,
+          "header": "theorem commonRoot_groupDistance (M : \u2115) (hM : 0 < M)"
+        },
+        {
+          "line": 212,
+          "header": "theorem commonRoot_targetDistance (M : \u2115) (hM : 0 < M) :"
+        },
+        {
+          "line": 217,
+          "header": "theorem commonRoot_known_erasure_decoder_iff (M : \u2115) (hM : 0 < M) (b : \u2115) :"
+        },
+        {
+          "line": 225,
+          "header": "theorem commonRoot_unknown_corruption_decoder_iff (M : \u2115) (hM : 0 < M) (b : \u2115) :"
+        },
+        {
+          "line": 231,
+          "header": "theorem commonRoot_cannot_correct_one_group (M : \u2115) (hM : 0 < M) :"
+        },
+        {
+          "line": 238,
+          "header": "theorem zero_repetition_no_erasure_decoder (b : \u2115) :"
+        },
+        {
+          "line": 244,
+          "header": "theorem zero_repetition_no_corruption_decoder (b : \u2115) :"
+        },
+        {
+          "line": 251,
+          "header": "theorem thresholds_at_supplied_redundancy (M R\u03b4 b : \u2115) (hsize : M = R\u03b4) :"
+        }
+      ],
+      "source_commit": null,
+      "provenance": "Accepted generated owner retained in this repository runtime cache; content identified by exact source/object hashes, not a source Git commit."
+    },
+    {
+      "module": "NativeXIVSourcePort",
+      "owned_source": {
+        "path": "lean/vendor/xiv/NativeXIVSourcePort.lean",
+        "sha256": "18d9f030ddb8a2e9e46d856ce8577c6a50aa238609987dd6eb663508960e1e33"
+      },
+      "accepted_source": {
+        "path": ".runtime_cache/p722/runtime_state_native_xiv_port/20261025T120818144780Z/NativeXIVSourcePort.lean",
+        "sha256": "18d9f030ddb8a2e9e46d856ce8577c6a50aa238609987dd6eb663508960e1e33"
+      },
+      "genuine_existing_object": {
+        "path": ".runtime_cache/p722/runtime_state_native_xiv_port/20261025T120818144780Z/NativeXIVSourcePort.olean",
+        "sha256": "0e6a66c170954a49d75c50b60bab0052d73445f7428334340719e15ee909d73d"
+      },
+      "literal_imports": [
+        "Lean.Util.CollectAxioms",
+        "Mathlib.Tactic",
+        "Mathlib.Data.ENat.Basic",
+        "Mathlib.InformationTheory.Hamming",
+        "Mathlib.Data.Setoid.Basic"
+      ],
+      "declaration_header_index": [
+        {
+          "line": 11,
+          "header": "def ImageOf {X Y : Type} (q : X -> Y) : Type :="
+        },
+        {
+          "line": 14,
+          "header": "def qImage {X Y : Type} (q : X -> Y) (x : X) : ImageOf q :="
+        },
+        {
+          "line": 17,
+          "header": "def DescendsToImage {X Y : Type} (q : X -> Y) (F : X -> X) : Prop :="
+        },
+        {
+          "line": 20,
+          "header": "def FiberConst {X Y : Type} (q : X -> Y) (F : X -> X) : Prop :="
+        },
+        {
+          "line": 23,
+          "header": "theorem descent_through_quotient {X Y : Type} (q : X -> Y) (F : X -> X) :"
+        },
+        {
+          "line": 64,
+          "header": "def FactorsThrough {X Q Y : Type} (q : X \u2192 Q) (p : X \u2192 Y) : Prop :="
+        },
+        {
+          "line": 68,
+          "header": "def FiberConstant {X Q Y : Type} (q : X \u2192 Q) (p : X \u2192 Y) : Prop :="
+        },
+        {
+          "line": 72,
+          "header": "def Coarsens {X Q\u2081 Q\u2082 : Type} (q\u2081 : X \u2192 Q\u2081) (q\u2082 : X \u2192 Q\u2082) : Prop :="
+        },
+        {
+          "line": 77,
+          "header": "def KernelRefines {X Q\u2081 Q\u2082 : Type} (q\u2081 : X \u2192 Q\u2081) (q\u2082 : X \u2192 Q\u2082) : Prop :="
+        },
+        {
+          "line": 81,
+          "header": "theorem coarsens_refl {X Q : Type} (q : X \u2192 Q) : Coarsens q q := by"
+        },
+        {
+          "line": 85,
+          "header": "theorem coarsens_trans {X Q\u2081 Q\u2082 Q\u2083 : Type}"
+        },
+        {
+          "line": 95,
+          "header": "theorem kernelRefines_refl {X Q : Type} (q : X \u2192 Q) : KernelRefines q q := by"
+        },
+        {
+          "line": 100,
+          "header": "theorem kernelRefines_trans {X Q\u2081 Q\u2082 Q\u2083 : Type}"
+        },
+        {
+          "line": 107,
+          "header": "theorem factorsThrough_implies_fiberConstant {X Q Y : Type}"
+        },
+        {
+          "line": 120,
+          "header": "theorem fiberConstant_implies_factorsThrough {X Q Y : Type}"
+        },
+        {
+          "line": 135,
+          "header": "theorem fiberConstant_iff_factorsThrough {X Q Y : Type}"
+        },
+        {
+          "line": 143,
+          "header": "theorem factor_unique_on_image {X Q Y : Type}"
+        },
+        {
+          "line": 161,
+          "header": "theorem coarsens_implies_kernelRefines {X Q\u2081 Q\u2082 : Type}"
+        },
+        {
+          "line": 176,
+          "header": "theorem kernelRefines_implies_coarsens {X Q\u2081 Q\u2082 : Type}"
+        },
+        {
+          "line": 192,
+          "header": "theorem coarsens_iff_kernelRefines {X Q\u2081 Q\u2082 : Type}"
+        },
+        {
+          "line": 200,
+          "header": "theorem factorsThrough_of_coarsens {X Q\u2081 Q\u2082 Y : Type}"
+        },
+        {
+          "line": 222,
+          "header": "structure PublicRecord where"
+        },
+        {
+          "line": 230,
+          "header": "structure LawfulTests (W : Type u) (I : Type v) (U : I \u2192 Type w)"
+        },
+        {
+          "line": 251,
+          "header": "theorem LawfulTests.recorded_eq_measurand {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 259,
+          "header": "structure PublicTestSet {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 266,
+          "header": "structure FixedStage {W : Type u} {I : Type v} [Fintype I]"
+        },
+        {
+          "line": 272,
+          "header": "def pooled {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 278,
+          "header": "def publicKernel {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 284,
+          "header": "def Identifiable {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 290,
+          "header": "noncomputable def TSep {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 297,
+          "header": "noncomputable def GSep {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 303,
+          "header": "structure FailureScope (G : Type*) [DecidableEq G] where"
+        },
+        {
+          "line": 308,
+          "header": "structure SourceIndependence (I : Type*) where"
+        },
+        {
+          "line": 313,
+          "header": "structure StatisticalIndependence (\u03a9 I : Type*) where"
+        },
+        {
+          "line": 318,
+          "header": "structure Erasure {G : Type*} [DecidableEq G] (scope : FailureScope G) where"
+        },
+        {
+          "line": 323,
+          "header": "def Erasure.report {G : Type*} [DecidableEq G] {scope : FailureScope G}"
+        },
+        {
+          "line": 329,
+          "header": "def Corruption {G : Type*} [DecidableEq G] (b : \u2115)"
+        },
+        {
+          "line": 334,
+          "header": "def Transcript {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 341,
+          "header": "def codeword {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 348,
+          "header": "noncomputable def groupDistance {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 357,
+          "header": "noncomputable def targetDistance {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 364,
+          "header": "theorem targetDistance_constant_top {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 390,
+          "header": "structure TestSchedule {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 397,
+          "header": "structure PublicTransport {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 406,
+          "header": "structure Decision (W : Type u) (Test : Type x) [DecidableEq Test]"
+        },
+        {
+          "line": 414,
+          "header": "def Verified {W : Type u} {Test : Type x} [DecidableEq Test]"
+        },
+        {
+          "line": 420,
+          "header": "structure ExecutionRecord (W : Type u) (Test : Type x) [DecidableEq Test]"
+        },
+        {
+          "line": 428,
+          "header": "def Covered {W : Type u} {Test : Type x} [DecidableEq Test]"
+        },
+        {
+          "line": 435,
+          "header": "def OperationallySufficient {W : Type u} {Test : Type x}"
+        },
+        {
+          "line": 443,
+          "header": "structure Certificate (Test Adapter : Type*) [DecidableEq Test]"
+        },
+        {
+          "line": 449,
+          "header": "structure CostModel (Test Adapter : Type*) where"
+        },
+        {
+          "line": 455,
+          "header": "def certificateCost {Test Adapter : Type*} [DecidableEq Test]"
+        },
+        {
+          "line": 461,
+          "header": "def sharedCost {Test Adapter : Type*} [DecidableEq Test]"
+        },
+        {
+          "line": 468,
+          "header": "def individualCost {Test Adapter : Type*} [DecidableEq Test]"
+        },
+        {
+          "line": 474,
+          "header": "def transportCost {Test Adapter : Type*} [DecidableEq Adapter]"
+        },
+        {
+          "line": 480,
+          "header": "noncomputable def withdrawalCost {Test Adapter : Type*} [DecidableEq Test]"
+        },
+        {
+          "line": 487,
+          "header": "structure BudgetSchedule where"
+        },
+        {
+          "line": 490,
+          "header": "def BudgetSchedule.cumulative (B : BudgetSchedule) (n : \u2115) : \u211a\u22650 :="
+        },
+        {
+          "line": 495,
+          "header": "structure GrowingSystem (W : Type u) (I : Type v) (U : I \u2192 Type w)"
+        },
+        {
+          "line": 515,
+          "header": "def GrowingSystem.stageCertificate {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 523,
+          "header": "def GrowingSystem.acquired {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 531,
+          "header": "def GrowingSystem.cumulativeAdapters {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 538,
+          "header": "def GrowingSystem.requiredCost {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 548,
+          "header": "def GrowingSystem.FreshForcing {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 559,
+          "header": "def GrowingSystem.PairwiseForcing {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 575,
+          "header": "theorem pooled_eq_iff {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 588,
+          "header": "theorem T0_1_identifiable_iff_separators {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 610,
+          "header": "theorem T0_1_unique_factor {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 633,
+          "header": "theorem T0_1_L1_adapter {W I Test : Type} {U : I \u2192 Type}"
+        },
+        {
+          "line": 647,
+          "header": "theorem T0_2_recorded_pooled {W : Type u} {I : Type v} {U : I \u2192 Type w}"
+        },
+        {
+          "line": 666,
+          "header": "noncomputable def surviving {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 676,
+          "header": "def RobustIdentifiable {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 685,
+          "header": "theorem T1_1_robust_iff_surviving_separator {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 714,
+          "header": "def cardinalScope (G : Type*) [DecidableEq G] (b : \u2115) : FailureScope G where"
+        },
+        {
+          "line": 717,
+          "header": "private theorem group_coord_ne_iff_sep {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 743,
+          "header": "theorem T1_2_groupDistance_eq_GSep_card {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 759,
+          "header": "theorem T1_2_le_targetDistance_iff {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 779,
+          "header": "theorem T1_2_cardinal_robust_iff {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 801,
+          "header": "theorem T1_2_robust_iff_targetDistance {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 822,
+          "header": "def displayTests : LawfulTests Bool (Fin 3) (fun _ => Unit) (Fin 3) where"
+        },
+        {
+          "line": 839,
+          "header": "def displaySet : PublicTestSet displayTests := \u27e8Finset.univ\u27e9"
+        },
+        {
+          "line": 841,
+          "header": "def independentGroup : Fin 3 \u2192 Fin 3 := id"
+        },
+        {
+          "line": 842,
+          "header": "def sharedGroup : Fin 3 \u2192 Unit := fun _ => ()"
+        },
+        {
+          "line": 844,
+          "header": "private theorem display_group_ne (a b : Bool) (hab : a \u2260 b)"
+        },
+        {
+          "line": 852,
+          "header": "private theorem shared_group_ne (a b : Bool) (hab : a \u2260 b)"
+        },
+        {
+          "line": 861,
+          "header": "theorem W_D4_2_group_distance_three :"
+        },
+        {
+          "line": 870,
+          "header": "theorem W_D4_2_group_distance_one :"
+        },
+        {
+          "line": 878,
+          "header": "private theorem boolean_target_distance {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 901,
+          "header": "theorem W_D4_2_D4_target_distances :"
+        },
+        {
+          "line": 911,
+          "header": "def tripleCode (b : Bool) : Fin 3 \u2192 Bool := fun _ => b"
+        },
+        {
+          "line": 914,
+          "header": "def sharedCode (b : Bool) : Unit \u2192 (Fin 3 \u2192 Bool) := fun _ _ => b"
+        },
+        {
+          "line": 917,
+          "header": "def ErasureUnique {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 923,
+          "header": "def CorruptionUnique {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 931,
+          "header": "theorem W_D4_2_triple_thresholds :"
+        },
+        {
+          "line": 967,
+          "header": "theorem W_D4_2_shared_source :"
+        },
+        {
+          "line": 983,
+          "header": "def allGroupFailures (G : Type*) [DecidableEq G] : FailureScope G where"
+        },
+        {
+          "line": 988,
+          "header": "def D4ErasureDecodable {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 997,
+          "header": "def D4CorruptionDecodable {G : Type*} [Fintype G] [DecidableEq G]"
+        },
+        {
+          "line": 1003,
+          "header": "private theorem erasure_decoder_of_unique {G : Type*} [Fintype G]"
+        },
+        {
+          "line": 1024,
+          "header": "private theorem corruption_decoder_of_unique {G : Type*} [Fintype G]"
+        },
+        {
+          "line": 1043,
+          "header": "private def independentProjection"
+        },
+        {
+          "line": 1048,
+          "header": "private theorem projected_corruption (b : \u2115) (w : Bool)"
+        },
+        {
+          "line": 1068,
+          "header": "theorem W_D4_2_D4_erasure_threshold :"
+        },
+        {
+          "line": 1096,
+          "header": "theorem W_D4_2_D4_corruption_threshold :"
+        },
+        {
+          "line": 1127,
+          "header": "theorem W_D4_2_D4_shared_corruption_failure :"
+        },
+        {
+          "line": 1148,
+          "header": "noncomputable def binaryTargetDistance {G : Type*} [Fintype G]"
+        },
+        {
+          "line": 1153,
+          "header": "private theorem binary_target_distance_eq {G : Type*} [Fintype G]"
+        },
+        {
+          "line": 1176,
+          "header": "theorem W_D4_2_target_distances :"
+        },
+        {
+          "line": 1195,
+          "header": "theorem corruption_iff_hamming_le {G : Type y} [Fintype G]"
+        },
+        {
+          "line": 1221,
+          "header": "private theorem common_corrupted_report {G : Type y} [Fintype G]"
+        },
+        {
+          "line": 1266,
+          "header": "theorem T2_1_pairwise_uniqueness_iff {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1310,
+          "header": "theorem T2_1_corruption_decoder_iff {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1346,
+          "header": "theorem erasure_report_eq_iff_kernel {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1380,
+          "header": "def ErasureDecodable {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1392,
+          "header": "theorem T2_2_erasure_decoder_iff_robust {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1426,
+          "header": "theorem T2_2_erasure_decoder_iff_distance {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1439,
+          "header": "theorem T2_3_erasure_without_corruption {W : Type u} {I : Type v}"
+        },
+        {
+          "line": 1459,
+          "header": "theorem T2_3_triple_instance :"
+        }
+      ],
+      "source_commit": null,
+      "provenance": "Accepted generated owner retained in this repository runtime cache; content identified by exact source/object hashes, not a source Git commit."
+    }
+  ],
+  "accepted_provider_map": {
+    "path": "archived-development-record",
+    "sha256": "1c494558e25ec88015b07cbff3b9ab25152c8f56b362b052e563d38b98c57195"
+  },
+  "accepted_milestone_evidence": {
+    "path": "archived-development-record",
+    "sha256": "1a35ee43a66890454167f0dfb8dd3c2f515b20756efde9db0be6e0441bfe9428"
+  },
+  "unchanged_acceptance_carried_forward": true,
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "direct_consumer": "lean/SixBirdsQGGR/Records/XIVAdapter.lean",
+  "actual_mathematical_scope": "Finite normalized tensor overlaps, scalar logarithmic block threshold under its strict parameter hypotheses, maximal disjoint block packing, and ideal finite repetition/erasure/corruption records. Existing theorem statements and hypotheses remain byte-identical.",
+  "source_namespaces_include": [
+    "PublicObjectivity",
+    "SixBirdsIII",
+    "LessMore"
+  ],
+  "objects_rebuilt": false,
+  "new_mathematical_theorems": 0,
+  "new_reviews": 0,
+  "full_standalone_project_build_claimed": false,
+  "original_obligation_completed": false
+}

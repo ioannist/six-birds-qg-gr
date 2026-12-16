@@ -1,0 +1,148 @@
+\documentclass[tikz,border=1.0mm]{standalone}
+\input{fig_style}
+
+\begin{document}
+% Native canvas: 161.0 mm (+ 3 mm border = 164.0 mm = 464.9 pt <= 468 pt -> 100% print scale!)
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+% ==================== PANEL (a): TWO EXPERIMENTS, TWO IMPROVEMENTS ====================
+\node[anchor=west, FigPanel] at (0, 105.0) {(a)};
+\node[anchor=west, FigTitle] at (7.5, 105.0) {Passive join-decision lower bounds vs.\ interventional separation (two distinct pairs)};
+
+% --- LEFT SIDE (x in [0, 52]): Stage 4 Row-Wise Sourced Pairs ---
+\node[anchor=west, FigHead] at (0, 98.2) {Stage~4 row-wise pairs (Thm.\ 3.3)};
+\node[anchor=west, FigNote, text=FigMuted] at (0, 93.4) {Every one of $1{,}215$ rows ($\forall r\,\exists$ pair)};
+
+% Schematic J and not-J pointing to ONE identical 4-sensor distribution silhouette P_r
+\node[circle, draw=FigBlack, fill=FigWhite, line width=0.85pt, minimum size=7.0mm, inner sep=0pt, FigNote] (JL) at (7.0, 82.2) {$\mathsf{J}$};
+\node[rectangle, draw=FigBlack, fill=FigLight, line width=0.85pt, minimum size=6.6mm, inner sep=0pt, FigNote] (NJL) at (7.0, 70.6) {$\neg\mathsf{J}$};
+
+% Identical schematic 4-sensor bar silhouette P_r (explicitly schematic, zero numbers)
+\draw[figFrame, fill=FigPaper, draw=FigBlack, line width=0.8pt] (18.5, 68.2) rectangle (51.5, 85.2);
+\node[FigNote, anchor=north] at (35.0, 84.5) {Identical passive law $\mu_m$};
+\fill[FigRule] (24.5, 70.2) rectangle (27.9, 76.4);
+\fill[FigRule] (30.0, 70.2) rectangle (33.4, 78.8);
+\fill[FigRule] (35.5, 70.2) rectangle (38.9, 74.2);
+\fill[FigRule] (41.0, 70.2) rectangle (44.4, 77.4);
+\draw[line width=0.6pt, draw=FigBlack] (23.0, 70.2) -- (46.0, 70.2);
+
+\draw[figThinArrow] (JL.east) -- (18.5, 79.2);
+\draw[figThinArrow] (NJL.east) -- (18.5, 73.6);
+
+\node[figFrame, fill=FigLight, draw=FigBlack, line width=0.95pt, text width=47.5mm, align=center] at (25.75, 60.8) {%
+  {\FigLabel\textbf{Worst-case passive error ${\ge}\,1/2$}}
+};
+
+% --- HARD VERTICAL DIVIDER at x = 55.0 mm ---
+\draw[line width=1.15pt, draw=FigBlack] (55.0, 56.4) -- (55.0, 100.5);
+
+% --- RIGHT SIDE (x in [58.5, 160.5]): Crossed Apparatus vs. Restricted Twin ---
+\node[anchor=west, FigHead] at (58.5, 98.2) {Crossed apparatus vs.\ mediator-locked twin (\S4)};
+\node[anchor=west, FigNote, text=FigMuted] at (58.5, 93.4) {Passive four-sensor records force their own worst-case error ${\ge}\,1/2$};
+
+% Row 1 (Structural isolation)
+\draw[figFrame, fill=FigWhite, draw=FigRule, line width=0.7pt] (58.5, 74.8) rectangle (160.5, 90.4);
+\node[anchor=west, FigNote, text width=45.5mm, align=left] (IN1) at (60.0, 82.6) {%
+  \textbf{Full combined record} ($h_w{=}1/8$):\\
+  base enclosure + control passed\\
+  + matched parents ($\eta_Q{=}1/8,\ \eta_G{=}1/24$)
+};
+\draw[figArrow] (106.5, 82.6) -- (111.8, 82.6);
+\node[anchor=west, FigNote, text width=46.0mm, align=left] at (112.8, 82.6) {%
+  \textbf{Within pair:} crossed alone\\
+  \textbf{Across compatible family:}\\
+  both shadows excluded ($\neg\mathsf{Shadow}_{Q,G}$)
+};
+
+% Row 2 (Statistical discriminator)
+\draw[figFrame, fill=FigPaper, draw=FigRule, line width=0.7pt] (58.5, 57.2) rectangle (160.5, 72.2);
+\node[anchor=west, FigNote, text width=38.5mm, align=left] (IN2) at (60.0, 64.7) {%
+  \textbf{Calibrated channel}\\
+  augmented law with\\
+  error rate $\alpha \in [0,1]$
+};
+\draw[figArrow] (99.2, 64.7) -- (104.2, 64.7);
+\node[rectangle, rounded corners=0.8mm, draw=FigBlack, fill=FigWhite, line width=0.65pt, inner xsep=1.5mm, inner ysep=1.0mm, align=left, FigNote] (PBOX) at (117.4, 64.7) {%
+  $\mu_0^+(S_0) \ge 1{-}\alpha$\\
+  $\mu_1^+(S_0) \le \alpha$
+};
+\draw[figThinArrow] (PBOX.east) -- (134.2, 64.7);
+\node[anchor=west, FigNote, text width=25.0mm, align=left] at (134.9, 64.7) {%
+  \textbf{Error $\le \alpha$}\\
+  ($0$ at $\alpha{=}0$;\\
+  beats $1/2$ if $\alpha{<}1/2$)
+};
+
+% Major horizontal panel separator
+\draw[draw=FigGrid, line width=0.65pt] (0, 53.4) -- (160.5, 53.4);
+
+% ==================== PANEL (b): ALIGNED MATHEMATICAL INTERVALS ====================
+\node[anchor=west, FigPanel] at (0, 49.6) {(b)};
+\node[anchor=west, FigTitle] at (7.5, 49.6) {Structural regimes along control-coherence acceptance half-width $h_w \in \mathbb{Q}_{\ge 0}$};
+
+% Faint vertical gridlines at the 5 rational ticks
+\foreach \gx in {45.0, 72.0, 99.0, 126.0, 153.0} {
+  \draw[FigGrid, line width=0.35pt] (\gx, 3.5) -- (\gx, 45.4);
+}
+
+% Row 1: Lane A
+\node[anchor=east, FigNote] at (42.5, 42.2) {\textbf{A $\cdot$ Third model survives}};
+\HatchRectNE{45.0}{40.4}{156.0}{44.0}{2.0}{FigHatch}
+\draw[draw=FigBlack, line width=0.7pt] (45.0, 40.4) rectangle (156.0, 44.0);
+\draw[figThinArrow] (156.0, 42.2) -- (160.3, 42.2);
+\fill[FigBlack] (45.0, 42.2) circle (1.1mm);
+\node[FigNote, fill=FigWhite, inner xsep=1.6mm, inner ysep=0.55mm] at (101.0, 42.2) {control-check-only: all $h_w \ge 0$};
+
+\draw[FigGrid, line width=0.5pt, dashed] (0, 38.2) -- (160.5, 38.2);
+
+\draw[decorate, decoration={brace, amplitude=2.5pt}, draw=FigBlack, line width=0.75pt]
+  (4.5, 13.0) -- (4.5, 36.6);
+\node[anchor=center, FigNote, rotate=90] at (1.8, 24.8) {\textbf{Lane B}};
+
+% Row 2: Pair isolated
+\node[anchor=east, FigNote] at (42.5, 34.6) {Pair isolated};
+\draw[FigGrid, line width=0.4pt] (45.0, 34.6) -- (153.0, 34.6);
+\node[regular polygon, regular polygon sides=4, shape border rotate=45, fill=FigBlack, minimum size=2.8mm, inner sep=0pt] at (72.0, 34.6) {};
+\node[anchor=west, FigNote, fill=FigWhite, inner xsep=1.2mm, inner ysep=0.55mm] at (75.2, 34.6) {established at $h_w = 1/8$};
+
+% Row 3: Intervals disjoint
+\node[anchor=east, FigNote] at (42.5, 28.2) {Intervals disjoint};
+\draw[line width=1.35pt, draw=FigBlack] (45.0, 28.2) -- (99.0, 28.2);
+\fill[FigBlack] (45.0, 28.2) circle (1.15mm);
+\fill[FigWhite] (99.0, 28.2) circle (1.2mm);
+\draw[line width=0.9pt, draw=FigBlack] (99.0, 28.2) circle (1.2mm);
+\node[anchor=west, FigNote, fill=FigWhite, inner xsep=1.1mm, inner ysep=0.55mm] at (102.2, 28.2) {$[0, 1/4)$};
+
+% Row 4: Boundary witnesses
+\node[anchor=east, FigNote] at (42.5, 21.8) {Boundary witnesses};
+\draw[FigGrid, line width=0.4pt] (45.0, 21.8) -- (153.0, 21.8);
+\node[rectangle, fill=FigBlack, minimum size=2.3mm, inner sep=0pt] at (99.0, 21.8) {};
+\node[anchor=west, FigNote, fill=FigWhite, inner xsep=1.1mm, inner ysep=0.55mm] at (101.8, 21.8) {Touch ($1/4$)};
+\fill[FigBlack] (126.0, 23.2) -- (124.6, 20.6) -- (127.4, 20.6) -- cycle;
+\node[anchor=west, FigNote, fill=FigWhite, inner xsep=1.1mm, inner ysep=0.55mm] at (128.8, 21.8) {Overlap ($3/8$)};
+
+% Row 5: Restricted twin excluded
+\node[anchor=east, FigNote] at (42.5, 15.4) {Twin excluded};
+\draw[line width=1.05pt, dash pattern=on 4pt off 2pt, draw=FigBlack] (45.0, 15.4) -- (153.0, 15.4);
+\fill[FigBlack] (45.0, 15.4) circle (1.15mm);
+\fill[FigWhite] (153.0, 15.4) circle (1.2mm);
+\draw[line width=0.9pt, draw=FigBlack] (153.0, 15.4) circle (1.2mm);
+
+% Row 6: General overlap converse
+\node[anchor=east, FigNote] at (42.5, 9.2) {General overlap};
+\draw[line width=0.9pt, line cap=round, dash pattern=on 0.2pt off 2.5pt, draw=FigBlack] (99.0, 9.2) -- (156.0, 9.2);
+\draw[figThinArrow] (156.0, 9.2) -- (160.3, 9.2);
+\fill[FigBlack] (99.0, 9.2) circle (0.95mm);
+\node[anchor=east, FigNote, fill=FigWhite, inner xsep=1.0mm, inner ysep=0.5mm] at (96.2, 9.2) {\FigGrade{Written-only}};
+\node[anchor=west, FigNote, fill=FigWhite, inner xsep=1.1mm, inner ysep=0.5mm] at (103.5, 9.2) {both intervals cover $1/4$};
+
+% Shared quantitative x-axis
+\draw[figArrow] (45.0, 3.5) -- (160.3, 3.5);
+\foreach \tx/\tlbl in {45.0/{$0$}, 72.0/{$1/8$}, 99.0/{$1/4$}, 126.0/{$3/8$}, 153.0/{$1/2$}} {
+  \draw[line width=0.7pt] (\tx, 2.5) -- (\tx, 4.5);
+  \node[below=1pt, FigTick] at (\tx, 2.5) {\tlbl};
+}
+\node[FigLabel] at (99.0, -5.0) {Control-coherence half-width $h_w \in \mathbb{Q}_{\ge 0}$};
+
+\end{tikzpicture}
+\end{document}

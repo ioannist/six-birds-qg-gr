@@ -1,0 +1,190 @@
+\section{Robust Factorization Exclusions and the Unified Crossed Apparatus}\label{sec:robust_crossed}
+
+Having established passive underdetermination and the $\ge 1/2$ passive error floor in \cref{sec:underdetermination}, we address two sharper questions.
+First, when can finite-precision measurements of $q_Q$ and $q_G$ rule out one-sided shadow factorization?
+Second, can one finite, causally buffered apparatus realize opposite parent splits quantitatively, sustain a budget-funded strict observable, and expose why ruling out both shadows still does not establish a strict join?
+
+\subsection{The unrestricted-factorization barrier and four sufficient exclusions}\label{subsec:robust_exclusions}
+
+Suppose two preparations produce nearly identical quantum readouts $q_Q$ yet clearly separated gravitational readouts $q_G$.
+One might expect tight proximity of $q_Q$ to rule out any factorization $q_G = g \circ q_Q$ on the reached image.
+Without an explicit regularity bound or uniform separation of distinct readout values, however, approximate proximity alone never excludes unrestricted set-theoretic factorization.
+
+We formalize finite-error proximity using a \emph{discrepancy law} $\Delta$ (a pseudometric: symmetric, nonnegative, vanishing on identical elements, satisfying the triangle inequality; $\lvert x - y\rvert$ for scalars) and a monotone nondecreasing \emph{continuity modulus} $\omega_{\mathrm{mod}} : \mathbb{R} \to \mathbb{R}$.
+A factor map $g$ on $\operatorname{range}(q)$ is \emph{$\omega_{\mathrm{mod}}$-regular} when $\Delta_{\mathrm{out}}(g(a), g(a')) \le \omega_{\mathrm{mod}}(\Delta_{\mathrm{in}}(a, a'))$ for all reached $(a, a')$.
+
+\begin{proposition}[Unrestricted-factorization obstruction; \gtag{S}]\label{prop:steep_interpolator}
+For every $\varepsilon > 0$, define the \emph{steep interpolator witness} on $\{0, 1\}$ by $q(0) = 0$, $q(1) = \varepsilon/2$, $f(0) = 0$, and $f(1) = 1$.
+Under absolute discrepancy, the inputs lie within $\varepsilon$ while the outputs sit at unit distance $1$, yet the unrestricted map $g(t) = 2t/\varepsilon$ factors $f = g \circ q$ identically.
+By contrast, every $K$-Lipschitz class ($\omega_{\mathrm{mod}}(t) = K t$) with $K\varepsilon/2 < 1$ is excluded.
+\end{proposition}
+
+In plain terms, a steep two-state witness $g(t) = 2t/\varepsilon$ shows that approximate input proximity alone never rules out unrestricted factorization.
+The next theorem supplies four explicit \emph{sufficient} exclusion criteria (exact splits, continuity-modulus bounds, and uniform quotient gaps, without claiming exhaustiveness), a sharp $2$-Lipschitz boundary, and the unclassified-residual consequence.
+
+\begin{theorem}[Four sufficient exclusions, sharp boundary, and residuals; \gtag{S+E}]\label{thm:robust_exclusions}
+On arbitrary state and readout spaces $(J, A, B)$ with $q : J \to A$ and $f : J \to B$ (generalizing $Z$ in \cref{def:setup_readouts}), factorization $f = g \circ q$ on $\operatorname{range}(q)$ is equivalent to fiber constancy ($q(x) = q(y) \Rightarrow f(x) = f(y)$).
+Four sufficient criteria exclude factorization on their stated domains (\cref{app:proofs,app:ext_controls}):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Exact split pairs:} Any pair with $q(x) = q(y)$ and $f(x) \neq f(y)$ excludes unrestricted factorization. Orientation is strict: a $(q_Q, q_G)$ split excludes $\ShadowQ$; a $(q_G, q_Q)$ split excludes $\ShadowG$; and a split from $q_Q$ to future readout pairs on any continuation word $(u, v)$ excludes both $q_Q$-factoring dynamics and $\ShadowQ$ separately (symmetrically from $q_G$).
+  \item \emph{Exact modulus gap:} Given monotone $\omega_{\mathrm{mod}}$ and a pair $(x, y)$ obeying
+  \[
+    \Delta_{\mathrm{in}}\bigl(q(x), q(y)\bigr) \le \varepsilon, \qquad
+    \delta \le \Delta_{\mathrm{out}}\bigl(f(x), f(y)\bigr), \qquad
+    \omega_{\mathrm{mod}}(\varepsilon) < \delta,
+  \]
+  no $\omega_{\mathrm{mod}}$-regular factor map exists.
+  \item \emph{Noisy modulus exclusion (four orientations):} Assume discrepancy laws $\Delta_{\mathrm{in}}, \Delta_{\mathrm{out}}$, monotone $\omega_{\mathrm{mod}}$, and simultaneous same-pair measurement enclosures around $(x, y)$ with error budgets $\eta_{\mathrm{in}}, \eta_{\mathrm{out}}$. Whenever the measured discrepancies $\hat{\Delta}_{\mathrm{in}}, \hat{\Delta}_{\mathrm{out}}$ obey
+  \begin{equation}\label{eq:noisy_modulus_gap}
+    2\eta_{\mathrm{out}} + \omega_{\mathrm{mod}}\bigl(\hat{\Delta}_{\mathrm{in}} + 2\eta_{\mathrm{in}}\bigr) < \hat{\Delta}_{\mathrm{out}},
+  \end{equation}
+  no $\omega_{\mathrm{mod}}$-regular factor map exists. Instantiated across static and continuation orientations, \eqref{eq:noisy_modulus_gap} excludes modulus-bounded $\ShadowQ(\omega_{\mathrm{mod}})$, $\ShadowG(\omega_{\mathrm{mod}})$, and modulus-bounded continuation factorization through $q_Q$ or $q_G$ (not unrestricted shadow predicates).
+  \item \emph{Noisy uniform quotient separation (no modulus):} Assume a uniform gap $s > 0$ between distinct inputs ($\forall x, y,\, q(x) \neq q(y) \Rightarrow \Delta_{\mathrm{in}}(q(x), q(y)) \ge s$; finiteness not required). Simultaneous same-pair enclosures obeying
+  \[
+    \hat{\Delta}_{\mathrm{in}} + 2\eta_{\mathrm{in}} < s \quad\text{(forcing } q(x) = q(y)\text{)}
+    \qquad\text{and}\qquad
+    2\eta_{\mathrm{out}} < \hat{\Delta}_{\mathrm{out}} \quad\text{(forcing } f(x) \neq f(y)\text{)}
+  \]
+  exclude unrestricted factorization with no modulus.
+\end{enumerate}
+
+\noindent\emph{Sharpness and residuals.}
+At $(\hat{\Delta}_{\mathrm{in}} = 1/10,\; \eta_{\mathrm{in}} = \eta_{\mathrm{out}} = 1/100)$ (input envelope $\hat{\Delta}_{\mathrm{in}} + 2\eta_{\mathrm{in}} = 3/25$):
+\begin{equation}\label{eq:lipschitz_sharp}
+  \begin{aligned}
+    \hat{\Delta}_{\mathrm{out}} > \frac{13}{50} &\implies \text{every } 2\text{-Lipschitz } g \text{ is excluded}, \\
+    \hat{\Delta}_{\mathrm{out}} = \frac{13}{50} &\implies \text{attained by } g(t) = 2t \text{ on } q \in \{0,\, 3/25\},
+  \end{aligned}
+\end{equation}
+and exact symbolic checking confirms $s = 3/25$ admits a surviving distinct-state witness (tightness of $< s$ at this fixture).
+Separately, any compatible $m \in B(r)$ failing all four predicates ($\JoinLab, \ShadowQ, \ShadowG, \Foreclose$) leaves $r$ uncovered ($\neg\mathrm{Covered}(r)$), outputting \emph{unclassified model} when no null model fits $r$; universally, every non-direct row is uncovered (\cref{thm:s4_dual_admission}(2)).
+\end{theorem}
+
+In plain terms, \cref{thm:robust_exclusions} turns shadow falsification into explicit inequalities with sharp boundaries (requiring only monotonicity of $\omega_{\mathrm{mod}}$, without right-continuity or $\omega_{\mathrm{mod}}(0) = 0$).
+\begin{remark}[Physical shadow-exclusion controls; \gtag{S+E}]\phantomsection\label{rem:robust_controls}
+Four physical controls (\cref{app:ext_r1_r2}) confirm nontrivial action without equating Hilbert-space representation or classical mediation with one-sided factorization:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Nominal quantum switch:} Injectively represented by valid switch matrices yet carrying sibling readouts; varying sector-$0$ weight ($1/3$ vs.\ $2/3$) at fixed $q_Q$ excludes $\omega_{\mathrm{mod}}$-regular factorization of that real weight whenever $2\eta_{\mathrm{out}} + \omega_{\mathrm{mod}}(2\eta_{\mathrm{in}}) < 1/3$.
+  \item \emph{Faithful Hilbert-space model:} Splits $q_G$ at equal $q_Q$, excluding $\ShadowQ$ and every $\ShadowQ$ certificate across all rows despite faithful Hilbert-space representation.
+  \item \emph{Fair classical mediator:} Produces normalized classical--quantum states for every two-qubit input $\rho$, yet varying prepared matter at fixed mediator weights splits the real $((0,0),(1,0))$ entry of $q_Q$ by $1/4$, excluding $\omega_{\mathrm{mod}}$-regular factorization whenever $2\eta_{\mathrm{out}} + \omega_{\mathrm{mod}}(2\eta_{\mathrm{in}}) < 1/4$.
+  \item \emph{Weak-phase mediated witness:} On the all-negative sequential row (every comparator $\kappa$), a lawful mediated witness (coupling $2/\sqrt{10{,}001}$, inside $\Hor = 32{,}768$) satisfies common-record compatibility, row guards, and $\ShadowQ$ (excluding $\ShadowG$). This refutes universal exclusion of bounded mediated refinements on that record, while an uncoupled null rival keeps the row report at \emph{no contact}. In Stage~4 semantics, $\Foreclose$ holds on $r$ if and only if $r$ is direct.
+\end{itemize}
+\end{remark}
+
+\subsection{Causal-window buffered gravitational clock}\label{subsec:s4_buffered_clock}
+
+A gravitational quantum switch uses local proper-time clocks near a gravitating mass to trigger laboratory gates in opposite causal orders across branches.
+If an unbuffered clock schedule triggers before gravitational transport to the laboratories finishes, that pre-arrival firing forces the schedule to be withheld.
+Adding a $+1$ proper-time threshold buffer opens a guaranteed trigger-free window $(0, 3/8]$ and underpins both our $48$-level positive-entanglement $\ShadowG$ witness (fixed matter and switch-target) and \cref{subsec:crossed_setup}'s crossed apparatus.
+The five-stage protocol (\cref{fig:crossed_setup}(b)) runs as follows:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{First static hold:} Local clocks sit near a gravitating source of coupling $b \in [0, 1]$ ($b=1$ on, $b=0$ off), ticking at rates set by $\Phi_1(R) = -1/R$.
+  \item \emph{Inward transport:} Clocks move to the laboratories over a $100$-unit span ending at $t = 0$.
+  \item \emph{Post-arrival trigger:} After $t = 0$, clocks tick at unit rate until crossing a shared proper-time threshold; raising the threshold by $+1$ keeps $(0, 3/8]$ trigger-free and lands all triggers in $(3/8, 2]$.
+  \item \emph{Swapped-source echo hold:} After the local gates fire, the source moves to its opposite position within a $100$-unit span for a symmetric second hold.
+  \item \emph{Midpoint recentering (echo erasure):} A final $100$-unit transport returns the source to $(0, 0)$, equalizing final clock readings across branches so an ideal ancilla copy (\emph{ideal imprint channel}) induces zero residual dephasing.
+\end{enumerate}
+
+\begin{proposition}[Causal-window buffered clock vs.\ withheld unbuffered clock; \gtag{S} / \gtag{B+E} / \gtag{R}]\label{prop:s4_buffered_clock}
+One Newtonian potential $\Phi_1(R) = -1/R$ generates both quantum phases and static-hold clock rates for the $48$-level witness (fixed matter/target, arbitrary mediator $\rho$, mediator populations determining all-word future readout pairs, not full joint states).
+Under ideal local path-sorting controls, any admitted local pair unitary compiles into bounded gravitational pulses ($\le 3$ times local pair dimension per letter, reducing to the identity at $b = 0$):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  % gloss: post-arrival trigger window
+  \item \emph{Buffered trigger window \gtag{S}:} Raising the threshold by $+1$ enforces strict pre-arrival non-crossing for all $b \in [0, 1]$, keeping $(0, 3/8]$ trigger-free and landing every trigger in the \emph{post-arrival trigger window} $(3/8, 2]$.
+  \item \emph{Source-on/off behavior and echo erasure \gtag{S}:} At $b = 1$, triggers reverse at $t = 1, 2$. At $b = 0$, triggers coincide in $(3/8, 1)$ with fixed tie-breaking order, identity gravitational pulse word, and active trusted laboratory gates (fixed local gates fired on post-arrival threshold crossings). In the ideal imprint channel, distinct initial clock records induce dephasing while equalized echo records induce the identity channel (without modeling continuous microscopic decoherence).
+  \item \emph{Physical signals and withheld schedule \gtag{S} / \gtag{B+E} / \gtag{R}:} The witness gives unit force, $p_{\mathrm{br}} = 1/2$, $\mathcal{S}_{\mathrm{CHSH}} = \pm 2\sqrt{2}$, analytic negativity $\mathcal{N} \ge 527/5000$ (\gtag{B}/\gtag{S}), and exact radical $\mathcal{N} = (\sqrt{1{,}833{,}026} - 674)/5000 \approx 0.1360$ (\gtag{B+E}). It integrates across all three Stage~4 verification packages (the baseline $43$-row sampling package, the registered $43$-row four-sensor package, and the $45$-row headline package; \gtag{S}; \cref{app:s4_acquisition_controls}). An earlier unbuffered schedule fired before arrival at $t_{\mathrm{off}}^{\mathrm{unbuf}} \in (-5/8, 0)$ when $b = 0$ and remains explicitly withheld (\gtag{R}; \cref{sec:scope_open}).
+\end{enumerate}
+\end{proposition}
+
+\subsection{The unified crossed-preparation apparatus}\label{subsec:crossed_setup}
+
+To turn these exclusion inequalities into one concrete experimental design, we first prove a generic crossed-rectangle principle (\gtag{S}).
+If an apparatus has an independent preparation plan (\cref{subsec:setup_readouts}) together with both opposite directional splits, there exist quantum settings $(a_0, a_1)$, gravitational settings $(c_0, c_1)$, and one common auxiliary setting $z$ forming a $2\times 2$ crossed grid.
+Along rows $q_Q$ stays constant while $q_G$ splits, and down columns $q_G$ stays constant while $q_Q$ splits; conversely, any crossed grid yields sibling readouts.
+The next theorem instantiates this principle on one finite buffered apparatus (\cref{fig:crossed_setup}, \cref{tab:crossed_numbers}).
+
+\begin{theorem}[Unified crossed-preparation apparatus; \gtag{S+E}]\label{thm:crossed_setup}
+On the sequentially mediated row $r_* = (+, \text{seq}, +, +, -, \cGPT)$, there exists one finite buffered model $m_* \in B(r_*) \cap B_{\mathrm{str}}(r_*)$ holding $\JoinLab$ (\cref{fig:crossed_setup}, parameters in \cref{tab:crossed_numbers}).
+Driven by a five-letter alphabet (zero built-in context-switching letters), $m_*$ retains an $8$-dimensional joint matter--mediator state ($4\times 4$ matter density) and a $64$-dimensional switch process $W_{\mathrm{sw}}$ from one shared preparation and control:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Crossed $2\times 2$ grid and shadow exclusions:} Fixing separable matter at $\lvert ++\rangle$ and independently varying switch-target $a \in \{\lvert 0\rangle, \lvert 1\rangle\}$ and diagonal mediator weights $c \in \{(1/3, 2/3), (2/3, 1/3)\}$ gives opposite split gaps $1/3$ (sector-$0$ weight real part) and $1$ (sector-$0$ conditional-comb $(0,0)$ real entry). This certifies $\neg\ShadowQ, \neg\ShadowG$ and, for any input discrepancy law, monotone $\omega_{\mathrm{mod}}$, and calibrated tolerances $\eta_Q, \eta_G \ge 0$,
+  \begin{equation}\label{eq:crossed_modulus_bounds}
+    \begin{aligned}
+      2\eta_G + \omega_{\mathrm{mod}}(2\eta_Q) < \frac{1}{3} &\implies \neg\ShadowQ(\omega_{\mathrm{mod}}), \\
+      2\eta_Q + \omega_{\mathrm{mod}}(2\eta_G) < 1 &\implies \neg\ShadowG(\omega_{\mathrm{mod}}).
+    \end{aligned}
+  \end{equation}
+  \item \emph{Strict witness within budget:} On a separate matched coherent/dephased pair sharing $(q_Q, q_G, q_{\mathrm{cmp}}, q_{\mathrm{sch}})$, our causal witness $w_{\mathrm{obs}}$~\citep{Araujo2015_3776,Branciard2016_0043,Rubino2017_1683} achieves gap $2$ ($-1/16$ coherent vs.\ $31/16$ dephased) while paying both cost ledgers within budget (\cref{tab:crossed_numbers}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Timing, recombination, coexistence, and leakage controls; \gtag{S+E} / \gtag{R}]\phantomsection\label{rem:crossed_controls}
+Four controls bound $m_*$ on row $r_*$ (\cref{tab:crossed_numbers}, \cref{app:ext_r1_r2}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Buffered timing and coexistence:} Model $m_*$ implements the buffered clock (\cref{prop:s4_buffered_clock}) with common-source signals and coexists on $r_*$ with \cref{prop:s4_buffered_clock}'s $48$-level $\ShadowG$ witness.
+  \item \emph{Instrument trees and recombination:} Its dephased branch future readout agrees on the coherent/dephased pair across any recursively control-block-diagonal instrument tree (raw branch processes already differ at stopping). An added control-qubit Hadamard recombination stage outside the five-letter alphabet yields contrast $1$ vs.\ $1/2$.
+  \item \emph{Leakage controls:} Cross-leakage in any model's adopted preparation plan refutes source independence and $\JoinLab$. Concretely, two modified replacement plans (quantum-to-gravitational and gravitational-to-quantum leakage) refute those modified plans without refuting $\JoinLab$ on unchanged $m_*$.
+  \item \emph{Estimator sensitivity \gtag{R}:} Simultaneous per-setting probability error $< 1/18{,}464$ retains the coherent sign $-1/16$, and along linear convex interpolation between coherent and dephased switch processes the expected score crosses zero at coherent weight $31/32 \approx 96.9\%$.
+\end{itemize}
+\end{remark}
+
+\begin{table}[h!tbp]
+  \centering
+  \caption{Summary of exact parameters, witness contrasts, and paid cost ledgers for the unified crossed-preparation apparatus $m_*$ on row $r_*$ (\cref{thm:crossed_setup}, \gtag{S+E}; estimator sensitivity \gtag{R}).}
+  \label{tab:crossed_numbers}
+  \small
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.6cm} X @{}}
+    \toprule
+    \textbf{Quantity} & \textbf{Exact Value / Bound} & \textbf{Role in \cref{thm:crossed_setup}} \\
+    \midrule
+    Retained outputs & $8\times 8$ joint ($4\times 4$ matter); $64\times 64$ $W_{\mathrm{sw}}$ & Shared preparation \& mediator control; $5$-letter alphabet ($0$ context letters) \\
+    \addlinespace[3pt]
+    $2\times 2$ crossed grid gaps & Weight gap $1/3$; comb $(0,0)$ gap $1$ & Exact $\neg\ShadowQ, \neg\ShadowG$ and noisy modulus exclusions \eqref{eq:crossed_modulus_bounds} \\
+    \addlinespace[3pt]
+    Strict witness $w_{\mathrm{obs}}$ & $-1/16$ (coh.) vs.\ $31/16$ (deph.); gap $2$ & Matched $(q_Q, q_G, q_{\mathrm{cmp}}, q_{\mathrm{sch}})$ on separate witness pair \\
+    \addlinespace[3pt]
+    Resource cost ledgers & $65{,}537 \le 131{,}072$; $20{,}481 \le 32{,}768$ & Adopted apparatus invocations and compiled-protocol units paid \\
+    \addlinespace[3pt]
+    Common-source signals & Force $1$, $\mathcal{N}=1/2$, $p_{\mathrm{br}}=1/2$, $\mathcal{S}_{\mathrm{CHSH}} = -2\sqrt{2}$ (br.~$0$), $0$ (br.~$1$) & Buffered clock window $(3/8, 2]$; coexists with $48$-level $\ShadowG$ witness \\
+    \addlinespace[3pt]
+    Added Hadamard stage & $1$ (coh.) vs.\ $1/2$ (deph.); gap $1/2$ & External recombination stage; dephased leaves agree without it \\
+    \addlinespace[3pt]
+    Estimator sensitivity \gtag{R} & $613/4{,}096$ nonzero weights; $\ell_1 = 1{,}154$ & Per-setting error $< 1/18{,}464$ retains sign; zero crossing at $31/32$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+In plain terms, \cref{thm:crossed_setup} shows an experimenter how to put quantitative opposite-parent exclusions, a budget-funded strict gap of $2$, buffered post-arrival timing, and leakage checks inside one finite device (while recording its zero built-in context letters and same-row $\ShadowG$ coexistence).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_crossed_apparatus.pdf}
+  \caption{Unified crossed-preparation apparatus $m_*$ (\cref{thm:crossed_setup}, \gtag{S+E}; exact parameters in \cref{tab:crossed_numbers}). \textbf{(a)} Shared five-letter preparation and mediator control drive an $8$-dimensional joint matter--mediator state and a $64$-dimensional switch process $W_{\mathrm{sw}}$ (ports $A_I, A_O, B_I, B_O$ and final target/control registers $F_t, F_c$). Shown alongside are the $2\times 2$ crossed grid of sector-$0$ conditional-comb entry $C_0[0,0]$ and weight $p_0$ (gaps $1$ and $1/3$) and the separate gap-$2$ strict witness pair ($-1/16$ vs.\ $31/16$). \textbf{(b)} Buffered gravitational-clock timeline in dimensionless light-crossing time: pre-arrival non-crossing keeps $(0, 3/8]$ trigger-free and lands every trigger in $(3/8, 2]$, followed by swapped-source echo erasure.}
+  \label{fig:crossed_setup}
+\end{figure}
+
+\subsection{Excluding both shadows does not establish a strict join}\label{subsec:shadow_not_join}
+
+A tempting inference from \cref{thm:crossed_setup} is that ruling out both $\ShadowQ$ and $\ShadowG$ automatically establishes a strict join $\JoinLab$.
+The next theorem refutes that inference by locking the mediator preparation of $m_*$, realizing Column~4(a) of \cref{fig:layers}.
+
+\begin{theorem}[Unclassified mediator-locked twin; \gtag{S}]\label{thm:restricted_twin}
+Locking the mediator preparation of the crossed apparatus $m_*$ to its tested coherent operating state ($\operatorname{Re}\rho_{01} = 1/2$) produces the \emph{crossed-apparatus mediator-locked twin} $m_{\mathrm{twin}}$.
+On row $r_*$, $m_{\mathrm{twin}}$ retains dual compatibility $m_{\mathrm{twin}} \in B(r_*) \cap B_{\mathrm{str}}(r_*)$.
+Yet across every row $r$ and class $\ell$, $m_{\mathrm{twin}}$ satisfies
+\begin{equation}\label{eq:twin_certs}
+  \mathrm{cert}(r, \ell, m_{\mathrm{twin}}) \iff \ell = \Foreclose \;\wedge\; r \text{ is direct},
+\end{equation}
+failing $\JoinLab$, $\ShadowQ$, and $\ShadowG$ certification simultaneously and leaving $m_{\mathrm{twin}}$ as a compatible unclassified residual on the non-direct row $r_*$.
+\end{theorem}
+
+\paragraph{Mechanism.}
+Locking the mediator to the already-allowed coherent state preserves model admission, source laws, separable matter, and passive sensor outputs on $r_*$, keeping $m_{\mathrm{twin}} \in B(r_*) \cap B_{\mathrm{str}}(r_*)$.
+However, every non-foreclosure certificate ($\JoinLab, \ShadowQ, \ShadowG$) requires a lawful matching package whose dephasing action reaches a diagonal control state (\cref{subsec:setup_readouts}), which fails once control coherence is locked at $1/2 \neq 0$.
+
+\paragraph{Scope.}
+Twin $m_{\mathrm{twin}}$ fails all three certificates via lost dephasing reachability while retaining $m_*$'s underlying $\neg\ShadowQ$ and $\neg\ShadowG$ failures (not separately asserting bare parent non-factorization on the restricted domain).
+Compatibility is proved specifically on $r_*$, whereas~\eqref{eq:twin_certs} holds universally across all $(r, \ell)$.
+
+Because $m_*$ and $m_{\mathrm{twin}}$ share identical passive four-sensor statistics, no passive record alone can separate them.
+In \cref{sec:interventions_transfer}, we break this deadlock via outcome-based interventional controls and a calibrated augmented statistical channel.

@@ -1,0 +1,137 @@
+\documentclass[tikz,border=1.5mm]{standalone}
+\input{fig_style}
+
+\begin{document}
+% Native canvas: <= 161.5 mm (+ 3 mm border = <= 164.5 mm = <= 466.3 pt <= 468 pt -> 100% print scale!)
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+% Column geometry: 4 main cols width 28 mm, gutters 4.5 mm (wide enough for >= 2 clear dashes on S2->S3!)
+% Edges: [0,28], [32.5,60.5], [65,93], [97.5,125.5]
+% Centers: x0=14.0, x1=46.5, x2=79.0, x3=111.5
+% Right rail: brace at x=128.8; boxes x in [131.5, 161.0] (center 146.25, width 29.5 mm)
+
+% Subtle tier headers (placed cleanly clear of all vertical arrows, >= 80% black)
+\node[anchor=west, FigNote, text=FigMuted] at (0, 106.0) {\textbf{Prospective tests \& escapes} (\S\S4--6)};
+\node[anchor=west, FigNote, text=FigMuted] at (0, 38.2) {\textbf{Foundations} (\S7 \& App.~A)};
+
+% --- BOTTOM TIER: Supporting Stages 0-3 ---
+\node[figFrame, fill=FigWhite, text width=24.4mm, minimum height=17.5mm, align=center] (S0) at (14.0, 26.5) {%
+  {\FigNote\textbf{Stage 0 (App.~A)}}\\[1pt]
+  {\FigNote Finite codes \&\\Schur channels}\\[1.5pt]
+  {\FigNote\textsf{[B]}}
+};
+\node[figFrame, fill=FigWhite, text width=24.4mm, minimum height=17.5mm, align=center] (S1) at (46.5, 26.5) {%
+  {\FigNote\textbf{Stage 1 (\S7)}}\\[1pt]
+  {\FigNote Operational states\\\& 64D switch}\\[1.5pt]
+  {\FigNote\textsf{[B]}}
+};
+\node[figFrame, fill=FigWhite, text width=24.4mm, minimum height=17.5mm, align=center] (S2) at (79.0, 26.5) {%
+  {\FigNote\textbf{Stage 2 (\S7)}}\\[1pt]
+  {\FigNote Dynamics \&\\five comparators}\\[1.5pt]
+  {\FigNote\textsf{[B, S+E]}}
+};
+\node[figDouble, fill=FigWhite, text width=24.4mm, minimum height=17.5mm, align=center] (S3) at (111.5, 26.5) {%
+  {\FigNote\textbf{Stage 3 (\S7, App.~A)}}\\[1pt]
+  {\FigNote Continuum:\\four bridges}\\[1.5pt]
+  {\FigNote\textsf{[B, S]}}
+};
+
+% --- MIDDLE TIER: Stage 4 Decision Layer (census & separate passive obstruction on distinct lines!) ---
+\node[figFrame, fill=FigLight, draw=FigBlack, line width=1.25pt, text width=98mm, minimum height=20.0mm, align=center] (S4) at (54.5, 54.0) {%
+  {\FigTitle Stage 4 Decision Layer (\S3): 0 of 1,215 rows conclusive}\\[1.8pt]
+  {\FigNote Both admission rules leave every row undecided}\\[1.2pt]
+  {\FigNote Separate passive bound: row-wise same-statistics\\pairs force worst-case join error ${\ge}\,1/2$}\\[1.5pt]
+  {\FigNote\textsf{[B, S]}}
+};
+
+% --- TOP TIER: Tests §§4-6 (Spatial order: Robust | Interventions | Benchmarks | Frames -> S3 directly below Frames!) ---
+\node[figFrame, fill=FigPaper, draw=FigBlack, line width=0.8pt, text width=24.4mm, minimum height=18.0mm, align=center] (P1) at (14.0, 82.0) {%
+  {\FigNote\textbf{Robust exclusion}}\\[1pt]
+  {\FigNote Crossed apparatus\\(\S4) \textsf{[S+E]}}
+};
+\node[figFrame, fill=FigPaper, draw=FigBlack, line width=0.8pt, text width=24.4mm, minimum height=18.0mm, align=center] (P2) at (46.5, 82.0) {%
+  {\FigNote\textbf{Interventional}}\\[1pt]
+  {\FigNote identifiability\\(\S5) \textsf{[S+E, W]}}
+};
+\node[figDouble, fill=FigPaper, draw=FigBlack, text width=24.4mm, minimum height=18.0mm, align=center] (P4) at (79.0, 82.0) {%
+  {\FigNote\textbf{Calibrated}}\\[1pt]
+  {\FigNote benchmarks\\(\S6) \textsf{[S+E]}}
+};
+\node[figFrame, fill=FigPaper, draw=FigBlack, line width=0.8pt, text width=24.4mm, minimum height=18.0mm, align=center] (P3) at (111.5, 82.0) {%
+  {\FigNote\textbf{Operational}}\\[1pt]
+  {\FigNote frame transfer\\(\S5) \textsf{[S+E]}}
+};
+
+% --- ALL 14 ROUTED DEPENDENCY ARROWS (ZERO arrow-to-arrow crossings, ZERO text crossings!) ---
+% Solid (6): S0->S1, S1->S2, S1->S4, S4->P2, P1->P2, P1->P3 (LEFT port -> outer upper track, zero crossing!)
+\draw[figArrow] (S0.east) -- (S1.west);
+\draw[figArrow] (S1.east) -- (S2.west);
+\draw[figArrow] (S1.north) -- (S1.north |- S4.south);
+\draw[figArrow] (P2.south |- S4.north) -- (P2.south);
+\draw[figArrow] (P1.east) -- (P2.west);
+\draw[figArrow, rounded corners=1.5mm]
+  ($(P1.north)+(-4,0)$) -- ($(P1.north)+(-4,10.5)$) -- ($(P3.north)+(0,10.5)$) -- (P3.north);
+
+% Dashed (5): S2->S4, S2->S3 (short dash pattern >= 2 unambiguous dashes!), S3->S4 (Bridge 1), S3->P3, P1->P4 (RIGHT port -> inner track, zero crossing!)
+\draw[figBridge] (S2.north) -- (S2.north |- S4.south);
+\draw[figBridgeShort] (S2.east) -- (S3.west);
+\draw[figBridge] ($(S3.north)+(-10,0)$) -- ($(S3.north |- S4.south)+(-10,0)$);
+\node[anchor=east, FigNote, text=FigMuted, inner sep=0.5pt] at (100.3, 39.6) {Bridge~1};
+\draw[figBridge] (S3.north) -- (P3.south);
+\draw[figBridge, rounded corners=1.5mm]
+  ($(P1.north)+(4,0)$) -- ($(P1.north)+(4,5.2)$) -- ($(P4.north)+(0,5.2)$) -- (P4.north);
+
+% Dotted (3): S0->S2, S4->P1, S4->P4
+\draw[figConditional, rounded corners=1.5mm]
+  (S0.south) -- ++(0,-5.5) -- ($(S2.south)+(0,-5.5)$) -- (S2.south);
+\draw[figConditional]
+  (P1.south |- S4.north) -- (P1.south);
+\draw[figConditional]
+  (P4.south |- S4.north) -- (P4.south);
+
+% --- RIGHT-HAND ANNOTATION RAIL (x in [131.5, 161.0]) ---
+\draw[decorate, decoration={brace, amplitude=3.5pt}, draw=FigRule, line width=0.8pt]
+  (128.5, 91.0) -- (128.5, 17.5);
+
+\node[figFrame, draw=FigBlack, line width=0.75pt, dashed, fill=FigWhite, text width=26.2mm, align=left] (OPEN) at (146.2, 82.0) {%
+  {\FigNote\textbf{Open problem}}\\[1pt]
+  {\FigNote Pinned graph-move\\reachability\\(\S9, App.~A)}
+};
+\node[anchor=west, text width=27.5mm, align=left, FigNote, text=FigRule] (METH) at (131.5, 54.0) {%
+  \textbf{\S8 Method}\\
+  Six Birds framing\\
+  (not required for\\
+  \S\S2--7)
+};
+\node[figFrame, draw=FigBlack, line width=0.75pt, dashed, fill=FigPaper, text width=26.2mm, align=left] (WITH) at (146.2, 26.5) {%
+  {\FigNote\textbf{Withheld} (\S4, \S9)}\\[1pt]
+  {\FigNote Unbuffered clock:\\source-off fires\\before arrival}
+};
+
+% --- COMPACT KEY & EVIDENCE-GRADE STRIP (strictly within [0, 161.0] -> native width <= 466 pt!) ---
+\draw[draw=FigGrid, line width=0.6pt] (0, 8.5) -- (161.0, 8.5);
+
+\node[anchor=west, FigNote] at (0, 4.2) {%
+  \textbf{Links:}\hspace{1.2mm}%
+  \tikz[baseline=-0.5ex]\draw[figArrow](0,0)--(5.2mm,0); Consumed input (+ new work)\hspace{2.2mm}%
+  \tikz[baseline=-0.5ex]\draw[figBridge](0,0)--(5.2mm,0); Explicit bridge / map\hspace{2.2mm}%
+  \tikz[baseline=-0.5ex]\draw[figConditional](0,0)--(5.2mm,0); Conditional / separate
+};
+\node[anchor=west, FigNote] at (0, -1.2) {%
+  \textbf{Boxes:}\hspace{1.2mm}%
+  \tikz[baseline=-0.5ex]\draw[double=FigWhite, double distance=1pt, line width=0.6pt, draw=FigBlack](0,-1.1mm) rectangle (4.2mm,1.4mm); Independent instances\hspace{2.8mm}%
+  \tikz[baseline=-0.5ex]\draw[dashed, line width=0.7pt, draw=FigBlack](0,-1.1mm) rectangle (4.2mm,1.4mm); Open / withheld boundary\hspace{2.8mm}%
+  \tikz[baseline=-0.5ex]\draw[decorate, decoration={brace, amplitude=1.8pt}, line width=0.75pt, draw=FigRule](0,1.6mm)--(0,-1.4mm); \S8 scope brace
+};
+\node[anchor=west, FigNote] at (0, -6.6) {%
+  \textbf{Grades:}\hspace{1.2mm}%
+  \textsf{B}\,\FigGrade{Lean-baseline}\hspace{2.2mm}%
+  \textsf{S}\,\FigGrade{Lean-isolated-strict}\hspace{2.2mm}%
+  \textsf{W}\,\FigGrade{Written-only}
+};
+\node[anchor=west, FigNote] at (13.8, -11.4) {%
+  \textsf{S+E}\,\FigGrade{Lean-isolated-strict + exact-code}
+};
+
+\end{tikzpicture}
+\end{document}

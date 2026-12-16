@@ -1,0 +1,239 @@
+% lint: lean-table begin
+\section{Verification Guide, Vendored Provenance, and Release Hygiene}\label{app:verification}
+
+This appendix specifies how to reproduce the machine-checked Lean~4.28.0 proofs and exact symbolic corroborations independently from the public companion repository \url{https://github.com/ioannist/six-birds-qg-gr}.
+Verification Step~1 reproduces the Lean extension endpoints for \crefrange{sec:robust_crossed}{sec:calibrated_regions} (\gtag{S}), and Step~2 reproduces Stage~2--4 completion modules (\gtag{S}).
+Step~3 runs the exact Stage~4 table checker and standalone symbolic scripts in \texttt{scripts/\allowbreak public\_verify/} (for \gtag{B+E}/\gtag{S+E} corroborations plus two \gtag{R} sensitivity and rescaling controls), separate from the historical four-group baseline inspection (\gtag{B}, \cref{app:verif_caveats}).
+It also documents vendored upstream library provenance and expands the monolithic build caveats and repository structure summarized in \cref{sec:scope_open}.
+
+\subsection{Reproducing the isolated strict Lean 4.28.0 proofs and exact scripts}\label{app:verif_repro}
+
+\Cref{tab:verif_counts} reconciles the overlapping module, obligation, and endpoint counts referenced across the manuscript before detailing the three reproduction steps.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Reconciliation of Lean~4.28.0 module, obligation, and audited endpoint counts across baseline, completion, and extension scopes (\cref{app:verif_repro}).}
+  \label{tab:verif_counts}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.3cm} X @{}}
+    \toprule
+    \textbf{Verification Scope} & \textbf{Count (Badge)} & \textbf{Composition \& Relationship} \\
+    \midrule
+    Reconciled baseline obligations & $139$ (\gtag{B}, \gtag{R}) & Stages~0--4: $77 + 25 + 12 + 16 + 9$ ($124$ in $28$ topical groups + $15$ infrastructure/gate); $5{,}923$ referenced declarations checked in four groups. \\
+    Isolated strict Lean modules & $112$ (\gtag{S}) & $91$ baseline completion ($81$ from $11$ passed paths + $10$ shared supporting modules for withheld clock) + $21$ extension ($5/5$ paths); $8$ superseded files stay separate. \\
+    Strict import-and-axiom probe & $29$ (\gtag{S}) & $19$ completion ($16$ under \texttt{Completion.}, $3$ under \texttt{Continuum.}) + $10$ extension universe-monomorphic \texttt{Prop} endpoints across all $112$ strict modules. \\
+    Historical baseline reconciliation & $35$ (\gtag{R}) & $17$ completion + $18$ baseline acceptance declarations (theorems + evidence-producing definitions; overlaps but stays separate from the $29$-endpoint probe). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Non-tabular inventory notes and packaging.}
+In \cref{tab:verif_counts}, isolated strict compilation uses \texttt{-DwarningAsError=true}, zero \texttt{sorry}, and Lean's standard three axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) only; the $10$ shared supporting modules for the withheld unbuffered clock schedule confer zero acceptance on that schedule.
+Eight further historical source files from two of the five superseded baseline attempts (\cref{app:stopped_routes}) stay separate from those $112$ compiled modules: \texttt{Completion/\allowbreak FieldGenerators.lean}, \texttt{FieldCircuit.lean}, \texttt{FieldControl.lean}, \texttt{PotentialContrast.lean}, \texttt{PulseResponse.lean}, \texttt{SourceCounts.lean}, \texttt{JointPanel.lean}, and \texttt{JointProtocol.lean}.
+Within the \cref{sec:calibrated_regions} ledger, \texttt{Completion/\allowbreak ExtExperimentReturn.lean} packages the core benchmark conjunction jointly with Stage~4's raw-record classifiers, \cref{sec:interventions_transfer}'s crossed-pair isolation, and discrepancy-conditioned margin survival.
+Three finer control conjuncts (strict positivity of weak-phase negativity, unit-source trigger-index and arrival-operation identities, and the low-probability branch's signed maximal score) are proved separately in the companion timing module at the same \gtag{S} grade.
+Box~\ref{box:verification_summary} summarizes the mixed-grade verification inventory across all components; unless noted otherwise, relative \texttt{.lean} paths below sit under \texttt{lean/\allowbreak SixBirdsQGGR/} (\texttt{SixBirdsQGGR.} namespace).
+
+\begin{floatdiagbox}[!tbp]{Verification Summary}\label{box:verification_summary}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\noindent\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Component} & \textbf{Badges} & \textbf{Verified Scope and Build Status (anchors in \cref{app:verification,app:concordance})} \\
+\midrule
+Staged baseline (Stages 0--4; $139$ obligations) & \gtag{B}, \gtag{R} & Reconciled at model-relative scope\textsuperscript{a} ($77, 25, 12, 16, 9$ across Stages~0--4; $124$ in $28$ topical groups + $15$ infrastructure/gate). Four-group standard-axiom check covers all $5{,}923$ referenced declarations; monolithic build caveats and no whole-repo kernel replay (\cref{app:verif_caveats}). \\
+Completion paths ($11$ passed, $1$ withheld, $5$ unused) & \gtag{S}, \gtag{R} & $91$ strict Lean~4.28.0 modules ($81$ passed + $10$ shared with withheld clock). Overlapping $35$-endpoint reconciliation (\gtag{R}, theorems + evidence-producing definitions) and $29$-endpoint strict probe across all $112$ strict modules (\gtag{S}) stay separate; $5$ unused paths in \cref{app:stopped_routes}. \\
+Falsification \& frame-transfer extension (\crefrange{sec:robust_crossed}{sec:calibrated_regions}) & \gtag{S}, \gtag{S+E}, \gtag{R} & $5/5$ additive extension paths reconciled (\gtag{R}) across $21$ strict modules ($10/10$ closed theorem endpoints, standard axioms only); five exact SymPy scripts corroborate specified constructions and controls (\cref{app:verif_release}). \\
+Discrete tables & \gtag{B}, \gtag{B+E} & Preregistered $1{,}215$-row support checker (\gtag{B+E}; strengthened admission \gtag{S}); $4{,}314$-mask public Lean cut-polynomial authority (\gtag{B}). \\
+Exact symbolic corroborations & \gtag{B+E}, \gtag{S+E} & Negativities $(\sqrt{1{,}833{,}026}-674)/5000$ (\gtag{B+E}, paired with Lean $\ge 527/5000$) and $(\sqrt{3}-1)/4$ (\gtag{S+E}, paired with Lean $\ge 1/8$); feedback score $61/16$ (\gtag{B+E}); squared ratio $1{,}152{,}784/673{,}569$ (\gtag{S+E}, paired with Lean $d_+(300) < d_-(100)$). \\
+Reviewed analyses \& written remarks & \gtag{R}, \gtag{W} & \gtag{R}: Bell-mixture click obstruction (\cref{app:f03_click}), switch sensitivity (\hyperref[rem:switch_sensitivity]{\cref{app:s1_switch_formal}}), coupling--duration rescaling (\hyperref[rem:d2_rescaling]{\cref{app:s2_comparators_formal}}), five-proposal reading (\cref{prop:s4_gie_adapters}), withheld clock (\cref{prop:s4_buffered_clock}). \gtag{W}: general $h_w \ge 1/4$ overlap converse (\cref{subsec:interventional_adequacy}). \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\footnotesize
+\textsuperscript{a}Initial frozen labels prior to post-baseline completion: $76$ met / $54$ scoped / $4$ control / $2$ gap / $3$ depends. Final reconciliation resolved both gaps (semantics scoped to preserve preregistration chronology; adequacy met declared scope) and all three dependent decisions (represented-model row coverage, declared-scope settlement, aggregate baseline reconciliation).
+\end{floatdiagbox}
+
+Reproducing the public artifacts follows three verification steps (direct elaboration via \texttt{lake env lean} requires prepared dependency \texttt{.olean} objects and does not emit importable \texttt{.olean} files for downstream probes; all $16$ return modules and $29$ audited endpoints appear in \cref{tab:verif_endpoints}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Extension endpoints and literal axiom inspection (\crefrange{sec:robust_crossed}{sec:calibrated_regions}):} From \texttt{lean/}, build the dependency closure and emit \texttt{.olean} objects (via \texttt{lake build} or ordered \texttt{-o} elaboration under \texttt{-DwarningAsError=true}) for the $5$ extension return modules (\cref{tab:verif_endpoints}).
+  Because those return modules do not embed \texttt{\#print axioms}, run a combined probe importing all five with literal \texttt{\#print axioms} commands over the $10$ endpoints.
+  \item \emph{Isolated Stage 2--4 completion modules and $29$-endpoint combined probe:} Build the $11$ passed completion return modules (\cref{tab:verif_endpoints}) under \texttt{-DwarningAsError=true} with emitted \texttt{.olean} objects.
+  Import all $16$ built return modules ($11$ completion + $5$ extension) in one combined probe with literal \texttt{\#print axioms} to reproduce all $29$ audited endpoints across all $112$ compiled strict modules.
+  The standalone verifier \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak check\_\allowbreak lean\_\allowbreak public.py} builds these dependencies, checks all $16$ return modules under \texttt{-DwarningAsError=true}, and executes the combined $29$-endpoint \texttt{\#print axioms} probe.
+  \item \emph{Exact Stage 4 table and standalone public scripts:} Run \texttt{python3 -I physics\_\allowbreak atlas/\allowbreak stage4\_\allowbreak verdict/\allowbreak check\_\allowbreak rows.py} to reproduce all $1{,}215$ rows ($45$ headline rows, $405$ covered, $0$ conclusive).
+  Run \texttt{python3 -I scripts/\allowbreak public\_\allowbreak verify/\allowbreak run\_\allowbreak all\_\allowbreak public.py --python-only} to execute that table check together with all nine standalone exact symbolic scripts ($(\sqrt{1{,}833{,}026}-674)/5000$, $(\sqrt{3}-1)/4$, $61/16$, $1{,}152{,}784/673{,}569$, switch sensitivity, rescaling, and all five extension checks).
+  An unshipped floating-point $2^{16}$ extremal-corner check for \cref{prop:s4_buffered_clock} is omitted by default.
+\end{enumerate}
+
+\begin{table}[tbp]
+  \centering
+  \caption{All $16$ strict return modules and $29$ audited endpoints ($10$ extension + $19$ completion) verified under \texttt{-DwarningAsError=true} with literal \texttt{\#print axioms} (\cref{app:verif_repro}).}
+  \label{tab:verif_endpoints}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.92}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Group} & \textbf{Return Modules (\texttt{Completion/})} & \textbf{Audited Endpoints} \\
+    \midrule
+    Extension ($5$ modules, $10$ endpoints) & \texttt{ExtRobustReturn.lean}, \texttt{ExtCrossedReturn.lean}, \texttt{ExtInterventionReturn.lean}, \texttt{ExtFrameReturn.lean}, \texttt{ExtExperimentReturn.lean} & Under \texttt{SixBirdsQGGR.\allowbreak Completion.\allowbreak Ext.}: \texttt{robust\_\allowbreak parent\_\allowbreak exclusion}, \texttt{robust\_\allowbreak parent\_\allowbreak return}, \texttt{crossed\_\allowbreak apparatus}, \texttt{crossed\_\allowbreak apparatus\_\allowbreak return}, \texttt{intervention\_\allowbreak adequacy}, \texttt{intervention\_\allowbreak return}, \texttt{operational\_\allowbreak frame\_\allowbreak transfer}, \texttt{operational\_\allowbreak frame\_\allowbreak return}, \texttt{calibrated\_\allowbreak exclusion\_\allowbreak regions}, \texttt{experiment\_\allowbreak return}. \\
+    \addlinespace
+    Completion Stage~2--4 ($9$ modules, $16$ endpoints) & \texttt{CheckedFieldControl.lean}, \texttt{EarnedRows.lean}, \texttt{PrimaryReasons.lean}, \texttt{NativeInterval.lean}, \texttt{TemporalInterval.lean}, \texttt{CheckedAssayCoverage.lean}, \texttt{OrderPairedReturn.lean}, \texttt{TransportHeadline.lean}, \texttt{Stage4BufferedReturn.lean} & Under \texttt{SixBirdsQGGR.\allowbreak Completion.}: \texttt{CheckedField.\allowbreak \{qft\_\allowbreak control,\allowbreak both\_\allowbreak deliveries\}}, \texttt{Earned.\allowbreak \{full\_\allowbreak row\_\allowbreak return,\allowbreak realization\_\allowbreak equivalence\}}, \texttt{Reasons.\allowbreak ordered\_\allowbreak census}, \texttt{Tomography.\allowbreak uniform\_\allowbreak sampling}, \texttt{Parity.\allowbreak joint\_\allowbreak sampling}, \texttt{Assay.\allowbreak \{joint\_\allowbreak acquisition,\allowbreak classified\_\allowbreak acquisition\}}, \texttt{Assay.\allowbreak Capability.\allowbreak same\_\allowbreak record}, \texttt{Gravity.\allowbreak buffered\_\allowbreak headline}, \texttt{Stage4.\allowbreak \{buffered\_\allowbreak headline\_\allowbreak assay,\allowbreak buffered\_\allowbreak coverage,\allowbreak stage4\_\allowbreak buffered\_\allowbreak return,\allowbreak stage4\_\allowbreak no\_\allowbreak question\_\allowbreak settlement\_\allowbreak integrated,\allowbreak bufferedGateDelivery\}}. \\
+    \addlinespace
+    Completion Continuum ($2$ modules, $3$ endpoints) & \texttt{FamilyJoint.lean}, \texttt{RadiationGlobal.lean} & Under \texttt{SixBirdsQGGR.\allowbreak Continuum.}: \texttt{C2Spherical.\allowbreak family\_\allowbreak joint}, \texttt{Radiation.\allowbreak \{prepared,\allowbreak global\_\allowbreak return\}}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\FloatBarrier
+
+\subsection{Monolithic baseline build caveats and public-repository packaging}\label{app:verif_caveats}\label{app:verif_release}
+
+These diagnostics document why baseline Lean verification uses four-group compilation rather than a single monolithic import, and record the exact public modules packaged in the self-contained repository \url{https://github.com/ioannist/six-birds-qg-gr}.
+Importing the sources of all $5{,}923$ referenced historical baseline declarations through a single Lean environment encounters three recorded build diagnostics (\gtag{R}):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Single-environment export collision:} \texttt{Process/\allowbreak D4Lawful\allowbreak LikelihoodPath.lean} and the archived \texttt{Continuum/\allowbreak EinsteinLocal.lean} both derive \texttt{Inhabited} in the same instrumentation namespace, colliding on \texttt{instInhabitedRawState}.
+  Separate four-group inspection bypassed that collision without eliminating it in the single-environment import, resolving all $5{,}923$ referenced declarations across four groups ($166$, $4$, $99$, and $5{,}654$) under Lean's three standard axioms.
+  \item \emph{Strict-warning failure:} \texttt{Certificates/\allowbreak Relative\allowbreak Records.lean} fails strict compilation under \texttt{-Dwarning\allowbreak AsError=true} ($40$ diagnostics, including $27$ unused \texttt{simp} arguments).
+  \item \emph{Default-stack exhaustion and dependency extraction:} \texttt{Certificates/\allowbreak RelativeBytes.lean} exhausts the default thread stack in both strict and ordinary modes.
+  Raising stack limits (\texttt{ulimit -s 262144} and Lean \texttt{-s262144}) proved sufficient for ordinary compilation with $52$ warnings (without establishing necessity), while strict mode still fails.
+  Separately, the historical dependency-index extraction recorded declaration references without kernel replay, and a separate replay attempt was interrupted without determining proof interiors; no completed whole-repository kernel replay is claimed.
+\end{itemize}
+
+The public repository incorporates five packaging steps verified in a clean isolated checkout (\cref{subsec:scope_availability}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item All seven previously archived baseline Lean modules are included directly under \texttt{lean/\allowbreak SixBirdsQGGR/}.
+  Four sit under \texttt{Process/}: \texttt{C1Native\allowbreak Boundary\allowbreak Necessity.lean}, \texttt{C1Native\allowbreak FixedMass\allowbreak Compact\allowbreak Clockjet.lean}, \texttt{C1Native\allowbreak FixedLawF43.lean}, and \texttt{C1Finite\allowbreak Compact\allowbreak Completion.lean}.
+  Two more sit under \texttt{D3CountingMatter/} (\texttt{Constructed\allowbreak Finite\allowbreak Return.lean} and \texttt{Imported\allowbreak Definition\allowbreak Equations.lean}), and the seventh is \texttt{Continuum/\allowbreak Einstein\allowbreak Local.lean}.
+  \item All $16$ files carrying internal or local development paths ($12$ inert \texttt{.lean} comments, two vendor manifests under \texttt{lean/\allowbreak vendor/\allowbreak \{standalone,xiv\}/manifest.json}, and \texttt{lean/\allowbreak \{README,SHARED\_MODULES\}.md}) are sanitized.
+  Upstream vendor provenance manifests are likewise sanitized, leaving zero private or local-machine path hits across the public tree.
+  \item \texttt{Certificates/\allowbreak Census4314.lean} serves as primary public Lean authority for the $4{,}314$-mask cut-polynomial census, while the $17$-file variable-matter mediation chain ($10$ \texttt{CoherentJournal*} and $7$ \texttt{QuantumSixState*} modules) sits under \texttt{Verdict/\allowbreak CoherentJournal/} with public imports.
+  \item The original-admission (\texttt{AdmissionTest.lean}) and background-flip (\texttt{BackgroundTest.lean}) auxiliary Lean diagnostics are included directly under \texttt{Verdict/\allowbreak Diagnostics/}.
+  \item Standalone verification scripts (\texttt{scripts/\allowbreak public\_\allowbreak verify/}) and the file-level SHA-256 index \texttt{verification/\allowbreak EVIDENCE\_\allowbreak INDEX.tsv} are packaged directly in the public tree, with editorial comments stripped from manuscript sources.
+\end{enumerate}
+
+Finally, an unresolved historical discrepancy outside the public release is disclosed explicitly.
+Seven archived historical axiom logs exhibit $42$ missing references across $36$ directly inspected paths versus $37$ attributed paths ($25$ unique file digests from removed intermediate runtime manifests).
+This discrepancy causes the archived strict manifest check to fail while leaving all scientific sources and isolated Lean checks intact.
+
+\subsection{Vendored upstream libraries and provenance layers}\label{app:verif_vendor}
+
+Separating vendored mathematical kernels from newly constructed physical operational bridges ensures that abstract upstream lemmas are never conflated with this paper's physical models or experimental claims.
+Accordingly, upstream mathematical ownership, local mechanization, vendored source imports, and constructive operational bridges are kept strictly separate (\cref{sec:six_birds}).
+For \emph{Six Birds Foundations VIII}~\citep{Tsiokos2026FoundationsVIII}, four provenance layers stay distinct:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Upstream mathematical ownership:} Covers the split-pair factorization normal form (Part~I, Section~4) and the reached-tower exact route formula, sharp product law, and multirung telescoping bounds (Part~III, Sections~17 and~22).
+  \item \emph{Local proof versus rational vendored library:} Split-pair factorization normal forms are proved locally in \texttt{Join/\allowbreak Siblings.lean} rather than imported from \texttt{lean/\allowbreak vendor/\allowbreak tower/}.
+  By contrast, \texttt{lean/\allowbreak vendor/\allowbreak tower/} (\texttt{LadderCompose/}) vendors the rational-kernel two-rung library from \emph{Foundations VIII / Does the Ladder Compose} (\texttt{six-birds-theory-extended/\allowbreak projects/\allowbreak 4\_does-ladder-compose}), preserving original files, namespaces, and attribution.
+  \item \emph{Real-valued source port:} Under \texttt{Routes/\allowbreak NestedTower/\allowbreak Source/}, \texttt{Basic.lean} defines the real-valued state type and elementary kernel operations, while \texttt{RouteMismatch.lean} proves the exact two-rung route formula.
+  Within the same directory, \texttt{ProductBound.lean} proves the sharp product law, and \texttt{MultiRung.lean} proves the multirung telescoping and accumulation bounds.
+  \item \emph{Operational bridges:} \texttt{Routes/\allowbreak Nested\allowbreak Tower/\allowbreak \{TwoRung,\allowbreak RungData\}.lean}, \texttt{Integration/\allowbreak Mediation\allowbreak Routes.lean}, and \texttt{Towers/\allowbreak Original\allowbreak D4\allowbreak Reached\allowbreak Towers.lean} instantiate those bounds on our concrete operational models.
+\end{enumerate}
+
+Separately, \emph{Six Birds Verified XIV}~\citep{Tsiokos2026VerifiedXIV} supplies our directly imported transcript target-distance definition and erasure- and corruption-decoder threshold equivalences under correlated blind spots (Sections~3, 5, and~6).
+These imports enter via \texttt{Records/\allowbreak XIVAdapter.lean} and are consumed in \texttt{Verdict/\allowbreak Records.lean}, \texttt{Mediation/\allowbreak RecordSeparation.lean}, and \texttt{Mediation/\allowbreak SevenWitnesses\allowbreak Execution.lean}.
+
+Across the companion repository, five upstream library directories are vendored under \texttt{lean/\allowbreak vendor/}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \texttt{lean/\allowbreak vendor/\allowbreak xi/}: Five-file \texttt{XiCore} chain from \emph{Adequacy Residuals and Blind-Spot Currency} (owning repository \texttt{six-birds-needles}, CC~BY~4.0 license preserved).
+  \item \texttt{lean/\allowbreak vendor/\allowbreak tower/}: Rational-kernel two-rung reached-tower chain from \emph{Six Birds Foundations VIII / Does the Ladder Compose} described above.
+  \item \texttt{lean/\allowbreak vendor/\allowbreak quantum/}: Two quantum-operator pinching modules (\texttt{Sbtq}) from \emph{A Six Birds Eye View of Quantum Theory} (\texttt{six-birds-quantum}, original Lean~4.27.0 sources compiling unchanged under Lean~4.28.0).
+  \item \texttt{lean/\allowbreak vendor/\allowbreak locality/}: Two-file locality and dynamics-compatibility repair modules (\texttt{Locality.lean} and \texttt{Descent\allowbreak Repair.lean}) from \emph{Six Birds Foundations IV} (\texttt{six-birds-\allowbreak meta-math}).
+  Its upstream \texttt{UPSTREAM\_\allowbreak README.md} CC~BY~4.0 manuscript notice is preserved; no separate code-license statement was present in the inspected upstream root.
+  Physical locality conclusions still require constructing our local history, surjective Choi quotient, and operational output and update maps.
+  \item \texttt{lean/\allowbreak vendor/\allowbreak born/}: \texttt{BornCalculus} imports from \emph{An Audited Born Calculus on a Pre-Physical Stochastic Substrate} (owning repository \texttt{six-birds-tests-to-events}; upstream MIT \texttt{LICENSE} and CC~BY~4.0 \texttt{LICENSE-DOCS} preserved).
+  Five historically planned static-census and paired-parent modules (\texttt{FiniteSimplex}, \texttt{Valuations}, \texttt{General.\allowbreak Frame}, \texttt{General.\allowbreak Records}, \texttt{General.\allowbreak Image}) are already populated in the complete $292$-file vendored closure (extending the prior $287$ frozen imports).
+  Within that closure, \texttt{Substrate/\allowbreak JointStrictness.lean} directly imports only \texttt{BornCalculus.\allowbreak General.\allowbreak Image}, while the other four enter transitively within its $17$-module branching dependency closure (not a single chain).
+  The imported real two-level (rebit) frame-metric-positive state space remains distinct from physical recognition, strict-join packages, source independence, schedules, or dynamics.
+\end{enumerate}
+Separately, \texttt{lean/\allowbreak vendor/\allowbreak standalone/} and \texttt{lean/\allowbreak vendor/\allowbreak xiv/} hold self-contained helper modules authored for this project.
+
+\paragraph{Literature-search scope and bounded novelty record.}\label{app:verif_provenance}
+The bounded literature contrast in \cref{sec:intro} rests on $10$ multi-query searches via Paperclip (an arXiv bibliographic search tool) and $44$ saved arXiv abstracts, supplemented by $12$ experimental-landscape references (\cref{subsec:exp_landscape}).
+Within that examined bibliographic and abstract record, we found no single mechanized development that tests passive multi-sensor tables across multiple classicality comparators simultaneously, proves finite-error factorization obstructions, and pairs passive countermodels with outcome-based sufficient interventions.
+
+\section{Claim-to-Evidence Concordance}\label{app:concordance}
+
+This appendix provides the module-level concordance for every numbered theorem, proposition, corollary, and graded remark in \crefrange{sec:underdetermination}{sec:calibrated_regions}, \cref{app:stage4_controls}, and \cref{app:stages03_formal} (consumed substrates summarized in \cref{sec:foundations_s01}), followed by the disposition of five superseded baseline proof attempts.
+
+\subsection{Module-level concordance table}\label{app:concordance_table}
+
+Table~\ref{tab:concordance} (two parts) maps each numbered theorem, proposition, and unnumbered graded remark (identified by exact title and parent subsection) to its evidence grade and module-level public anchor.
+It is mirrored at file level by \texttt{verification/\allowbreak EVIDENCE\_INDEX.tsv} in the public repository.
+All listed Lean modules and exact verification scripts reside directly in the public tree; no private audit paths are cited.
+
+\begin{table}[tbp]
+\centering
+\caption{Claim-to-evidence concordance (Part~I: tabletop-to-falsification arc, \crefrange{sec:underdetermination}{sec:calibrated_regions} and \cref{app:f03_click}; badges per Box~\ref{box:evidence_legend}; continued on next page).}
+\label{tab:concordance}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Manuscript Result} & \textbf{Badges} & \textbf{Public Lean 4 / Exact-Script / Appendix Anchor} \\
+\midrule
+Thm~\ref{thm:s4_810_unclassified} & \gtag{B} & \textbf{Public Lean:} \texttt{Verdict/\allowbreak OriginalCoverage.lean} (theorem \texttt{same\_\allowbreak record\_\allowbreak has\_\allowbreak unclassified}) \\
+\addlinespace
+Thm~\ref{thm:s4_dual_admission}, Table~\ref{tab:s4_census} & \gtag{S} (dual, census)\newline \gtag{B+E} (support table)\newline \gtag{B} (controls)\newline \gtag{R} (waveform) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{EarnedRows,\allowbreak PrimaryReasons\}.lean}; \texttt{Verdict/\allowbreak \{Report,\allowbreak Coverage,\allowbreak OriginalShadowGControl,\allowbreak OriginalZeroResponse,\allowbreak OriginalCQPositiveRecordFibre\}.lean}; \texttt{Verdict/\allowbreak Diagnostics/\allowbreak AdmissionTest.lean}; $17$-file \texttt{Verdict/\allowbreak CoherentJournal/} chain. \textbf{Scripts:} \texttt{physics\_\allowbreak atlas/\allowbreak stage4\_\allowbreak verdict/\allowbreak \{check\_\allowbreak rows.py,\allowbreak rows.csv\}}; reviewed waveform control (\cref{app:s4_boolean_controls}). \\
+\addlinespace
+Thm~\ref{thm:s4_passive_floor}, Box~\ref{box:stat_accounting}, Prop~\ref{prop:f03_click} & \gtag{S} (Thm~\ref{thm:s4_passive_floor}, 4-sensor)\newline \gtag{B} (43-row suite)\newline \gtag{R} (Prop~\ref{prop:f03_click}) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{OrderPairedReturn,\allowbreak OrderFixedPreparation,\allowbreak NativeInterval,\allowbreak TemporalInterval,\allowbreak CheckedSourceCounts,\allowbreak CheckedJointPanel,\allowbreak CheckedJointProtocol,\allowbreak CheckedAssayRealizations,\allowbreak CheckedAssayCoverage,\allowbreak Stage4BufferedWitness,\allowbreak Stage4BufferedReturn\}.lean}; \texttt{Verdict/\allowbreak \{Records,\allowbreak Adequacy\}.lean}; \texttt{Integration/\allowbreak Stage4Argument.lean}. \textbf{Appendix:} \cref{app:f03_click} (Prop~\ref{prop:f03_click}, \gtag{R}). \\
+\addlinespace
+Prop~\ref{prop:s4_gie_adapters}, Box~\ref{box:gie_proposals} & \gtag{B} (adapters)\newline \gtag{R} (source reading) & \textbf{Public Lean:} \texttt{Literature/\allowbreak \{OriginalLiteraturePositionReturn,\allowbreak ActualResponseFlatness,\allowbreak ActualSourceSignalErrorReturn,\allowbreak ActualSourceFeedbackReturn,\allowbreak ActualConnectedSourceReturn,\allowbreak ActualSharpSourceDomainReturn,\allowbreak StationaryExternalLegReturn,\allowbreak ActualBareGlobalExteriorReturn,\allowbreak ActualFirstPairInfrared,\allowbreak ActualPhysicalSourceKernel\}.lean} \\
+\addlinespace
+Prop~\ref{prop:steep_interpolator}, Thm~\ref{thm:robust_exclusions}, \hyperref[rem:robust_controls]{Remark in \cref{subsec:robust_exclusions}} (Physical shadow-exclusion controls) & \gtag{S} (Prop~\ref{prop:steep_interpolator})\newline \gtag{S+E} (Thm~\ref{thm:robust_exclusions}, Remark) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{ExtRobustFactors,\allowbreak ExtShadowExclusion,\allowbreak ExtRobustReturn\}.lean}; \texttt{Join/\allowbreak Siblings.lean}. \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak ext\_\allowbreak robust\_\allowbreak parent.py}. \\
+\addlinespace
+Prop~\ref{prop:s4_buffered_clock} & \gtag{S} (timing, Stage~4)\newline \gtag{B+E} (exact radical)\newline \gtag{R} (withheld clock) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{TransportWindow,\allowbreak TransportSource,\allowbreak TransportHeadline,\allowbreak Stage4BufferedWitness,\allowbreak Stage4BufferedReturn\}.lean}; \texttt{Verdict/\allowbreak Positive/\allowbreak \{Model,\allowbreak Dynamics,\allowbreak Lawful,\allowbreak Output\}.lean} ($\mathcal{N} \ge 527/5000$). \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak exact\_\allowbreak stage4\_\allowbreak witness.py} ($(\sqrt{1{,}833{,}026}-674)/5000$); withheld unbuffered clock ($10$ shared modules, \cref{app:verif_repro}; \gtag{R}). \\
+\addlinespace
+Thm~\ref{thm:crossed_setup}, \hyperref[rem:crossed_controls]{Remark in \cref{subsec:crossed_setup}} (Timing, recombination, coexistence, and leakage controls), Thm~\ref{thm:restricted_twin} & \gtag{S+E} (Thm~\ref{thm:crossed_setup}, Remark)\newline \gtag{S} (Thm~\ref{thm:restricted_twin})\newline \gtag{R} (sensitivity) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{ExtCrossedSeeds,\allowbreak ExtCrossedSource,\allowbreak ExtCrossedFuture,\allowbreak ExtCrossedReturn\}.lean}. \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak ext\_\allowbreak crossed\_\allowbreak apparatus.py}; switch estimator sensitivity (\texttt{switch\_\allowbreak controls.py}, \gtag{R}, \cref{app:ext_r1_r2}). \\
+\addlinespace
+Thm~\ref{thm:interventional_adequacy}, Prop~\ref{prop:interventional_laws}, Cor~\ref{cor:calibrated_alpha} & \gtag{S+E} (three tiers)\newline \gtag{W} ($h_w \ge 1/4$ converse) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{ExtInterventionRecords,\allowbreak ExtInterventionSemantics,\allowbreak ExtInterventionAdequacy,\allowbreak ExtInterventionReturn\}.lean}. \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak ext\_\allowbreak intervention\_\allowbreak adequacy.py}; $h_w \ge 1/4$ converse (\gtag{W}). \\
+\addlinespace
+Thm~\ref{thm:frame_transfer}, Prop~\ref{prop:frame_counterexamples}, Thm~\ref{thm:margin_transfer} & \gtag{S+E}\newline \gtag{B} (Bridge~1 input) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{ExtFrameMaps,\allowbreak ExtFrameProcess,\allowbreak ExtFrameControls,\allowbreak ExtFrameMargins,\allowbreak ExtFrameReturn\}.lean}; Bridge~1 inherits \texttt{Continuum/\allowbreak InteriorFamilyApplication.lean} (\gtag{B}; \cref{app:verif_caveats}). \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak ext\_\allowbreak frame\_\allowbreak transfer.py}. \\
+\addlinespace
+Thm~\ref{thm:bmv_negativity}, Prop~\ref{prop:buffered_clock_r5}, Thms~\ref{thm:depolarized_chsh}--\ref{thm:cq_two_freq}, \hyperref[rem:cq_controls]{Remark in \cref{subsec:cq_two_freq}} (Sub-threshold and alternative-noise controls), Prop~\ref{prop:cq_classifiers} & \gtag{S+E} (benchmarks, Remark; controls 2--5, 7--10, 12--15)\newline \gtag{S} (1, 11, 16)\newline \gtag{R} (control 6) & \textbf{Public Lean:} \texttt{Completion/\allowbreak \{ExtSourceCalibration,\allowbreak ExtPhaseTiming,\allowbreak ExtHybridRegions,\allowbreak ExtJointRegions,\allowbreak ExtExperimentReturn\}.lean} ($d_+(300) < d_-(100)$). \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak ext\_\allowbreak calibrated\_\allowbreak regions.py} ($(d_-(100)/d_+(300))^2 = 1{,}152{,}784/673{,}569$); per-item control grades in \cref{app:ext_r5}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\ContinuedFloat
+\centering
+\caption{Claim-to-evidence concordance (continued: Part~II, Stages~0--3 formal statements in \cref{app:stages03_formal}, consumed substrates summarized in \cref{sec:foundations_s01}; badges per Box~\ref{box:evidence_legend}).}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Manuscript Result} & \textbf{Badges} & \textbf{Public Lean 4 / Exact-Script / Appendix Anchor} \\
+\midrule
+Stage~0 infrastructure (\cref{app:s0_codes_formal}); Thm~\ref{thm:oaqec}, Props~\ref{prop:heisenberg_closure}--\ref{prop:jensen_switch} & \gtag{B}\newline \gtag{R} (source hash ledger) & \texttt{Foundation/\allowbreak Imports.lean} ($21$-constant import closure), \texttt{Certificates/\allowbreak \{ExecutableBernsteinGuards,\allowbreak RelativeBytes\}.lean} (quotient-box and byte-decoding guards), source hash ledger (\gtag{R}); \texttt{OperatorAlgebra/*}, \texttt{Codes/*}, \texttt{Join/\allowbreak \{ObservableClosure,\allowbreak Blindness\}.lean}, \texttt{Adequacy/*}, \texttt{Routes/*} \\
+\addlinespace
+Thm~\ref{thm:modular_firstlaw}, Props~\ref{prop:replica_softmin}--\ref{prop:cut_poly} & \gtag{B} & \texttt{Entropy/\allowbreak \{FirstVariation,\allowbreak OAQECVariation\}.lean}, \texttt{Tensors/\allowbreak FirstLaw.lean}, \texttt{Integration/\allowbreak ModularReplica.lean}, \texttt{Cuts/*}, \texttt{Replica/*}, \texttt{Moves/*}, \texttt{Certificates/\allowbreak \{Q5RegionalReport,\allowbreak Census4314\}.lean} \\
+\addlinespace
+Thm~\ref{thm:schur_mediation}, Prop~\ref{prop:finite_int} & \gtag{B} & \texttt{Mediation/\allowbreak \{ControlledSchur,\allowbreak SchurDual,\allowbreak SeparableOperation,\allowbreak PPT2x2,\allowbreak PartialTranspose,\allowbreak UniformPhase,\allowbreak RecordSeparation,\allowbreak CHSH,\allowbreak NoisyRecords,\allowbreak SevenWitnessesExecution\}.lean}, \texttt{Records/\allowbreak XIVAdapter.lean}, \texttt{Integration/\allowbreak FiniteTheorem.lean} (conditional assembly), \texttt{Integration/\allowbreak Instances.lean} (populated nonempty return and demarcations) \\
+\addlinespace
+Prop~\ref{prop:package_foreclosure}, Thm~\ref{thm:l0_bloch}, Prop~\ref{prop:sibling_census}, Thm~\ref{thm:switch_64d}, Prop~\ref{prop:trilemma_status}; Remarks in \cref{app:s1_switch_formal} (Exact rational feedback score; Witness sensitivity analysis) & \gtag{B} (numbered results)\newline \gtag{B+E} (Feedback score)\newline \gtag{R} (Sensitivity) & \texttt{Join/\allowbreak \{PackageSemantics,\allowbreak Foreclosure,\allowbreak ForeclosureControls,\allowbreak F51Bridge,\allowbreak Siblings,\allowbreak Status\}.lean}, \texttt{Operational/*}, \texttt{Substrate/*}, \texttt{Process/*}, \texttt{Integration/\allowbreak Stage1Gate.lean}; \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak exact\_\allowbreak feedback\_\allowbreak score.py} ($61/16$ feedback score, \cref{app:s01_aux_controls}); \texttt{switch\_\allowbreak controls.py} (switch estimator sensitivity, \cref{app:ext_r1_r2}) \\
+\addlinespace
+Prop~\ref{prop:d1_monoids}, Thm~\ref{thm:d2_comparators}, Prop~\ref{prop:d3_d4}; Remarks in \cref{app:s2_comparators_formal} (Instantiated $17$-step quantum-field mediator control; Universal background-flip transformation; Coupling--duration rescaling control) & \gtag{B} (numbered results)\newline \gtag{S} / \gtag{S+E} / \gtag{R} ($17$-step QFT + minimality)\newline unbadged aux.\ Lean (bg-flip, \cref{subsec:setup_legend})\newline \gtag{R} (Rescaling) & \textbf{Public Lean:} \texttt{Dynamics/*}, \texttt{Integration/\allowbreak Stage2Gate.lean}, \texttt{Mediation/\allowbreak \{DeclaredQuantumMediator,\allowbreak FiniteGPTOperationalDictionary,\allowbreak FiniteAlgebraLocalBasisReturn,\allowbreak D2ActualAdapters,\allowbreak ComparatorInstances\}.lean} (full commuting-algebra exclusion in \texttt{FiniteAlgebraLocalBasisReturn.lean}, not \texttt{D2ActualAdapters.lean}), \texttt{Completion/\allowbreak CheckedField\{Generators,\allowbreak Circuit,\allowbreak Control\}.lean} ($\mathcal{N} \ge 1/8$), \texttt{Towers/*}, \texttt{D3CountingMatter/\allowbreak \{ConstructedFiniteReturn,\allowbreak ImportedDefinitionEquations\}.lean}, \texttt{Verdict/\allowbreak Diagnostics/\allowbreak BackgroundTest.lean}. \textbf{Scripts:} \texttt{scripts/\allowbreak public\_\allowbreak verify/\allowbreak dynamics\_\allowbreak controls.py} (exact $(\sqrt{3}-1)/4$, deletion minimality, and rescaling). \\
+\addlinespace
+Thm~\ref{thm:c1_compact}, Thm~\ref{thm:c2_black_holes}; Remark in \cref{app:s3_bridges123_formal} (Clause-matched consumption and Kerr controls) & \gtag{B} (Thm~\ref{thm:c1_compact}; Kerr atlas, nonstationarity, Controls)\newline \gtag{S} (Thm~\ref{thm:c2_black_holes} 3-family) & \texttt{Continuum/*}, \texttt{Process/C1*.lean}, \texttt{Integration/\allowbreak Stage3Permission.lean}, \texttt{Completion/\allowbreak \{FamilyJoint,\allowbreak SphericalJoint\}.lean} (\texttt{FamilyJoint.lean} imports Kerr countable-atlas baseline modules). \\
+\addlinespace
+Prop~\ref{prop:c3_constraints}, Thm~\ref{thm:c4_einstein}; Remark in \cref{app:s3_einstein_formal} (Tier~4: Constructed radiation-era FLRW realization) & \gtag{B} (Prop~\ref{prop:c3_constraints}, Thm~\ref{thm:c4_einstein})\newline \gtag{S} (Tier~4 FLRW) & \texttt{Continuum/*} (including \texttt{Continuum/\allowbreak EinsteinLocal.lean}), \texttt{Completion/\allowbreak \{RadiationPrepared,\allowbreak RadiationGlobal\}.lean}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{Earlier proof paths not used in the final proofs}\label{app:stopped_routes}
+
+Readers inspecting the Lean repository will encounter eight archived helper files from discontinued paths; for transparent disposition (\cref{subsec:scope_verification}), five exploratory baseline attempts were replaced by their passed successor paths rather than used in any final theorem:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item An uninstantiated field-return attempt (halted by a Lean universe-level incompatibility with downstream modules) superseded by the instantiated $17$-step quantum-field mediator control (Remark in \cref{app:s2_comparators_formal});
+  \item A fixed-tomography entanglement attempt (halted when preliminary validation encountered a floating-point zero in a rational probability check) superseded by rational finite-shot tomography (\cref{subsec:s4_acquisition});
+  \item A joint-assay acquisition attempt (discontinued when review falsified coverage on a constant comparator) superseded by calibrated per-sensor interval acquisition (\cref{subsec:s4_acquisition});
+  \item A mediator-preparation split attempt (halted during preliminary symbolic validation by a Python/SymPy immutable-matrix error in a Kronecker-product column-reduction diagnostic) superseded by the row-wise order-preparation paired construction (\cref{thm:s4_passive_floor});
+  \item A coherent-preparation split attempt (halted during preliminary symbolic validation when a Python structural-equality check failed on two matrix expressions) likewise superseded by \cref{thm:s4_passive_floor}.
+  The buffered Stage~4 assay return (\cref{prop:s4_buffered_clock}) stays a separate downstream return.
+\end{enumerate}
+None of these five superseded attempts is claimed as an established result.
+% lint: lean-table end

@@ -1,0 +1,295 @@
+\section{Prospective Calibrated Parameter Exclusions}\label{sec:calibrated_regions}
+
+How do calibrated laboratory bounds map into explicit compatible parameter sets across prospective tabletop experiments?
+Three physical questions motivate these prospective parameter regions complementary to \crefrange{sec:underdetermination}{sec:interventions_transfer}: when BMV phase recurrence leaves nonzero gravity unresolved, what depolarization visibility still violates a temporal Bell inequality, and when two individually feasible strain-noise bounds exclude a classical--quantum model jointly.
+We analyze gravitationally mediated entanglement (BMV/QGEM)~\citep{Bose2017_6050,Marletto2017_6036,Bose2025_9218,Matsumura2022_9369}, depolarized temporal Bell visibility~\citep{Zych2019_0248,Rozema2024_0767}, and environmental classical--quantum (CQ) gravitational strain noise~\citep{Oppenheim2023_3116,Oppenheim2023_1982,Layton2023_2557,Kafri2014_0946,Tilloy2016_8705,Angeli2026_3030,Fabiano2026_6075,Hirotani2026_9230}.
+Five formal results below (grade \gtag{S+E}, with \gtag{S} framework and audit laws; module packaging in \cref{app:verif_repro}) establish these calibrated regions and link them to Stage~4's raw-record classifiers.
+They fix explicit dimensionless rational constants for exact arithmetic while preserving qualitative dimensionless ratios (full $2\pi$ phase span, post-arrival clock separation, and above-threshold frequency separation).
+Every benchmark here is a prospective model-relative design with zero laboratory data and no imported frequentist coverage from \cref{sec:underdetermination}.
+
+\begin{definition}[Calibrated benchmark, compatible parameter set, and logical statuses]\label{def:calibrated_benchmark}
+A \emph{calibrated benchmark} $\mathcal{B} = (\Theta_{\mathrm{adm}}, K_{\mathrm{cal}}, \{\Psi_i\}_{i \in I})$ specifies an admissible parameter domain $\Theta_{\mathrm{adm}}$, an independent calibration map $K_{\mathrm{cal}}$, and indexed intervention responses $\Psi_i$.
+Given a certified data bundle $D = (C_{\mathrm{cal}}, \{C_i\}_{i \in I})$ of calibration region $C_{\mathrm{cal}}$ and observation regions $C_i$, the \emph{compatible parameter set} is
+\begin{equation}\label{eq:compatible_region}
+  \Theta_D \coloneqq \bigl\{\theta \in \Theta_{\mathrm{adm}} \;\big|\; K_{\mathrm{cal}}(\theta) \in C_{\mathrm{cal}} \text{ and } \Psi_i(\theta) \in C_i \text{ for all } i \in I\bigr\}.
+\end{equation}
+At the parameter level, $\mathcal{B}$ is \emph{rejected} when $\Theta_D = \emptyset$, \emph{compatible} when $\Theta_D \neq \emptyset$, and \emph{unresolved} for property $P$ when $\Theta_D$ contains witnesses both satisfying and violating $P$ (which implies compatibility).
+\end{definition}
+
+Shrinking any calibration or observation region shrinks $\Theta_D$ monotonically (\gtag{S}), and the parameter-level statuses above stay strictly separate from the semantic-model \emph{unclassified} status witnessed by $\{m_{\mathrm{twin}}\}$ on $r_*$ (\cref{thm:restricted_twin}; these four statuses do not form a four-way disjoint partition, \gtag{S}).
+
+Combining two unrelated benchmarks $\mathcal{B}_1, \mathcal{B}_2$ with product data $D_1 \times D_2$ satisfies exact Cartesian decoupling: $\Theta_{D_1 \times D_2} = \Theta_{D_1} \times \Theta_{D_2}$ (\gtag{S}).
+% gloss: power spectral density
+Throughout this section, Block~1 (source--interferometer--clock) and Block~2 (environmental CQ strain power spectral density, PSD) remain strictly Cartesian-decoupled, with zero shared coupling between them (\cref{tab:benchmark_blocks}).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Two strictly Cartesian-decoupled prospective benchmark blocks (\cref{sec:calibrated_regions}, \gtag{S}).}
+  \label{tab:benchmark_blocks}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.7cm} X @{}}
+    \toprule
+    \textbf{Block (Units)} & \textbf{Parameter Domain} & \textbf{Calibration $K_{\mathrm{cal}}$} & \textbf{Intervention Responses $\Psi_i$} \\
+    \midrule
+    Block~1: source--interferometer--clock ($\hbar = 1$) & $(b, T_p, v) \in [0, 1] \times [0, 300\pi] \times [0, 1]$ (coupling, duration, visibility) & $K_{\mathrm{cal}}(b, T_p, v) = b$ & BMV negativity $\mathcal{N}$, depolarized temporal CHSH magnitude, clock lapse at $R = 10$. \\
+    \addlinespace[3pt]
+    Block~2: environmental CQ noise ($G_N = 1/m_p^2$) & $(d_0, m_p, \mu) \in \mathbb{R}_{>0}^3$ (decoherence, Planck-mass parameter, regularization cutoff) & $K_{\mathrm{cal}}(d_0, m_p, \mu) = (m_p, \mu)$ & Environmental strain PSD $S_h(\Omega)$ at $\Omega_1 = 100$ and $\Omega_2 = 300$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A concrete product witness confirms simultaneous compatibility across both decoupled blocks without artificially coupling them (\gtag{S}; \cref{app:ext_controls}).
+On Block~1, $(b, T_p, v) = (1, 150\pi, 1)$ satisfies $b \in [1/2, 1]$, negativity $\mathcal{N} \in [1/4, 1/2]$, temporal CHSH magnitude $\lvert\mathcal{S}_{\mathrm{CHSH}}\rvert > 2 + 1/100$, and unit-source clock lapse in $(0, 1)$ at radius $R = 10$ (\cref{subsec:buffered_clock_r5}).
+On Block~2, setting $(m_p, \mu) = (1, 30)$ and placing $d_0$ at its unique $\Omega_1 = 100$ spectral minimizer saturates the minimum-PSD bound at $\Omega_1 = 100$, with $\Omega_2 = 300$ unconstrained (\cref{subsec:cq_two_freq}).
+
+\subsection{Shared Newtonian calibration and ideal BMV negativity}\label{subsec:bmv_negativity}
+
+Inside Block~1, parameter consistency does not by itself establish operational source identity or gravitational attribution.
+To keep those levels separate, we fix explicit dimensionless model units ($\hbar = 1$, unit gravitational coupling, unit masses, unit reference separation $R_{\mathrm{sep}} = 1$, and unit force scale $F_0 = 1$).
+For positive radius $R > 0$ and scaling $b \ge 0$, the Newtonian pair potential energy, force signal $b$, and normalized two-radius potential readouts are
+\begin{equation}\label{eq:newton_cal}
+  \Phi_1(R) = -\frac{1}{R}, \qquad
+  \Phi_b(R) = b\Phi_1(R) = -\frac{b}{R}, \qquad
+  -\frac{\Phi_b(R)}{R_{\mathrm{sep}} F_0}\Big|_{R=R_{\mathrm{sep}},\,2R_{\mathrm{sep}}} = \left(b,\; \frac{b}{2}\right).
+\end{equation}
+Comparing each readout against an independent uniform threshold on $[0, 1]$ defines a Bernoulli click probability at each radius; for $b \in [0, 1]$, doubling the near-minus-far click difference recovers $b$ directly (\gtag{S+E}).
+
+A concrete \emph{exchanged-source control} at half strength ($b = 1/2$) confirms that obedience to the inverse-square Newtonian law does not certify unit-source normalization or shared-source identity ($\Phi_{1/2}(100) = -1/200 \neq -1/100$).
+Its scaled model (force signal $1/2$) correspondingly fails an exact unit-force enclosure $[1, 1]$.
+
+On the unit-strength source, the four interferometer arm separations $(L_{00}, L_{01}, L_{10}, L_{11}) = (300, 300, 300, 100)$ give pair interaction energies $(-1/300, -1/300, -1/300, -1/100)$ and controlled gravitational phase
+\begin{equation}\label{eq:bmv_phase_def}
+  E_{11} - E_{10} - E_{01} + E_{00} = -\frac{1}{150},
+  \qquad
+  \phi(b, T_p, \hbar) = \frac{b T_p}{150\hbar}
+  \;\xrightarrow{\;\hbar = 1\;}\; \frac{b T_p}{150}.
+\end{equation}
+The next theorem separates the operator-level pulse unitary from the ideal four-dimensional two-qubit negativity benchmark, keeping both distinct from the $8$-dimensional native circuit and $64$-dimensional switch process of \cref{thm:crossed_setup}.
+
+\begin{theorem}[Ideal two-qubit BMV pulse equality and negativity law; \gtag{S+E}]\label{thm:bmv_negativity}
+In the shared Newtonian calibration ($\hbar = 1$), the ideal two-qubit BMV benchmark satisfies four exact laws:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Operator-level controlled-phase equality:} Work with the centered pair Hamiltonian $H_{\mathrm{centered}} = H_{\mathrm{raw}} - E_{00}I$, which removes the global energy offset $E_{00} = -1/300$ and induces the identical density-matrix action as raw evolution $H_{\mathrm{raw}}$.
+  For every real coupling $b \in \mathbb{R}$ and duration $0 \le T_p \le 300\pi$, the gravitational pulse unitary equals the exact two-qubit controlled-phase unitary $\operatorname{diag}(1, 1, 1, e^{i\phi})$ with $\phi = b T_p / 150$.
+  \item \emph{Partial-transpose spectrum and intrinsic negativity:} Acting on the prepared product input $\lvert ++\rangle$, the resulting $4\times 4$ output density has partial-transpose eigenvalues $(1 \pm \cos(\phi/2))/2$ and $\pm\sin(\phi/2)/2$, yielding intrinsic trace-norm negativity
+  \begin{equation}\label{eq:bmv_neg}
+    \mathcal{N}(\phi) = \frac{1}{2}\bigl\lvert\sin(\phi/2)\bigr\rvert \qquad (\phi \in \mathbb{R}).
+  \end{equation}
+  \item \emph{Exact four-point benchmark table:} Across $b \in [0, 1]$ and $0 \le T_p \le 300\pi$, the phase spans $[0, 2\pi]$ with exact checkpoints $(b, T_p) = (0, 150\pi) \mapsto (\phi = 0, \mathcal{N} = 0)$, $(1, 75\pi) \mapsto (\pi/2, \sqrt{2}/4)$, $(1, 150\pi) \mapsto (\pi, 1/2)$, and $(1, 300\pi) \mapsto (2\pi, 0)$.
+  \item \emph{Recurrence unresolvedness, force rejection, and weak-phase defeat:} Under unconstrained force $b \in [0, 1]$, exact observation $\mathcal{N} = 0$, and unconstrained temporal CHSH and clock-lapse observations, both $(b, T_p, v) = (1, 300\pi, 0)$ ($2\pi$ recurrence) and $(0, 150\pi, 0)$ remain compatible, leaving $b > 0$ unresolved.
+  Conversely, calibrated force $b \in [1/2, 1]$ rejects $b = 0$.
+  Separately, for every $\varepsilon > 0$ there exists $b > 0$ (at $T_p = 150\pi$) with strictly positive phase and negativity $0 < \mathcal{N} < \varepsilon$, defeating any universal positive negativity floor over $b > 0$.
+\end{enumerate}
+\end{theorem}
+
+In words, the shared Newtonian source yields $\mathcal{N}(\phi) = \frac{1}{2}\lvert\sin(\phi/2)\rvert$, yet $2\pi$ recurrence leaves exact $\mathcal{N} = 0$ unresolved for $b > 0$ without force calibration, while weak positive coupling separately defeats any universal positive floor (\cref{fig:calibrated_regions}(a)).
+
+\subsection{Buffered clock timing window}\label{subsec:buffered_clock_r5}
+
+Inside Block~1, the same calibrated coupling $b$ links gravitational phase accumulation to relativistic clock dilation.
+We work in dimensionless coordinate units (light speed $100$, squared speed $10^4$, inward clock transport of duration $100$ ending at $t = 0$) at static radii $R = 10$ and $R = 26$.
+The lapse function, hold duration, and buffered trigger threshold are
+\begin{equation}\label{eq:clock_defs}
+  \lambda_b(R) \coloneqq \sqrt{1 + \frac{2b\Phi_1(R)}{10^4}},
+  \qquad
+  t_{\mathrm{hold}} \coloneqq \frac{1}{\lambda_{\mathrm{fast}} - \lambda_{\mathrm{slow}}},
+  \qquad
+  \tau_{\mathrm{buf}} \coloneqq t_{\mathrm{hold}}\lambda_{\mathrm{fast}} + 101.
+\end{equation}
+Here $\lambda_{\mathrm{slow}} = \lambda_1(10)$ and $\lambda_{\mathrm{fast}} = \lambda_1(26)$ are the unit-source lapse rates, so $\tau_{\mathrm{buf}}$ adds a $+1$ buffer over the withheld unbuffered threshold after $100$ transport units.
+A $100$-unit source swap, second hold $t_{\mathrm{hold}}$, and $100$-unit centering then complete before finish time $t_{\mathrm{finish}} = 203 + t_{\mathrm{hold}}$.
+Whereas the unbuffered Newtonian clock schedule remains withheld because its source-off trigger fires before transport arrives (\cref{prop:s4_buffered_clock}), the buffered schedule enforces a strict post-arrival window across all $b \in [0, 1]$:
+\begin{equation}\label{eq:clock_window}
+  t_{\mathrm{trig}} \in \left(\frac{3}{8},\, 2\right],
+  \qquad
+  t_{\mathrm{trig}} + 200 + t_{\mathrm{hold}} < t_{\mathrm{finish}}.
+\end{equation}
+
+\begin{proposition}[Buffered post-arrival clock timing; \gtag{S+E}]\label{prop:buffered_clock_r5}
+On the same calibrated Newtonian source as \cref{thm:bmv_negativity}, the buffered clock schedule satisfies four guarantees:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Formal lapse law and physical unit-source rates:} The formal identity $\lambda_b(R) = \sqrt{1 + 2b\Phi_1(R)/10^4}$ holds for every real $b, R$ under the square-root convention extended by $0$ on negative arguments (without asserting a physically real rate at nonphysical couplings or $R \le 0$).
+  On the physical unit-source radii $R = 10$ and $R = 26$, the radicands are strictly positive, yielding $0 < \lambda_{\mathrm{slow}} < \lambda_{\mathrm{fast}} < 1$ and positive hold duration $t_{\mathrm{hold}} > 0$.
+  \item \emph{Pre-arrival guard, post-arrival window, and completion bound:} Index the four local clocks by laboratory $i \in \{0, 1\}$ and local gate $j \in \{0, 1\}$, evaluated in each control-qubit sector $k \in \{0, 1\}$.
+  For every coupling $b \in [0, 1]$ and every tuple $(k, i, j)$, every partial first hold ($\tau_{\mathrm{hold}} \le t_{\mathrm{hold}}$) and partial transport offset ($\tau_{\mathrm{tr}} \le 100$) stays strictly below the buffered threshold $\tau_{\mathrm{buf}} = t_{\mathrm{hold}}\lambda_{\mathrm{fast}} + 101$.
+  Consequently, $(0, 3/8]$ remains trigger-free, every trigger instant $t_{\mathrm{trig}}$ lies in $(3/8, 2]$, and completion satisfies the strict inequality $t_{\mathrm{trig}} + 100 + t_{\mathrm{hold}} + 100 < t_{\mathrm{finish}}$.
+  \item \emph{Unit-source order reversal:} At $b = 1$, trigger instants equal $t_{\mathrm{trig}} = 1$ when the control bit matches the gate index ($k = j$) and $t_{\mathrm{trig}} = 2$ otherwise ($k \neq j$), and the arrival-ordered unitary equals the crossed apparatus's temporal operation identically.
+  \item \emph{Source-off simultaneous arrival and preserved trusted gates:} At $b = 0$, all four clocks trigger simultaneously at the common post-arrival instant $1 - t_{\mathrm{hold}}(1 - \lambda_{\mathrm{fast}}) \in (3/8, 1)$.
+  Under the fixed local tie-breaking order, the arrival-ordered dynamics implements the fixed ordered gate product of branch~$0$ across every control sector while preserving the trusted laboratory gates.
+\end{enumerate}
+\end{proposition}
+
+Put simply, shared coupling $b$ keeps every trigger inside $(3/8, 2]$ (strictly after $3/8$, attaining $2$ at $b = 1$) across $b \in [0, 1]$ with intact source-off gates in fixed branch-$0$ order, contrasting with the withheld unbuffered schedule (\cref{prop:s4_buffered_clock}).
+
+\subsection{Depolarized temporal CHSH visibility threshold}\label{subsec:depolarized_chsh}
+
+Within Block~1, visibility $v$ enters independently of $(b, T_p)$ to model depolarization of the temporal Bell witness.
+Starting from the trace-$1/2$ selected branch-$0$ temporal state $\rho_{\mathrm{br}}$ of \cref{thm:crossed_setup} (branch probability $1/2$, conditional CHSH score $-2\sqrt{2}$), we form $v\rho_{\mathrm{br}} + (1 - v)\rho_{\mathrm{mix}}$ with the trace-$1/2$, zero-CHSH maximally mixed branch $\rho_{\mathrm{mix}} = \frac{1}{8}I_4$.
+The declared temporal detector requires both branch probability $\ge 1/100$ and error-adjusted score $\lvert\mathcal{S}_{\mathrm{CHSH}}\rvert - 1/100 > 2$, separating the algebraic real-$v$ formula from the sharp nonnegative detection threshold.
+
+\begin{theorem}[Probability-gated depolarized temporal CHSH detection; \gtag{S+E}]\label{thm:depolarized_chsh}
+Under the declared temporal detector thresholds (branch-probability sensitivity $1/100$, score error $1/100$):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Unrestricted real-$v$ branch identity:} For every real $v \in \mathbb{R}$, the depolarized branch preserves probability $1/2$ and exact signed conditional CHSH score $\mathcal{S}_{\mathrm{CHSH}}(v) = -2\sqrt{2}\,v$ (magnitude $2\sqrt{2}\lvert v\rvert$), with $v \in [0, 1]$ giving the physical convex benchmark.
+  \item \emph{Sharp nonnegative visibility equivalence:} For every $v \ge 0$, simultaneous satisfaction of the branch-probability gate ($\ge 1/100$) and the error-adjusted Bell violation ($\lvert\mathcal{S}_{\mathrm{CHSH}}(v)\rvert - 1/100 > 2$) holds if and only if
+  \begin{equation}\label{eq:chsh_threshold}
+    v > v_* \coloneqq \frac{2 + 1/100}{2\sqrt{2}} = \frac{201}{200\sqrt{2}} \approx 0.71064.
+  \end{equation}
+  \item \emph{Strict boundary, positive witness, and low-probability control:} At exact equality $v = v_*$, the detector does not fire, whereas $v = 3/4$ achieves certified detection.
+  Separately, scaling the $v = 1$ selected branch by $99/5000$ produces a branch with probability $99/10^4 < 1/100$ that fails detection even at maximal score $\mathcal{S}_{\mathrm{CHSH}} = -2\sqrt{2}$.
+\end{enumerate}
+\end{theorem}
+
+Concretely, nonnegative visibility fires the detector strictly above $v_* \approx 0.711$, whereas negative $v$ (such as $v = -1$ by Item~1) or branch probability below $1/100$ breaks the equivalence (\cref{fig:calibrated_regions}(b)).
+
+\subsection{Environmental classical--quantum strain noise and two-frequency disjointness}\label{subsec:cq_two_freq}
+
+Turning to the independent Block~2 environmental CQ geodesic-deviation benchmark~\citep{Oppenheim2023_1982,Hirotani2026_9230}, why can two individually feasible frequency measurements exclude an entire parameter family jointly?
+For a fixed environmental tuple $(d_0, m_p, \mu) \in \mathbb{R}_{>0}^3$ ($G_N = 1/m_p^2$), the strain power spectral density takes the algebraic linear-plus-inverse form
+\begin{equation}\label{eq:cq_psd_decomp}
+  S_h(\Omega) = A_{\mathrm{CQ}}(\Omega, \mu)\, d_0 + \frac{B_{\mathrm{CQ}}(\Omega, \mu, m_p)}{d_0} \qquad (\Omega \ge 2\mu),
+\end{equation}
+and vanishes identically on the sub-threshold band $\Omega \le 2\mu$.
+Both coefficients carry the source threshold factor $(\Omega^2 - 4\mu^2)^{3/2}$:
+\begin{equation}\label{eq:cq_coeffs}
+  \begin{aligned}
+    A_{\mathrm{CQ}}(\Omega, \mu) &= \frac{64(3\Omega^4 + 4\mu^2\Omega^2 + 6\mu^4)(\Omega^2 - 4\mu^2)^{3/2}}{315\pi^2\Omega^4}, \\
+    B_{\mathrm{CQ}}(\Omega, \mu, m_p) &= \frac{512(\Omega^2 + \mu^2)(\Omega^2 - 4\mu^2)^{3/2}}{45 m_p^4 \mu^2 \Omega^4},
+  \end{aligned}
+\end{equation}
+so $A_{\mathrm{CQ}} = B_{\mathrm{CQ}} = 0$ at $\Omega = 2\mu$ and $A_{\mathrm{CQ}}, B_{\mathrm{CQ}} > 0$ on the strict-support domain $\Omega > 2\mu$.
+At each above-threshold frequency, imposing a finite observational upper bound $U$ at or above the arithmetic--geometric-mean (AM--GM) minimum $S_{\min}(\Omega) \coloneqq 2(A_{\mathrm{CQ}} B_{\mathrm{CQ}})^{1/2}$ forces a two-sided trade-off.
+Large $d_0$ elevates the decoherence term $A_{\mathrm{CQ}} d_0$ while small $d_0$ elevates the classical-diffusion term $B_{\mathrm{CQ}}/d_0$, squeezing $d_0$ into a finite compatible interval around $(B_{\mathrm{CQ}}/A_{\mathrm{CQ}})^{1/2}$.
+
+Because $d_0$ is shared across frequencies while $(B_{\mathrm{CQ}}(\Omega,\mu,m_p)/A_{\mathrm{CQ}}(\Omega,\mu))^{1/2}$ shifts with $\Omega$, normalizing each bound to its own minimum via $U_k = u\,S_{\min}(\Omega_k)$ cancels $m_p^{-4}$ in endpoint ratios.
+Under fixed dimensional bounds, varying $m_p$ shifts $u$ and varying $\mu$ can move frequencies into the zero-support band; two individually feasible bounds can therefore admit no common $d_0 > 0$.
+
+\begin{theorem}[Environmental CQ AM--GM floor and two-frequency joint rejection; \gtag{S+E}]\label{thm:cq_two_freq}
+For the decoupled environmental strain-noise block $(d_0, m_p, \mu)$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Strict-support AM--GM minimum and compatible interval:} Whenever $\Omega > 2\mu$ and $\mu, m_p > 0$, as a function of $d_0 > 0$ the spectrum $S_h(\Omega)$ attains its unique positive minimum $S_{\min}(\Omega) = 2(A_{\mathrm{CQ}} B_{\mathrm{CQ}})^{1/2}$ at $d_0 = (B_{\mathrm{CQ}}/A_{\mathrm{CQ}})^{1/2}$.
+  Every upper bound $U < S_{\min}(\Omega)$ uniformly rejects all $d_0 > 0$ (witnessed at $U = (9/10)\,S_{\min}(100)$ for $\mu = 30, m_p = 1$).
+  For every $U \ge S_{\min}(\Omega)$, setting $u = U / S_{\min}(\Omega) \ge 1$ yields the exact compatible interval $S_h(\Omega) \le U \iff d_0 \in [d_-(\Omega, u), d_+(\Omega, u)]$, where
+  \begin{equation}\label{eq:cq_dpm}
+    d_\pm(\Omega, u) = \sqrt{\frac{B_{\mathrm{CQ}}(\Omega,\mu,m_p)}{A_{\mathrm{CQ}}(\Omega,\mu)}}\;\bigl(u \pm \sqrt{u^2 - 1}\bigr),
+  \end{equation}
+  collapsing to unique $d_0 = (B_{\mathrm{CQ}}/A_{\mathrm{CQ}})^{1/2}$ at $u = 1$ (witnessed at $\Omega = 100, \mu = 30, m_p = 1$, where $(100^2 - 4\cdot 30^2)^{1/2} = 80$).
+  \item \emph{Two-frequency joint disjointness:} Fix $\mu = 30$, frequencies $\Omega_1 = 100$ and $\Omega_2 = 300$, and shared dimensionless margin $u = 13/12$ ($U_k = (13/12)\,S_{\min}(\Omega_k)$), abbreviating $A_{\mathrm{CQ},k} \coloneqq A_{\mathrm{CQ}}(\Omega_k, 30)$, $B_{\mathrm{CQ},k} \coloneqq B_{\mathrm{CQ}}(\Omega_k, 30, m_p)$, and $d_\pm(\Omega_k) \coloneqq d_\pm(\Omega_k, 13/12)$.
+  For every Planck-mass parameter $m_p > 0$, each single-frequency compatible interval
+  \[
+    \bigl[d_-(\Omega_k),\, d_+(\Omega_k)\bigr]
+    = \left[\frac{2}{3}\sqrt{\frac{B_{\mathrm{CQ},k}}{A_{\mathrm{CQ},k}}},\; \frac{3}{2}\sqrt{\frac{B_{\mathrm{CQ},k}}{A_{\mathrm{CQ},k}}}\right]
+  \]
+  is nonempty, yet
+  \begin{equation}\label{eq:cq_two_freq_disjoint}
+    d_+(300) < d_-(100), \qquad
+    \left(\frac{d_-(100)}{d_+(300)}\right)^2 = \frac{1{,}152{,}784}{673{,}569} > 1.
+  \end{equation}
+  This forces joint rejection over all $d_0 > 0$: the strict inequality is proved in Lean at arbitrary $m_p > 0$ (instantiated at $m_p = 1$), while the $m_p$-independent rational squared ratio is corroborated by exact symbolic computation.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sub-threshold and alternative-noise controls; \gtag{S+E}]\phantomsection\label{rem:cq_controls}
+On the sub-threshold band $\Omega \le 2\mu$, $S_h(\Omega) = 0$ identically, so sub-threshold tuples survive whenever the observation region contains $0$ (at $\Omega = 100, \mu = 50, m_p = 1$ with observed $S_h(100) = 0$ and unconstrained $\Omega_2 = 300$, both $d_0 = 1$ and $d_0 = 2$ survive, leaving $d_0 \le 1$ unresolved).
+Separately, for every comparator $\kappa$, a compatible non-environmental noise model on its positive-strain row satisfies $\cGPT$ classicality with PSD $3/10^8$ at $\Omega = 100$ under the geodesic-deviation and nonstationary Fourier-covariance spectral law (outside~\eqref{eq:cq_psd_decomp}, distinct from stationary detector PSD conventions).
+This confirms that excluding the environmental CQ family never rules out alternative noise mechanisms universally (without claiming survival under every environmental exclusion datum).
+\end{remark}
+
+\paragraph{Calibrated raw-record classifiers.}
+Calibrated rational intervals $[I_{\min}, I_{\max}]$ feed the scalar and temporal classifiers at the thresholds of \cref{tab:s4_thresholds}.
+Notably, raw-record negative strain classification is inclusive ($I_{\max} + 10^{-48} \le 10^{-46}$), distinct from strict below-sensitivity ($S_h(100) < 99/10^{48}$), and temporal classification requires temporal readiness to be enabled.
+
+\begin{proposition}[Calibrated raw-record classifier returns; \gtag{S+E}]\label{prop:cq_classifiers}
+The following returns connect \cref{sec:calibrated_regions}'s calibrated intervals directly to Stage~4's declared scalar and temporal classifiers (force threshold $1/40 \pm 1/1000$, positive $> 26/1000$; strain sensitivity $10^{-23}$, PSD threshold $10^{-46} \pm 10^{-48}$ at $\Omega = 100$):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Four scalar-classifier implications:}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+    \item Any rational interval $[I_{\min}, I_{\max}]$ enclosing the crossed-apparatus force signal ($1$) with $I_{\min} > 26/1000$ ($1/40 + 1/1000$) certifies positive force classification and threshold compatibility.
+    \item Any $[I_{\min}, I_{\max}]$ enclosing environmental $S_h(100)$ with $I_{\max} + 10^{-48} \le 10^{-46}$ certifies negative strain classification, threshold compatibility, and $S_h(100) \le 99/10^{48}$.
+    \item Without assuming enclosure, for fixed $\mu, m_p > 0$ with $2\mu < 100$ and $99/10^{48} < 2\sqrt{A_{\mathrm{CQ}}(100,\mu) B_{\mathrm{CQ}}(100,\mu,m_p)}$, no interval with $I_{\max} + 10^{-48} \le 10^{-46}$ encloses $S_h(100)$ for any environmental tuple matching $(\mu, m_p)$.
+    \item The singleton $[99/10^{48}, 99/10^{48}]$ yields inclusive negative classification and threshold compatibility, whereas $S_h(100) = 99/10^{48}$ violates the strict below-sensitivity predicate ($S_h(100) < 99/10^{48}$).
+  \end{enumerate}
+  \item \emph{Readiness-gated temporal classifier return:} When temporal readiness is enabled, the calibrated crossed-apparatus branch enclosures ($[1/2, 1/2]$ branch probabilities, $[28/10, 29/10]$ branch-$0$ score magnitude, $[0, 0]$ branch-$1$ score) yield positive temporal classification (disabled readiness yields unknown). Enclosing $m_*$ with those intervals separately certifies semantic positive temporal compatibility.
+\end{enumerate}
+\end{proposition}
+
+In summary, calibrated bounds exclude the environmental CQ family below $S_{\min}$ or jointly at $u = 13/12$ and feed Stage~4's classifiers, while sub-threshold bands survive when $0$ is admitted and a separate non-environmental witness persists (\cref{fig:calibrated_regions}(c)).
+
+\Cref{fig:calibrated_regions}(c) illustrates the stability of two-frequency disjointness across dimensionless margins $u \ge 1$ (rendered numerically from~\eqref{eq:cq_coeffs} at $m_p = 1, \mu = 30$, distinct from the exact Lean proof of $d_+(300) < d_-(100)$ and the exact symbolic ratio $1{,}152{,}784 / 673{,}569 > 1$).
+Single-frequency exclusion covers $u < 1$, unique minima survive at $u = 1$, and strict joint disjointness persists throughout $1 \le u < u_{\mathrm{meet}} \approx 1.149$ (including our benchmark slice $u = 13/12 \approx 1.083$).
+At exact equality $u = u_{\mathrm{meet}}$, the two closed compatible intervals meet at one shared endpoint (singleton joint compatibility), and positive-width overlap appears strictly above $u_{\mathrm{meet}}$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_calibrated_regions.pdf}
+  \caption{Prospective compatible parameter sets across the Cartesian-decoupled source--interferometer--clock and classical--quantum strain-noise blocks (\cref{thm:bmv_negativity,thm:depolarized_chsh,thm:cq_two_freq}, \gtag{S+E}; badges: Box~\ref{box:evidence_legend}). \textbf{(a)} Ideal two-qubit BMV negativity $\mathcal{N}(\phi) = \frac{1}{2}\lvert\sin(\phi/2)\rvert$ showing $2\pi$ recurrence ($\mathcal{N} = 0$ unresolved without force calibration) and weak-phase floor defeat. \textbf{(b)} Branch-probability-gated depolarized temporal CHSH score $Y(v) = 2\sqrt{2}\lvert v\rvert - 1/100$ vs.\ Bell bound $2$ with strict threshold $v_* = 201/(200\sqrt{2})$ and low-probability control ($p = 99/10^4$). \textbf{(c)} Log-scale compatible $d_0$ bands ($m_p = 1, \mu = 30$) for $\Omega_1 = 100$ and $\Omega_2 = 300$: strictly disjoint at $u = 13/12$ for all $m_p > 0$, touching at $u_{\mathrm{meet}} \approx 1.149$, and overlapping above $u_{\mathrm{meet}}$ (sub-threshold $\Omega \le 2\mu$ and alternative-noise controls persist).}
+  \label{fig:calibrated_regions}
+\end{figure}
+
+\subsection{Near-term experimental landscape and realization priorities}\label{subsec:exp_landscape}
+
+Prioritizing near-term experimental feasibility ranks classical--quantum noise and spectral-diffusion tests ahead of full gravitationally induced entanglement (\cref{tab:exp_landscape}), while both external tracks connect directly to the formal controls of \crefrange{sec:robust_crossed}{sec:calibrated_regions}.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Prioritized near-term experimental landscape connecting external bounds and proposals to our formal controls (\cref{subsec:exp_landscape}; all external results stay separate from our zero-data benchmarks).}
+  \label{tab:exp_landscape}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.3cm} X @{}}
+    \toprule
+    \textbf{Track (Horizon)} & \textbf{Executed Bounds / Precursors} & \textbf{Prospective Proposals} & \textbf{Link to Formal Controls} \\
+    \midrule
+    CQ noise \& strain PSD (near-term) & Spacetime-diffusion bound $\ge 15$ decades tighter~\citep{Janse2024_8912}; LISA Pathfinder + FLRW~\citep{Oppenheim2026_5375}; sub-mm floor~\citep{Braccini2026_8148}; torque spectrum~\citep{Mohanta2026_6096}. & mK torsion~\citep{Angeli2026_3030}; coupled coherent sources~\citep{Kryhin2025_9105}; minimal Galilean floor~\citep{Fabiano2026_6075}; GW strain~\citep{Hirotani2026_9230}. & Two-frequency $d_0$ disjointness (\cref{thm:cq_two_freq}) + sub-threshold / alternative-noise controls. \\
+    \addlinespace[3pt]
+    GIE / BMV / QGEM (longer-term) & $90\,\mathrm{mg}$ gold spheres ($400\,\mu\mathrm{m}$ surface)~\citep{Westphal2021_9546}; $0.4\,\mathrm{mg}$ aN levitated~\citep{Fuchs2024_3545}; $<2\,\mathrm{pm}$ $2$-mode cooling~\citep{Uitenbroek2026_8479}; $>3\times$ coherence length~\citep{Rossi2025_1264}; $11\,\mathrm{dB}$ squeezing~\citep{Kremer2026_2833}. & Nanodiamond interferometry~\citep{Bose2025_9218,Bose2025_1586}; levitated-particle + nuclear clock~\citep{Tobar2026_8313}. & Two-radius calibration (\cref{subsec:bmv_negativity}, aligning with~\citep{Braccini2026_8148}) + active preparation controls (\cref{sec:interventions_transfer}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Classical--quantum noise and strain-spectrum tests.}
+Existing force-noise and gravitational-wave bounds already squeeze continuous Markovian classical--quantum models along single bands, setting the stage for our two-frequency exclusion lever (\cref{thm:cq_two_freq}, \cref{tab:exp_landscape}).
+Consistent hybrid dynamics trade quantum coherence against spacetime diffusion~\citep{Oppenheim2023_1982}.
+Force-noise bounds from atoms to kilogram test masses tighten spacetime diffusion by $\ge 15$ orders of magnitude below initial explicit bounds~\citep{Janse2024_8912}.
+Linearized stochastic-mode analyses compare Newtonian-potential PSD against Laser Interferometer Space Antenna (LISA) Pathfinder excess noise to constrain one coupling combination~\citep{Oppenheim2026_5375}.
+In the same analysis, cosmological stochastic gravitational-wave energy-density bounds in an FLRW background constrain a second coupling combination.
+
+For continuous Markovian classical--quantum theories, short-range gravity tests restrict gravitational-strength changes to below the millimeter scale, implying an acceleration-noise floor roughly five orders of magnitude beneath LISA Pathfinder's sensitivity~\citep{Braccini2026_8148}.
+Calibrated torsion-balance analyses separate deterministic torque templates from frequency-resolved residual spectra, giving a conservative white-noise torque-diffusion bound ($\lesssim 2.4 \times 10^{-23}\,\mathrm{N}^2\,\mathrm{m}^2\,\mathrm{s}$ from Yan~\emph{et~al.} at $2.5\,\mathrm{mHz}$), whereas colored or non-Markovian models require the full residual spectrum~\citep{Mohanta2026_6096}.
+
+Near-term experimental proposals expand this track along several fronts.
+Millikelvin torsion-pendulum protocols target the linearized classical-gravity diffusion lower bound without requiring macroscopic quantum superpositions~\citep{Angeli2026_3030}.
+Complementary proposals pursue cross-correlated motion of coherent gravitating source masses~\citep{Kryhin2025_9105} and minimal-noise thresholds across non-entangling models that have a Galilean-invariant nonrelativistic limit and reproduce Newtonian interactions on average~\citep{Fabiano2026_6075}.
+Geodesic-deviation strain analyses further show that the original Oppenheim model can be tested at current gravitational-wave detector sensitivity, alongside separate strain-spectrum analyses for modified and environment-induced classical--quantum models~\citep{Hirotani2026_9230}.
+
+Within this track, \cref{thm:cq_two_freq} highlights a complementary multi-frequency lever when shared $d_0$ governs the above-threshold environmental strain spectrum~\eqref{eq:cq_psd_decomp}.
+At $\mu = 30$, $\Omega_1 = 100$, $\Omega_2 = 300$, and $u = 13/12$, two individually feasible bounds force disjoint compatible $d_0$ intervals uniformly for every $m_p > 0$, whereas looser bounds above $u_{\mathrm{meet}}$ overlap.
+Simultaneously, our sub-threshold ($\Omega \le 2\mu$) and alternative-noise controls (\hyperref[rem:cq_controls]{Remark in \cref{subsec:cq_two_freq}}) underscore that frequency-resolved bounds exclude only the declared environmental spectral family and calibration band, never arbitrary alternative noise mechanisms or all classical-gravity models universally.
+
+\paragraph{Gravitationally induced entanglement precursors.}
+Full gravitationally induced entanglement experiments remain longer-term milestones, though mechanical precursors continue to narrow the mass--coherence gap (\cref{tab:exp_landscape}).
+On the gravitational-sensing side, miniature torsion balances and superconducting magnetic traps have resolved Newtonian coupling down to $90\,\mathrm{mg}$ gold spheres ($400\,\mu\mathrm{m}$ minimal surface separation~\citep{Westphal2021_9546}) and $0.4\,\mathrm{mg}$ levitated masses at attonewton forces ($Q > 10^7$ at $26.7\,\mathrm{Hz}$~\citep{Fuchs2024_3545}).
+Feedback cooling has reached $< 2\,\mathrm{pm}$ and $< 10\,\mathrm{mK}$ across two translational modes on milligram sensors~\citep{Uitenbroek2026_8479}.
+On the quantum-control side, an optically levitated solid-state nanosphere achieved ground-state-cooled motional delocalization to more than three times its initial coherence length~\citep{Rossi2025_1264}.
+Separately, an optically levitated silica nanoparticle at room temperature achieved $11\,\mathrm{dB}$ quadrature squeezing below vacuum fluctuations in $250\,\mathrm{ns}$ on an $800\,\mathrm{kHz}$ librational mode using an inverted optical potential~\citep{Kremer2026_2833}.
+These precursors point toward micron-scale spin-based nanodiamond interferometry~\citep{Bose2025_9218,Bose2025_1586} and hybrid micrometer-scale levitated-particle and nuclear-clock probes of relativistic active gravitational mass~\citep{Tobar2026_8313}.
+
+\paragraph{Two design lessons for prospective experiments.}
+Two concrete lessons connect our framework to these roadmaps:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Independent force-scale calibration:} Our two-radius calibration (\cref{subsec:bmv_negativity}), calibrating a shared scaling parameter on an assumed inverse-radius potential rather than testing arbitrary distance laws, aligns with the force-suppression test in a recent continuous Markovian classical--quantum bound~\citep{Braccini2026_8148}. In that analysis, entangling masses separated by a plane requires separation-scale density smearing, weakening the Newtonian force by an order of magnitude. Force measurements at the operating separation accurate to tens of percent exclude that mechanism whenever they rule out the predicted suppression.
+  \item \emph{Active preparation controls:} Our passive join-decision floor (\cref{thm:s4_passive_floor}) and our sufficient active-intervention isolation and calibrated escape on the crossed-apparatus pair (\cref{sec:robust_crossed,sec:interventions_transfer}) motivate pairing passive witnesses with active-preparation checks and calibrated readout intervals. These supply concrete design controls rather than a universally necessary architecture.
+\end{enumerate}
+
+\paragraph{Provenance-gated empirical audit (all Section~\ref{sec:calibrated_regions} benchmarks).}
+% gloss: provenance-gated admissibility
+Translating any prospective benchmark in \crefrange{subsec:bmv_negativity}{subsec:cq_two_freq} into an empirical claim requires \emph{provenance-gated admissibility} (\gtag{S}): a four-field declared audit demanding an empirical-source domain tag, data not flagged as normalized-model-only, independent laboratory calibration, and verified source identity.
+Four formal controls bound its reach (all $16$ benchmark controls archived in \cref{app:ext_controls}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Tag invariance:} Relabeling the domain tag as empirical leaves raw-record classification and signal enclosure invariant across every raw record and every model.
+  \item \emph{Synthetic relabeling witness:} A concrete synthetic normalized force record relabeled as empirical carries the empirical tag yet fails the remaining three fields (and fails unit-force enclosure on the half-strength exchanged model). This witness does not imply that arbitrary empirical relabelings necessarily fail the declared audit.
+  \item \emph{Symbolic protocols excluded:} Every outcome of both baseline symbolic protocol families (prescribed-record and empirical entanglement-sampling) stays outside the empirical-source domain, and all $1{,}215$ symbolic rows remain inconclusive.
+  \item \emph{Scope boundary:} The gate audits declared provenance premises rather than automatically detecting fabricated metadata.
+\end{itemize}
+All external bounds and proposals here stay strictly distinct from the zero-laboratory-data benchmarks of \cref{thm:bmv_negativity,prop:buffered_clock_r5,thm:depolarized_chsh,thm:cq_two_freq}, leaving the physical nature of gravity unsettled until independent laboratory data pass the declared audit gates and discriminate among competing physical mechanisms.
+
+Having completed the tabletop obstructions, active interventions, frame-transfer rules, and prospective benchmarks (\crefrange{sec:underdetermination}{sec:calibrated_regions}), we now summarize in \cref{sec:foundations_s01} the consumed operational and dynamical substrates that anchor them.

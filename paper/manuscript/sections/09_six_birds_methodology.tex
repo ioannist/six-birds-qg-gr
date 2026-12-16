@@ -1,0 +1,53 @@
+% lint: program begin
+\section{How Six Birds Mapped the Program}\label{sec:six_birds}
+
+\Crefrange{sec:setup}{sec:foundations_s01} and \cref{app:stages03_formal} state every theorem, counterexample, and prospective benchmark in standard quantum-foundations and gravitational-physics language without requiring prior familiarity with Six Birds, aside from one optional methodological note in \cref{fig:layers}'s caption.
+Full proof outlines, auxiliary controls, and machine-checked proofs appear across \crefrange{app:proofs}{app:concordance} and the companion Lean~4 development.
+This section is interpretive rather than a new mathematical derivation.
+Following the convention of marking heuristic methodology alongside the results that license and limit it~\citep{Tsiokos2026Leverage}, we summarize how Six Birds organized the five-stage program and its falsification extension~\citep{Tsiokos2026Emergence,Tsiokos2026WhyMath,Tsiokos2026Leverage}.
+
+\subsection{Three organizing concepts}\label{subsec:sb_concepts}
+
+Only three concepts from the Six Birds literature are needed to explain how this study's architecture and negative controls were mapped:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Coarse-graining lenses and idempotent packaging}~\citep{Tsiokos2026Emergence}: a composite state space $Z$ is described through a coarse-graining lens $q : Z \to O$ paired with a packaging (completion) operator.
+  For an exact idempotent closure operator, fixed points select stable effective objects; for an approximately idempotent dynamical map, a small total-variation idempotence defect bounds only the change upon reapplication rather than forcing exact stabilization.
+  In our physics interface (\cref{sec:setup}), the quantum and gravitational descriptions $q_Q$ and $q_G$ act as two competing coarse-graining lenses over one operational state space $Z$.
+  Stage~0 begins with an operator-algebra code where the geometric center is still a common coarsening (meet) of the two wedge readouts (\cref{thm:oaqec}).
+  That limitation motivated replacing the Hilbert-space premise in Stage~1 with an independent operational state space where neither parent presupposes the other (\cref{thm:l0_bloch}).
+  \item \emph{Strict definability extension beyond a fixed lower closure}~\citep{Tsiokos2026Emergence}: iterating one exact idempotent packaging (completion) operator saturates after one step, so genuinely new observational structure requires refining what is definable beyond the lower closure.
+  Returning to \cref{fig:layers}, Column~1 (One-Sided Shadow) stays inside a single lower readout's factorization, whereas Column~2 (Strict Join) exhibits a budget-funded strict definability extension beyond $(q_Q, q_G)$, comparison, and schedule.
+  Distinct from Column~3 (Direct-Interaction Foreclosure on direct rows), Column~4 (Unclassified Residual) separates two mechanisms of certificate failure on non-direct rows that do not themselves entail a strict definability extension.
+  % gloss: non-descent
+  \item \emph{Non-descent and leverage-certificate accounting}~\citep{Tsiokos2026WhyMath,Tsiokos2026Leverage}: \emph{non-descent} denotes either failure of an upper-layer observable to factor through a lower readout $q$ or failure of an upper-layer update $U$ to induce a lower map $U^\sharp$ obeying $q \circ U = U^\sharp \circ q$.
+  In the leverage-layer method~\citep{Tsiokos2026Leverage}, a closure certificate (an ambient witness deriving the target from an ambient law) can still be circular if it smuggles the target into applicability or into its construction.
+  A leverage certificate therefore adds an oracle-free declared dependency record and a declared ambient law: a proved premise bundle whose labels lie in the record's law set and whose derivation supplies the certificate's law.
+  Separately, finite acyclic obligation ladders (non-circular trees of sub-obligations from premises to conclusion) compose such certificates, while diagnosis separates information obstructions (split pairs) from construction obstructions and audits circularity, leakage, and non-transfer failure modes.
+\end{enumerate}
+
+\subsection{Two concrete payoffs in this study}\label{subsec:sb_payoffs}
+
+Two structural choices in \crefrange{sec:underdetermination}{sec:interventions_transfer} show how this discipline shaped the proofs, without claiming general methodological completeness:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Separating double-shadow exclusion from strict joins:} Distinguishing sibling readouts from combined-parent strictness (\cref{thm:crossed_setup}) and full semantic join certificates (\cref{def:setup_classes}) blocked conflating double-shadow exclusion with strict-join discovery. This led directly to the mediator-locked twin $m_{\mathrm{twin}}$ (\cref{thm:restricted_twin}, Column~4(a) of \cref{fig:layers}) and to the universal $810$-row same-record unclassified theorem (\cref{thm:s4_810_unclassified}).
+  \item \emph{Auditing split pairs, leakage, and circularity before claiming detections:} Testing information obstructions first surfaced the passive join-decision floor $\ge 1/2$ (\cref{thm:s4_passive_floor}), the steep interpolator barrier (\cref{prop:steep_interpolator}), and the third-model survivor when readout intervals are omitted (\cref{thm:interventional_adequacy}). It likewise surfaced the non-transfer counterexamples (\cref{prop:frame_counterexamples}) and the withheld pre-arrival clock failure (\cref{prop:s4_buffered_clock}).
+\end{enumerate}
+
+\subsection{Boundary of the methodology and upstream attribution}\label{subsec:sb_boundary}
+
+The limits of this methodological reading are stated explicitly alongside its payoffs~\citep{Tsiokos2026Leverage}.
+Six Birds supplies heuristic organization, interface vocabulary, and declared dependency bookkeeping; it does not furnish a universal discovery procedure, guarantee that a leverage layer exists, or verify true semantic provenance.
+In particular, dependency accounting checks only the declared records it is given and cannot mechanically detect an undeclared oracle.
+It never substitutes for any self-contained physics proof, counterexample, exact symbolic check, or Lean~4 kernel verification.
+Every mechanized result in \crefrange{sec:setup}{sec:foundations_s01} and \cref{app:stages03_formal} stands strictly on its own Lean~4 definitions and standard logical axioms, separate from our exact-code corroborations and our \grade{Reviewed-analysis} and \grade{Written-only} entries.
+
+Upstream mathematical ownership, local mechanization, direct formal imports, and sibling boundaries stay strictly demarcated (full provenance breakdown in \cref{app:verification}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Six Birds Foundations VIII}~\citep{Tsiokos2026FoundationsVIII} supplies the split-pair factorization normal form (Part~I, Section~4; proved locally in Lean for \cref{prop:package_foreclosure,thm:robust_exclusions}). It also supplies the reached-tower exact route, sharp product, and multirung telescoping bounds (Part~III, Sections~17 and~22; \cref{prop:jensen_switch,prop:d3_d4}; imported via the rational library plus a real-valued port bridged to our models).
+  \item \emph{Six Birds Verified XIV}~\citep{Tsiokos2026VerifiedXIV} supplies the directly imported transcript target-distance definition and erasure/corruption decoder threshold equivalences under correlated blind spots (Sections~3, 5, and~6; \cref{subsec:s4_acquisition,thm:schur_mediation}).
+  \item \emph{Additional vendored libraries and boundaries:} Four further libraries (adequacy residuals, operator pinching, locality/descent repair from \emph{Six Birds Foundations IV}, and finite Born-rule accounting) require concrete model instantiation for any physical conclusion. Black-hole evaporation paradoxes, Page curves, islands, and singularity theorems belong to a separate sibling program; dynamical mediator-stability conventions in \cref{thm:d2_comparators} remain external inputs.
+\end{itemize}
+
+With the methodological framing and upstream boundaries stated, \cref{sec:scope_open} closes the main text by compiling the open problems, mixed-grade verification ledger, reproduction boundaries, and public-release scope of the complete study.
+\sectionmark{How Six Birds Mapped the Program}
+% lint: program end

@@ -1,0 +1,140 @@
+\section{Interventional Identifiability and Operational Frame Transfer}\label{sec:interventions_transfer}
+
+This section breaks the passive deadlock on $\{m_*, m_{\mathrm{twin}}\}$ via non-circular interventional records and a separate calibrated channel (\cref{subsec:interventional_records,subsec:interventional_adequacy}), then determines when splits, strictness, positive factorizations, and quantitative margins transfer across operational descriptions (\cref{subsec:frame_transfer,subsec:margin_transfer}).
+Results here carry grades \gtag{S+E} and \gtag{S}, alongside one unmechanized overlap converse (\gtag{W}) and one inherited \gtag{B} compact-family input in \cref{subsec:margin_transfer}.
+
+\subsection{Passive floors versus non-circular interventional records}\label{subsec:interventional_records}
+
+Passive four-sensor records cannot distinguish the crossed apparatus $m_*$ (\cref{thm:crossed_setup}) from its mediator-locked twin $m_{\mathrm{twin}}$ (\cref{thm:restricted_twin}), whereas our outcome-based active interventions provide one sufficient escape (\cref{fig:interventions}(a)).
+Both buffered models satisfy all $14$ four-sensor eligibility conditions, induce the identical product distribution $\mu_{m_*} = \mu_{m_{\mathrm{twin}}}$, identical raw-record decoding map, and identical acquired-outcome sets ($\ge 19/20$), decode to $r_*$, and remain compatible under both $B(r_*)$ and $B_{\mathrm{str}}(r_*)$.
+
+In \cref{fig:interventions}(a), this buffered pair sits right of the vertical divider (distinct from \cref{thm:s4_passive_floor}'s active-sourcing pairs on the left).
+Because $m_*$ holds $\JoinLab$ while $m_{\mathrm{twin}}$ fails $\JoinLab$, the pair forces its own direct passive lower bound (\gtag{S}; \cref{thm:interventional_adequacy}, proved directly rather than transferred from \cref{thm:s4_passive_floor}):
+\begin{equation}\label{eq:buffered_passive_floor}
+  \max\bigl(1 - f(\mu_{m_*}),\, f(\mu_{m_{\mathrm{twin}}})\bigr) \ge \frac{1}{2},
+  \qquad
+  \max\bigl(\mu_{m_*}(A^c),\, \mu_{m_{\mathrm{twin}}}(A)\bigr) \ge \frac{1}{2},
+\end{equation}
+for every real-valued functional $f$ and every measurable decision event $A$.
+
+The blindness of passive records reflects a structural distinction familiar from quantum causal inference~\citep{Ried2015_5036,Costa2016_7106,Allen2017_9487,Barrett2019_0726} and statistical experiment comparison~\citep{Blackwell1953,LeCam1973}.
+Passive four-sensor records probe only the coherent operating point ($\operatorname{Re}\rho_{01} = 1/2$, populations $1/2$) and therefore cannot test whether the device can also prepare a diagonal control state ($\operatorname{Re}\rho_{01} = 0$, populations $1/2$).
+
+\paragraph{Non-circular interventional records.}
+To test preparation capability without semantic labels, we augment a passive raw record $d$ into a \emph{non-circular interventional record} $d^+$ with forgetful projection $\pi_{\mathrm{base}}(d^+) = d$ (\cref{tab:record_types}; optional fields detailed in \cref{app:ext_r3}).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Summary of passive and interventional record types used in \cref{sec:interventions_transfer}.}
+  \label{tab:record_types}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.1cm} X @{}}
+    \toprule
+    \textbf{Symbol} & \textbf{Contents} & \textbf{Role on $B^+(r, d^+)$} \\
+    \midrule
+    $d$ & Passive four-sensor intervals + mechanism/comparator & Base raw record; passive floor~\eqref{eq:buffered_passive_floor} comes from equal laws $\mu_{m_*} = \mu_{m_{\mathrm{twin}}}$ ($B(r)$ is row-indexed). \\
+    \addlinespace[3pt]
+    $d^+$ & Base $d$ + optional control checks, readout intervals, metadata & General non-circular record ($\pi_{\mathrm{base}}(d^+) = d$); defines $B^+(r, d^+) \subseteq B(r)$. \\
+    \addlinespace[3pt]
+    $d^+_{\mathrm{full}}(d)$ & Enclosing $d$ + diagonal check ($h_w = 1/8$) + disjoint readout intervals & Isolates $m_*$ from $m_{\mathrm{twin}}$ and excludes $\ShadowQ, \ShadowG$ (\cref{thm:interventional_adequacy}). \\
+    \addlinespace[3pt]
+    $d^+_{\mathrm{diag}}(d, h_w)$ & Enclosing $d$ + diagonal check (rational $h_w \ge 0$), no readout intervals & Excludes $m_{\mathrm{twin}}$ for $h_w < 1/2$, but leaves a third model compatible for all $h_w \ge 0$. \\
+    \addlinespace[3pt]
+    $d^+_{\mathrm{bad}}(d)$ & Base force interval set to $[0, 1/100]$ on $r_*$ (requiring $> 26/1000 = 13/500$) & Empty compatible family $B^+(r_*, d^+_{\mathrm{bad}}(d)) = \emptyset$ (contrast control). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Compatibility with $d^+$ is \emph{judged by outcomes alone} across three active checks:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Base signal enclosure:} The projected passive record $\pi_{\mathrm{base}}(d^+) = d$ satisfies signal enclosure for $m$ (\cref{subsec:setup_classes}).
+  \item \emph{Real-coherence and population check:} Each succeeded check carries individually optional rational intervals for $\operatorname{Re}\rho_{01}$ and diagonal populations $\rho_{00}, \rho_{11}$ (ignoring the requested command label; failed attempts impose no control constraint). Compatibility requires an allowed preparation of $m$ inside every reported interval (checked existentially per reading). At \emph{acceptance half-width} $h_w \ge 0$, a succeeded diagonal-window check uses $[-h_w, h_w]$ for $\operatorname{Re}\rho_{01}$ and $[1/2 - h_w, 1/2 + h_w]$ for $\rho_{00}, \rho_{11}$. For $h_w < 1/2$, this detects departure from locked real coherence $1/2$ without excluding imaginary-coherence states such as $(\lvert 0\rangle + i\lvert 1\rangle)/\sqrt{2}$ (full dephasing certification additionally requires both quadratures).
+  \item \emph{Calibrated readout intervals:} When present, a crossed-grid block carries individually optional rational intervals $(I_{Q,00}, I_{Q,10}, I_{G,00}, I_{G,01})$ (metadata $\eta_Q, \eta_G$) and requires three reachable states $(j_{00}, j_{01}, j_{10})$. These states must obey the mandatory exact matched opposite-parent equalities $q_Q(j_{00}) = q_Q(j_{01})$ and $q_G(j_{00}) = q_G(j_{10})$ (even if some intervals are omitted), with each reported interval covering its scalar entry (\cref{thm:crossed_setup}(1)).
+\end{enumerate}
+
+Exact opposite-parent matching in item~(3) must arise from apparatus design, independent calibration, or an explicit modeling idealization; when only approximate parent matching is calibrated, one uses the separate routes of \cref{thm:robust_exclusions} (modulus-bounded or uniform-gap $s > 0$).
+Write $B^+(r, d^+) \subseteq B(r)$ for models compatible with $d^+$.
+To distinguish contradiction from unclassified survival, we track three pairwise mutually exclusive family statuses (not claiming an exhaustive trichotomy): \emph{empty} ($\mathcal{M} = \emptyset$), \emph{inhabited unclassified} ($\mathcal{M} \neq \emptyset$, zero certificates on every member), and \emph{unanimously supporting label $\ell$} ($\mathcal{M} \neq \emptyset$, every member holds $\mathrm{cert}(r, \ell, m)$).
+
+\subsection{Interventional isolation, general laws, and calibrated discrimination}\label{subsec:interventional_adequacy}
+
+Physically, under base signal enclosure, a succeeded near-zero real-coherence control outcome (balanced populations, judged by outcomes alone) separates $m_*$ from its locked twin $m_{\mathrm{twin}}$.
+Adding apparatus-covering disjoint readout intervals on exact matched opposite-parent pairs rules out both one-sided shadows across compatible models.
+We headline this structural isolation first (\cref{thm:interventional_adequacy}), then state the general quantified laws (\cref{prop:interventional_laws}) and conditional statistical corollary (\cref{cor:calibrated_alpha}).
+
+\begin{theorem}[Interventional isolation and third-model fence on $r_*$; \gtag{S+E}]\label{thm:interventional_adequacy}
+On row $r_*$, $\{m_*, m_{\mathrm{twin}}\}$ obeys its own passive floor~\eqref{eq:buffered_passive_floor} ($\ge 19/20$ acquisition, exact recovery of $r_*$, dual compatibility).
+Under base signal enclosure by any passive record $d$ covering $m_*$ (including every acquired outcome; parameters in \cref{tab:intervention_params}):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Pair isolation and shadow exclusion:} Let $d^+_{\mathrm{full}}(d)$ augment enclosing $d$ with the succeeded diagonal-window check at $h_w = 1/8$ and apparatus-covering disjoint readout intervals ($\eta_Q = 1/8, \eta_G = 1/24$) on exact matched pairs (omitting source-toggle, witness-and-recombination, and extra readings). Then $d^+_{\mathrm{full}}(d)$ admits $m_*$ and excludes $m_{\mathrm{twin}}$, unanimously supporting $\JoinLab$ on $\{m_*, m_{\mathrm{twin}}\}$. Every $m \in B^+(r_*, d^+_{\mathrm{full}}(d))$ fails both $\ShadowQ$ and $\ShadowG$, while $\{m_{\mathrm{twin}}\}$ witnesses an inhabited unclassified family on $r_*$.
+  \item \emph{Third-model fence without readout intervals:} Omitting calibrated readout intervals ($d^+_{\mathrm{diag}}(d, h_w)$) leaves a distinct third compatible model (the \emph{control-check-only survivor}, raising $m_*$'s declared query-budget capacity from $131{,}072$ to $131{,}073$) inside $B^+(r_*, d^+_{\mathrm{diag}}(d, h_w))$ for every rational $h_w \ge 0$. This witnesses non-identifiability of an unobserved capacity parameter (without claiming readout intervals bind capacities across the full compatible family).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[General monotonicity and shadow-exclusion laws; \gtag{S+E}]\label{prop:interventional_laws}
+Across arbitrary rows $r$ and interventional records $d^+$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item Dropping interventional fields via $\pi_{\mathrm{base}}$ preserves raw-record classification, $B^+(r, d^+) \subseteq B(r)$, and appending any control reading contracts $B^+(r, d^+)$ monotonically.
+  \item Strictly disjoint reported intervals $I_{G,00}, I_{G,01}$ (with mandatory matched $q_Q(j_{00}) = q_Q(j_{01})$) exclude $\ShadowQ$ for every $m \in B^+(r, d^+)$ (vacuously if empty); symmetrically, disjoint $I_{Q,00}, I_{Q,10}$ (with $q_G(j_{00}) = q_G(j_{10})$) exclude $\ShadowG$.
+  \item Any $m \in B(r)$ lacking a reachable diagonal control preparation fails $\JoinLab$; if a model's tested operating point has $\operatorname{Re}\rho_{01} = 1/2$, any succeeded control reading with coherence upper endpoint $< 1/2$ excludes its mediator-locked twin.
+  \item Foreclosure fails on every non-direct row, universal mediated-refinement exclusion fails on every comparator's all-negative weak-phase record (\cref{subsec:robust_exclusions}), and the empty, inhabited-unclassified, and label-supporting statuses are pairwise mutually exclusive.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[Conditional calibrated statistical bound; \gtag{S+E}]\label{cor:calibrated_alpha}
+Distinct from structural isolation above, suppose an externally calibrated augmented-law statistical discriminator supplies probability laws $\mu_0^+, \mu_1^+$ assigning probability $\ge 1 - \alpha$ ($\alpha \in [0, 1]$) to disjoint measurable regions $S_0, S_1$.
+Then decision event $S_0$ obeys
+\begin{equation}\label{eq:calibrated_alpha_bound}
+  \max\bigl(\mu_0^+(S_0^c),\, \mu_1^+(S_0)\bigr) \le \alpha,
+\end{equation}
+giving exact error $0$ at $\alpha = 0$.
+Assigning $\mu_0^+$ to $m_*$ ($\JoinLab$) and $\mu_1^+$ to $m_{\mathrm{twin}}$ ($\neg\JoinLab$) via a product with an externally supplied $\operatorname{Bernoulli}(1-\alpha)$ vs.\ $\operatorname{Bernoulli}(\alpha)$ coherence-window channel yields error $\le \alpha$ ($\le 1/20$ at $\alpha = 1/20$), strictly beating $1/2$ only once empirical calibration establishes $\alpha < 1/2$.
+\end{corollary}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Interventional isolation parameters and regimes on row $r_*$ \emph{under base signal enclosure} by $d$ (\cref{thm:interventional_adequacy}, \gtag{S+E}; general $h_w \ge 1/4$ overlap converse \gtag{W}). Positive membership entries require base enclosure by $d$.}
+  \label{tab:intervention_params}
+  \small
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.7cm} X @{}}
+    \toprule
+    \textbf{Record / Regime} & \textbf{Parameter Values} & \textbf{Result on $B^+(r_*, d^+)$ (under base enclosure)} \\
+    \midrule
+    Diagonal check ($h_w = 1/8$) & $\operatorname{Re}\rho_{01} \in [-1/8, 1/8]$;\; $\rho_{00},\rho_{11} \in [3/8, 5/8]$ & Admits $m_*$, excludes $m_{\mathrm{twin}}$ (locked at $1/2$) \\
+    \addlinespace[3pt]
+    Calibrated readout intervals & $\eta_Q = 1/8$ ($1$ vs.\ $0$); $\eta_G = 1/24$ ($1/3$ vs.\ $2/3$) & Excludes $\ShadowQ$ and $\ShadowG$ across all $m \in B^+(r_*, d^+_{\mathrm{full}})$ \\
+    \addlinespace[3pt]
+    Omitted readout intervals & $d^+_{\mathrm{diag}}(d, h_w)$, any rational $h_w \ge 0$ & Third model (capacity $131{,}073$ vs.\ $131{,}072$) survives \\
+    \addlinespace[3pt]
+    Half-width thresholds & $h_w < 1/4$ disjoint;\; $h_w < 1/2$ excludes $m_{\mathrm{twin}}$ & Touching at $h_w = 1/4$ and overlap at $3/8$ (\gtag{S}); converse $h_w \ge 1/4$ (\gtag{W}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_interventions.pdf}
+  \caption{Passive error floors vs.\ outcome-based interventional isolation (\cref{thm:interventional_adequacy,cor:calibrated_alpha}, \cref{tab:intervention_params}). \textbf{(a)} Both row-wise pairs (\cref{thm:s4_passive_floor}) and $\{m_*, m_{\mathrm{twin}}\}$ force passive error $\ge 1/2$. Under base enclosure, $d^+_{\mathrm{full}}$ ($h_w = 1/8$, $\eta_Q = 1/8$, $\eta_G = 1/24$) isolates $m_*$ from $m_{\mathrm{twin}}$ and excludes both shadows, while a separate calibrated channel ($\mu_0^+(S_0) \ge 1 - \alpha$, $\mu_1^+(S_0) \le \alpha$) gives error $\le \alpha$ (beating $1/2$ for $\alpha < 1/2$). \textbf{(b)} Half-width regimes for rational $h_w$: omitting readout intervals leaves a third model compatible for all $h_w \ge 0$ (Lane~A). Lane~B marks pair isolation ($h_w = 1/8$), disjointness ($[0, 1/4)$), twin exclusion ($[0, 1/2)$), touching/overlap witnesses (\gtag{S}), and the overlap converse on $h_w \ge 1/4$ (\gtag{W}).}
+  \label{fig:interventions}
+\end{figure}
+
+In plain terms, under base signal enclosure, the combined record $d^+_{\mathrm{full}}$ ($h_w = 1/8$) separates the crossed apparatus $m_*$ from its locked twin $m_{\mathrm{twin}}$ and rules out both one-sided shadows; omitting the readout intervals leaves a third compatible model.
+
+\paragraph{Why the calibrated channel beats $1/2$.}
+In the comparison-of-experiments framing of~\citet{Blackwell1953} and~\citet{LeCam1973}, passive laws on $\{m_*, m_{\mathrm{twin}}\}$ coincide, so their total-variation distance vanishes and no post-processing lowers error below $1/2$.
+At $\alpha = 1/2$, the product laws still coincide with zero total-variation distance.
+Once empirical calibration establishes $\alpha < 1/2$ under the declared label assignment ($\mu_0^+(S_0) \ge 1 - \alpha$, $\mu_1^+(S_0) \le \alpha$), the appended channel creates strictly positive total-variation distance $\lVert \mu_0^+ - \mu_1^+\rVert_{\mathrm{TV}} \ge 1 - 2\alpha > 0$ (standard statistical context distinct from Lean's bound~\eqref{eq:calibrated_alpha_bound}).
+
+\paragraph{Scope and half-width thresholds.}
+Passive signal enclosure alone supplies no statistical error reduction, \cref{cor:calibrated_alpha} provides one sufficient escape (neither unique nor necessary), and certifying $\alpha < 1/2$ remains an independent laboratory calibration obligation.
+In \cref{fig:interventions}(b), twin exclusion outlives interval disjointness ($[0, 1/2)$ vs.\ $[0, 1/4)$) because $m_{\mathrm{twin}}$'s locked coherence $1/2$ stays outside $[-h_w, h_w]$ even after $[-h_w, h_w]$ and $[1/2 - h_w, 1/2 + h_w]$ touch at $1/4$; an unmechanized converse (\gtag{W}) notes both intervals contain $1/4$ for all $h_w \ge 1/4$.
+
+\paragraph{Non-circularity and boundary controls \gtag{S}.}
+Seven additional controls (\cref{app:ext_r3}) verify that compatibility never relies on command names or hidden flags:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Command-label invariance and silent old state:} Renaming a preparation command leaves compatibility unchanged; requesting a diagonal state while reporting coherent $\operatorname{Re}\rho_{01} \in [3/8, 5/8]$ and $\rho_{00}, \rho_{11} \in [3/8, 5/8]$ remains control-reading compatible with both $m_*$ and $m_{\mathrm{twin}}$.
+  \item \emph{Failed attempts and domain tags:} Any failed control attempt satisfies control-reading compatibility vacuously (leaving base enclosure operative), and relabeling a record's provenance domain tag leaves classification and signal enclosure unchanged.
+  \item \emph{Omitted fields and empty-family contrast:} Omitting mechanism evidence forces an unresolved mechanism; unvalidated error models collapse all four observable coordinates to unknown; omitting strain spectrum on an otherwise valid record keeps valid classification with unknown strain. Setting the base force interval on $r_*$ (requiring $> 26/1000 = 13/500$) to $[0, 1/100]$ yields $B^+(r_*, d^+_{\mathrm{bad}}(d)) = \emptyset$, distinct from $\{m_{\mathrm{twin}}\}$ and label-supporting families.
+\end{itemize}
+
+Having seen how targeted interventions separate models inside one fixed operational description, we next determine when splits, combined-parent strict observables, factorizations, and quantitative margins survive translation across different operational descriptions.

@@ -1,0 +1,79 @@
+# =============================================================================
+# Public Release .gitignore (Six Birds QM-GR Unification Companion Repository)
+# =============================================================================
+# Excludes all private research audits, agentic skills/memories/prompts/logs,
+# internal planning/handoff notes, local environments, build caches, unrelated
+# workspace projects, and legacy private-path scripts/datasets so that an
+# orphan public commit contains only the clean, self-verifying public release.
+
+# --- Agentic tools, skills, memories, prompts, threads, and logs ---
+/.agents/
+/.codex/
+/.claude/
+/.gemini/
+/AGENTS.md
+/GEMINI.md
+/CLAUDE.md
+/dispatches/
+/handoffs/
+
+# --- Private audits, research plans, internal docs, and paper-prep scratch ---
+/review_2026/
+/docs/
+/open_programs/
+/paper/prep/
+/paper/README.md
+
+# --- Unrelated workspace projects and stray local files ---
+/game/
+/=
+
+# --- Local credentials, environment files, Python/Lean caches & builds ---
+/.aws/
+.env
+.env.*
+!.env.example
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+/.runtime_cache/
+.lake/
+/lean/.lake/
+*.olean
+*.ilean
+/build/
+/dist/
+/release_artifacts/
+*.egg-info/
+.DS_Store
+*.p325-staged-*
+
+# --- LaTeX build artifacts, local Zenodo submission state, and figure build logs ---
+/paper/manuscript/build/
+/paper/submission/
+/paper/manuscript/figures/*.log
+/paper/manuscript/figures/*.aux
+/paper/manuscript/figures/*.fls
+/paper/manuscript/figures/*.fdb_latexmk
+
+# --- Proposal specifications and authoring rounds/reviews ---
+/proposal_qg_gr_unification/
+/proposal_v2_staged_unification/
+
+# --- Internal scripts/atlas/tooling (keep ONLY public_verify & stage4 table) ---
+/scripts/*
+!/scripts/public_verify/
+/physics_atlas/*
+!/physics_atlas/stage4_verdict/
+/physics_atlas/stage4_verdict/*
+!/physics_atlas/stage4_verdict/check_rows.py
+!/physics_atlas/stage4_verdict/rows.csv
+/src/
+/tests/
+/vendor/
+/Makefile
+/pyproject.toml
+/requirements-runtime.lock
+/.gitattributes

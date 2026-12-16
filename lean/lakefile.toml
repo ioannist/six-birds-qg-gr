@@ -1,0 +1,48 @@
+name = "SixBirdsQGGR"
+version = "0.1.0"
+defaultTargets = ["SixBirdsQGGR"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+
+[[lean_lib]]
+name = "SixBirdsQGGR"
+
+[[lean_lib]]
+name = "SixBirdsNeedles"
+srcDir = "vendor/xi"
+globs = ["SixBirdsNeedles.XiCore.+"]
+
+[[lean_lib]]
+name = "LadderCompose"
+srcDir = "vendor/tower"
+globs = ["LadderCompose.+"]
+
+[[lean_lib]]
+name = "Sbtq"
+srcDir = "vendor/quantum"
+globs = ["Sbtq.+"]
+
+[[lean_lib]]
+name = "SixBirdsMetaMath"
+srcDir = "vendor/locality"
+globs = ["SixBirdsMetaMath.FoundationsIV.+"]
+
+[[lean_lib]]
+name = "BornCalculus"
+srcDir = "vendor/born"
+globs = ["BornCalculus.+"]
+
+[[lean_lib]]
+name = "XIVHelpers"
+srcDir = "vendor/xiv"
+roots = ["PureTensorBlockOverlap", "ScalarRedundancyNativeCoding", "LogarithmicBlockThreshold", "DisjointBlockPacking", "XIVIdealRepetition", "NativeXIVSourcePort"]
+
+# Add only after Root applies the five algebra placements under the existing SixBirdsQGGR root.
+# Existing XIVHelpers registration remains unchanged; no source/namespace alias.
+[[lean_lib]]
+name = "StandaloneSelectedHelpers"
+srcDir = "vendor/standalone"
+roots = ["BinomialCount", "BoolErrorLawCalibration", "BornMeasureDecoder", "EmptyNoiseEndpoint", "GeneralNoiseCapComposition", "HeterogeneousNoiseDomination", "NoiseDecoderComposition", "ProductBinaryBorn", "Standalone"]

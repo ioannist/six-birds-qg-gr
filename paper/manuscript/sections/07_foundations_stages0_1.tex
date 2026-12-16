@@ -1,0 +1,78 @@
+\section{Reference Summary: Consumed Operational and Dynamical Foundations}\label{sec:foundations_s01}
+
+This section provides a concise reference summary of the four operational and dynamical substrates directly consumed by \crefrange{sec:setup}{sec:calibrated_regions} (\cref{tab:consumed_substrates}).
+Complete verbatim formal statements for every consumed substrate appear in \cref{app:stages03_formal}, with proof outlines and negative controls in \cref{app:proofs,app:stage_controls}.
+\Cref{app:stages03_formal} also preserves all optional algebraic and continuum companions (Stage~0 operator-algebra codes, $10$-Kraus Schur mediation, open cut-graph reachability, black-hole limits, smeared constraint brackets, and radiation-era FLRW Einstein recovery).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Four operational and dynamical substrates consumed by \crefrange{sec:setup}{sec:calibrated_regions} (verbatim formal statements in \cref{app:stages03_formal}; badges per Box~\ref{box:evidence_legend}).}
+  \label{tab:consumed_substrates}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.2cm} X >{\raggedright\arraybackslash}p{1.4cm} @{}}
+    \toprule
+    \textbf{Consumed Substrate} & \textbf{Feeds} & \textbf{Key Formal Guarantee \& Scope} & \textbf{Grade} \\
+    \midrule
+    Operational Bloch ball & \cref{sec:setup} & Derives $x^2+y^2+z^2 \le 1$ directly from preparation/effect rules (\cref{thm:l0_bloch}) without presupposing Hilbert space (contextual affine recognition $\det=1/16$, separate universal linear inversion, four explicit idealizations); $2{,}122$ retained selectors ($1{,}304$ codes) certify sibling splits (\cref{prop:sibling_census}). & \gtag{B} \\
+    \addlinespace[3pt]
+    $64$D process switch \& trilemma & \cref{sec:robust_crossed,sec:interventions_transfer} & Positive semidefinite trace-$4$ switch $W_{\mathrm{sw}}$ (\cref{thm:switch_64d}), control-injective across normalized targets/controls. On the canonical reference pair: gap-$2$ witness ($-1/16$ vs.\ $31/16$, cost $20{,}481 \le C_{\mathrm{sw}} = 32{,}768$), sector-$0$ recombination ($1$ vs.\ $1/2$), and calibrated trilemma (\cref{prop:trilemma_status}) with three escapes. & \gtag{B} \\
+    \addlinespace[3pt]
+    Autonomous dynamics \& $5$ comparators & \cref{sec:underdetermination,sec:interventions_transfer} & Autonomous joint continuation monoids with parent non-autonomy (\cref{prop:d1_monoids}); general-carrier exclusions and selected local-circuit separations across five classicality comparators (\cref{thm:d2_comparators}, \cref{tab:d2_comparators}). & \gtag{B} / \gtag{S+E} \\
+    \addlinespace[3pt]
+    Compact-family stability (Bridge~1) & \cref{sec:underdetermination,subsec:margin_transfer} & Uniform two-cutoff norm convergence \eqref{eq:body_bridge1} and family-wide unique readout return on fixed positive-margin interior families $\delta_{\mathrm{marg}} \in (0, 1/2]$ (\cref{thm:c1_compact}); supplies Stage~4's continuum-permission gate ($\delta_{\mathrm{marg}}=1/4$) while the $1{,}215$-row census stands independently. & \gtag{B} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Operational state space, 64D switch, and calibrated trilemma}\label{subsec:s1_operational_census}\label{subsec:s1_switch_trilemma}
+
+Abstract package semantics (\cref{prop:package_foreclosure}, \cref{app:s1_operational_formal}) separate absence of lawful refinements from absence of strict joins and characterize surjective quotient pairing by Boolean factorization.
+To avoid presupposing Hilbert space, \cref{thm:l0_bloch} derives the closed Bloch ball directly from operational preparation, effect-cone, update, and finite-filter rules~\citep{Hardy2001_1012,Chiribella2011_6451,Hardy2016_6940}, paired with the $2{,}122$-selector sibling census (\cref{prop:sibling_census}).
+
+The crossed apparatus (\cref{thm:crossed_setup}) and causal-order non-transfer controls (\cref{prop:frame_counterexamples}) consume the six-qubit process switch $W_{\mathrm{sw}}$ (\cref{thm:switch_64d}, \cref{app:s1_switch_formal})~\citep{Oreshkov2012_4464,Oreshkov2019_7594,Araujo2015_3776,Branciard2016_0043,Rubino2017_1683,Zych2019_0248,Wechs2021_8796,Rozema2024_0767}.
+Under fixed per-run causal order with a setting-independent probability selector satisfying observable-kernel measurability, local laboratories, readout stability, and trusted unitary calibration, the calibrated causal-order trilemma (\cref{prop:trilemma_status}) proves
+\begin{equation}\label{eq:body_trilemma}
+  \operatorname{Tr}(S_{\mathrm{wit}} W_{\mathrm{proc}}) \ge 0,
+\end{equation}
+contradicting the coherent reference probability table (score $-1/16$).
+Three separate escapes witness distinct combinations of retained and failed predicates (\cref{prop:trilemma_status}; two of them enter as non-transfer controls in \cref{prop:frame_counterexamples}).
+A separate public classical feedback controller scores $61/16$ (\gtag{B+E}; \hyperref[rem:feedback_score]{\cref{app:s1_switch_formal}}) and marks a wire-typing boundary (witness sensitivity appears in \cref{tab:crossed_numbers} and \hyperref[rem:switch_sensitivity]{\cref{app:s1_switch_formal}}).
+
+\subsection{Autonomous dynamics, five classicality comparators, and compact stability}\label{subsec:s2_dynamics}\label{subsec:s2_comparators}\label{subsec:s2_variational_towers}
+
+Three dynamical results anchor \cref{sec:underdetermination,sec:interventions_transfer} (\cref{tab:d2_comparators}; full formal statements in \cref{app:s2_dynamics_formal,app:s2_comparators_formal}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Parent non-autonomy:} Even when full joint updates form a deterministic monoid, projecting onto either parent readout can lose future-relevant information (\cref{prop:d1_monoids})~\citep{Hardy2016_6940}.
+  \item \emph{Five classicality comparators:} \Cref{thm:d2_comparators} combines general-carrier classical exclusion theorems with selected concrete local-circuit separations across five classicality comparators (without asserting pairwise separation of all five)~\citep{Galley2022_1441,Ludescher2026_3201,Christopher2025_4300,Matsumura2022_9369,Kafri2014_0946,Tilloy2016_8705,Oppenheim2023_3116,Oppenheim2023_1982,Layton2023_2557,Angeli2026_3030,Hotta2026_5291,Fabiano2026_6075,Hirotani2026_9230}.
+  \item \emph{Three $\cQFT$ and force audits:} An instantiated $17$-step circuit (singleton gravity plus a two-level quantum occupation field, never claiming singleton gravity alone entangles) passes $\cQFT$ and fails $\cGPT$ with $\mathcal{N} \ge 1/8$ (\gtag{S}) and exact $(\sqrt{3}-1)/4$ (\gtag{S+E}). Separately, an auxiliary standard-axiom Lean background-flip toggles $\cQFT$ blindly across all rows, while coupling--duration rescaling $(1,1) \to (1/100, 100)$ (\gtag{R}) flips the force classifier without changing the quantum channel.
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\caption{Plain-language summary of the five Stage~2 classicality comparators (\cref{thm:d2_comparators}, full predicates and controls in \cref{app:s2_comparators_formal}; badges per Box~\ref{box:evidence_legend}).}
+\label{tab:d2_comparators}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{4.3cm} X >{\raggedright\arraybackslash}p{1.8cm} @{}}
+\toprule
+\textbf{Test} & \textbf{Physical Condition} & \textbf{Main Outcome in \cref{thm:d2_comparators}} & \textbf{Grade} \\
+\midrule
+$\cGPT$ & Atomic frame + operational closure & Excludes entanglement (discard and admitted-effect positive-mass postselection); failed by $17$-step QFT control. & \gtag{B} \\
+$\cAlg$ & Commuting mediator-access algebra + composite closure & Excludes entanglement for all legal words and separable matter; fails on $17$-step alphabet where $\cSec$ holds. & \gtag{B} \\
+$\cSec$ & All-input Schur channel + sector-diagonal Gram & Admits entangling $17$-step dilation and separable Pauli $I_4$ control; failed by single-ray phase control. & \gtag{B} \\
+$\cNCart$ & Regular Newton--Cartan background law & Excludes entanglement for separable initial matter and independently prepared classical background. & \gtag{B} \\
+$\cQFT$ & Singleton gravity / Stage~4 background tag & Satisfied by entangling $17$-step QFT control ($\mathcal{N} \ge 1/8$ \gtag{S}, $(\sqrt{3}-1)/4$ \gtag{S+E}); toggled by auxiliary background-flip. & \gtag{B} / \gtag{S+E} / aux.\ Lean \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Completing the $11$-component dynamical assembly (with an explicit nonconstant refinement path), \cref{prop:d3_d4} proves a base-dependent discrete fixed-volume slope ($s_{\mathrm{vol}} = -2\log 3$) and shows that vanishing route discrepancy alone does not force Cauchy convergence (an independent summable step estimate suffices; \cref{app:s2_variational_formal}).
+Continuum Bridge~1 (\cref{thm:c1_compact}, \cref{app:s3_bridges123_formal}) then proves family-wide unique readout return and two-cutoff norm convergence on every fixed positive-margin compact interior family $\delta_{\mathrm{marg}} \in (0, 1/2]$ (excluding $\delta_{\mathrm{marg}} = 0$).
+Writing $\Phi_{\mathrm{int}}(x)$ and $\Phi_{\mathrm{int}, N_{\mathrm{st}}, M_{\mathrm{ord}}}(x)$ for the limiting and truncated observable vectors at state cutoff $N_{\mathrm{st}}$, order cutoff $M_{\mathrm{ord}}$, and decoder constant $A_{\mathrm{dec}}$,
+\begin{equation}\label{eq:body_bridge1}
+  \lVert \Phi_{\mathrm{int}}(x) - \Phi_{\mathrm{int}, N_{\mathrm{st}}, M_{\mathrm{ord}}}(x) \rVert \le (12 + 8 A_{\mathrm{dec}})\, 2^{-N_{\mathrm{st}}-1} + 4\cdot 2^{-M_{\mathrm{ord}}}.
+\end{equation}
+At equal cutoffs $N_{\mathrm{st}} = M_{\mathrm{ord}} = N$, this specializes to the $\varepsilon_{\mathrm{cut}}(N)$ bound consumed by \cref{thm:margin_transfer}(3), and at $\delta_{\mathrm{marg}} = 1/4$ it supplies Stage~4's continuum-permission gate.
+
+\paragraph{Optional algebraic and continuum companions (\cref{app:stages03_formal}).}
+Outside these consumed substrates, \cref{app:stages03_formal} preserves the full formal statements and summary tables for all optional companions inside this unified paper.
+These include Stage~0 operator-algebra codes, Heisenberg closure, constructive $10$-Kraus Schur channels, modular first laws, and open cut-graph reachability (Box~\ref{box:stages01_summary}), alongside Stage~3 black-hole limits, smeared constraint brackets, and four-tier conditional nonlinear FLRW Einstein recovery (\cref{tab:stage3_bridges}, Box~\ref{box:c4_ledger}).

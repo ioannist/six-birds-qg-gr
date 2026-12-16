@@ -1,0 +1,230 @@
+\section{Operational Setup, Interpretation Classes, and Evidence Legend}\label{sec:setup}
+
+This section fixes the operational readouts, packaging laws, interpretation classes, Stage~4 outcome table, and five classicality comparators used throughout the paper (\cref{fig:layers}).
+Box~\ref{box:evidence_legend} defines the compact evidence badges used on every theorem header, and Box~\ref{box:glossary} provides a one-line symbol lookup.
+Because this section sets definitions and notation rather than theorems, its definitions carry no proof-grade badge.
+
+\subsection{Operational state spaces, parent readouts, and packaging laws}\label{subsec:setup_readouts}
+
+We model a tabletop quantum--gravity protocol on one preparation-reachable state space carrying two coarse-grained descriptions, without assuming either description reduces to the other.
+
+% gloss: operational state space
+% gloss: parent readout
+% gloss: sibling readouts
+% gloss: combined-parent strict observable
+\begin{definition}[Operational state space, parent readouts, and factorization]\label{def:setup_readouts}
+An \emph{operational state space} is a set $Z$ of states reached by a model's allowed preparations (in Stage~4, the retained joint readouts produced by allowed preparations).
+A \emph{parent readout} is one of two coarse descriptions extracted from $Z$: a quantum readout $q_Q : Z \to O_Q$ or a gravitational readout $q_G : Z \to O_G$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Factorization and split pairs:} A map $h : Z \to Y$ \emph{factors on image} through $q : Z \to O$ if some $\varphi : \operatorname{range}(q) \to Y$ obeys $h(z) = \varphi(q(z))$ for all $z \in Z$. Equivalently, factorization fails if and only if $Z$ contains a \emph{split pair} $(z_1, z_2)$ with $q(z_1) = q(z_2)$ and $h(z_1) \neq h(z_2)$.
+  \item \emph{Sibling readouts:} $q_Q$ and $q_G$ are \emph{sibling readouts} when neither factors on image through the other ($q_G \neq f \circ q_Q$ and $q_Q \neq g \circ q_G$).
+  \item \emph{Common refinement and strict observable:} A \emph{common refinement} is a finer readout $L : Z \to O_L$ with projections $\pi_Q \circ L = q_Q$ and $\pi_G \circ L = q_G$. A \emph{combined-parent strict observable} is a real-valued observable $w_{\mathrm{obs}} : Z \to \mathbb{R}$ that fails to factor on image through $(q_Q, q_G)$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Two-qubit illustration]
+Take matter qubit~$1$, mediator qubit~$2$, and parent readouts $q_Q(\rho) = \rho_1$, $q_G(\rho) = \rho_2$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Two-state shadow:} On $\{\lvert 00\rangle, \lvert 01\rangle\}$, $q_Q$ is constant and factors through $q_G$, while $q_G$ splits over $q_Q$. This meets only the current-readout factorization clause of $\ShadowG$; full Stage~4 certification also requires continuation factorization, lawful packaging, recognition, and return.
+  \item \emph{Six-state strict observable:} On $\{\lvert 00\rangle, \lvert 01\rangle, \lvert 10\rangle, \lvert 11\rangle, \lvert\Phi^+\rangle, \rho_{\mathrm{mix}}\}$ with $\rho_{\mathrm{mix}} = \frac{1}{2}(\lvert 00\rangle\langle 00\rvert + \lvert 11\rangle\langle 11\rvert)$, varying either qubit at fixed opposite marginal makes $q_Q$ and $q_G$ sibling readouts. Meanwhile, $\lvert\Phi^+\rangle\langle\Phi^+\rvert$ and $\rho_{\mathrm{mix}}$ share identical marginals $(I/2, I/2)$ and computational-basis diagonals, yet $w_{\mathrm{obs}}(\rho) = \operatorname{Tr}[(X_1 \otimes X_2)\rho]$ separates them ($+1$ vs.\ $0$).
+  \item \emph{Five-state ablation:} Removing $\rho_{\mathrm{mix}}$ makes $(q_Q, q_G)$ injective on the five remaining states, eliminating every strict observable.
+\end{itemize}
+This toy example illustrates \cref{def:setup_readouts} only: full class membership below requires additional operational laws (for instance, the six-state set lacks the mixed--pure cross-products needed for independent source preparation).
+\end{remark}
+
+Why aren't bare set-level maps enough?
+Without operational constraints, an arbitrary bijective relabeling of hidden states could fake a reduction or a join using unphysical reconstructions or unbounded measurement queries.
+The interpretation classes therefore pair \cref{def:setup_readouts} with four concrete physical safeguards: lawful state packaging, readout recognition with preparation return, independent source preparation, and resource-bounded assays.
+
+\begin{definition}[Operational packaging laws (lawful package)]\label{def:packaging}
+Package data specify lift maps $\mathrm{lift}_Q, \mathrm{lift}_G, \mathrm{lift}_L$ picking a state in $Z$ for each attained value of $q_Q, q_G, L$, designated \emph{formed subsets} of $Z$ (states required to be fixed by each reconstruction), and declared update words.
+A package is \emph{lawful} when four obligations hold:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item \emph{Sections:} $q_Q \circ \mathrm{lift}_Q = \mathrm{id}$, $q_G \circ \mathrm{lift}_G = \mathrm{id}$, and $L \circ \mathrm{lift}_L = \mathrm{id}$, inducing reconstructions $E_Q = \mathrm{lift}_Q \circ q_Q$, $E_G = \mathrm{lift}_G \circ q_G$, and $E_L = \mathrm{lift}_L \circ L$.
+  \item \emph{Formed-subset invariance:} Each reconstruction fixes every state in its designated formed subset (an independent obligation beyond idempotence).
+  \item \emph{Compatibility and claims:} The observation squares ($\pi_Q \circ L = q_Q$, $\pi_G \circ L = q_G$) hold on $Z$, and the update-route equations (projecting the finer update equals applying each parent update) hold over $O_L$. Quantum and gravitational claims map injectively and disjointly into combined claims preserving parent statuses, and every declared residual check passes.
+  \item \emph{Update realization:} Executing the declared update word reproduces the abstract finer update on every $z \in Z$ (paired with lightweight provenance metadata audited in \cref{app:s4_boolean_controls}).
+\end{enumerate}
+Reconstruction idempotence ($E_Q^2 = E_Q$, $E_G^2 = E_G$, $E_L^2 = E_L$) and parent retention ($q_Q \circ E_L = q_Q$, $q_G \circ E_L = q_G$) follow directly from~(i) and~(iii).
+\end{definition}
+
+In the concrete \emph{matching package} used below, $L$ maps each state to its full represented object (distinct from the dephased comparison readout $q_{\mathrm{cmp}}$).
+Its formed subsets fix the reference mediator (for $E_Q$), the reference matter/target with diagonal mediator (for $E_G$), and all of $Z$ (for $E_L$).
+Both parent updates are the identity and both finer updates apply dephasing, so the residual check tests parent retention under dephasing.
+
+\paragraph{Recognition, preparation return, source independence, and query budgets.}
+Three physical safeguards keep class membership grounded (exact query-ledger arithmetic and audit-field specifications appear in \cref{app:s4_boolean_controls}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Readout recognition and preparation return:} Decoders recover $q_Q(z)$ and $q_G(z)$ for every $z \in Z$ from exact expectation values on the model's declared finite measurement menu (not finite-shot clicks), and every $z \in Z$ arises from an allowed preparation.
+  \item \textbf{Independent source preparation:} A preparation plan $(p_Q, p_G, z_{\mathrm{aux}}) \mapsto \mathrm{prep}(p_Q, p_G, z_{\mathrm{aux}}) \in Z$ with marginals $\mathrm{read}_Q, \mathrm{read}_G$ is \emph{independent} when $\mathrm{prep}$ covers $Z$ surjectively and obeys $q_Q(\mathrm{prep}(p_Q, p_G, z_{\mathrm{aux}})) = \mathrm{read}_Q(p_Q)$ and $q_G(\mathrm{prep}(p_Q, p_G, z_{\mathrm{aux}})) = \mathrm{read}_G(p_G)$ identically (deterministic noninterference, distinct from statistical independence).
+  \item \textbf{Resource-bounded assays:} To block unbounded queries or hidden extra steps from masquerading as one observable, an admissible \emph{assay} is a finite real-weighted linear combination of exact menu queries with zero extra update steps. Each assay must pay its invocation cost within declared capacity on the \emph{apparatus-assay query ledger} (while the crossed apparatus of \cref{sec:robust_crossed} additionally pays the switch's \emph{compiled-protocol schedule ledger}; exact cost formulas in \cref{app:s4_boolean_controls}).
+\end{itemize}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Core physical ingredients of each finite tabletop model (\crefrange{sec:underdetermination}{sec:interventions_transfer}).}
+  \label{tab:model_ingredients}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} X @{}}
+    \toprule
+    \textbf{Ingredient} & \textbf{Physical Role} \\
+    \midrule
+    Preparation selection slots & Allowed matter state, \emph{switch-target} qubit entering the causal-order switch, and mediator control state. \\
+    Positive-order constraint & Both causal-order branches retain strictly positive probability weight on allowed preparations. \\
+    Finite measurement menu & Declared finite set of local observables ($0 \preceq E \preceq I$) used for readout recognition and assays. \\
+    Native / temporal words & Finite sequences of local laboratory gates evolving matter--mediator states and causal-order switches. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Outcome rows, four interpretation classes, and five comparators}\label{subsec:setup_classes}
+
+Why enumerate all qualitative combinations of four tabletop sensors?
+Exhaustive enumeration over every possible sign pattern, interaction mechanism, and classicality criterion tests whether \emph{any} combination of passive outcomes forces a unique structural class, eliminating cherry-picked scenarios.
+% gloss: row
+% gloss: model admission
+We therefore partition qualitative outcomes into a preregistered symbolic table of $1{,}215$ \emph{rows}, written in fixed tuple order $(\text{force}, \text{mechanism}, \text{entanglement}, \text{temporal Bell}, \text{strain}, \text{comparator})$:
+\begin{gather*}
+  3^4\text{ sensor patterns (force, entanglement, temporal Bell, strain; each } +, -, ?\text{)} \\
+  \times\; 3\text{ mechanisms} \;\times\; 5\text{ comparators} \;=\; 1{,}215.
+\end{gather*}
+The three mechanism options are direct matter--matter interaction ($405$ \emph{direct-interaction rows}), sequential mediated interaction, or unresolved ($810$ \emph{non-direct rows}).
+
+% gloss: positive semidefinite
+A row's compatible model family is governed by \emph{model admission}.
+Under \emph{original admission} $B(r)$, a model enters when it meets three requirements:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  % gloss: positive semidefinite
+  \item \emph{Retained model class and operational closure:} Classical or Newton--Cartan backgrounds use their primitive laws and classical--quantum initial composites, whereas quantum or quantum-field backgrounds allow arbitrary finite-dimensional models with an allowed operating preparation. Heisenberg conjugation by each primitive preserves composite operators whose mediator blocks lie in the accessible mediator algebra, and every menu effect obeys $0 \preceq E \preceq I$ (both $E$ and $I - E$ positive semidefinite).
+  \item \emph{Source laws:} Mechanism compatibility, Newtonian force and generator laws, temporal-switch laws (when temporal outcomes are known), spectral-coupling laws (when strain noise is known), and separable initial matter whenever sequential mediation is declared or temporal outcomes are known.
+  \item \emph{Observational compatibility:} Sensor values match row $r$'s qualitative signs.
+\end{enumerate}
+% gloss: strengthened admission
+\emph{Strengthened admission} $B_{\mathrm{str}}(r)$ adds two physical guards: separable initial matter on \emph{every} row and, on direct-interaction rows, a direct gate that entangles at least one product input.
+
+We track four interpretation classes $\ell \in \{\JoinLab, \ShadowQ, \ShadowG, \Foreclose\}$ separately from five classicality comparators and unclassified residuals (\cref{fig:layers}, Box~\ref{box:glossary}).
+
+% gloss: one-sided shadow
+% gloss: strict join
+% gloss: direct-interaction foreclosure
+% gloss: unclassified residual
+\begin{definition}[Four interpretation classes and unclassified residuals]\label{def:setup_classes}
+Let $m$ be a Stage~4 model with state space $Z$ and parent readouts $(q_Q, q_G)$.
+Each continuation word pairs a finite native-circuit sequence $u$ with a finite continuation-context sequence $v$, sending $z \in Z$ to an ambient future state (not assumed to lie in $Z$) with future readout pair $(q_Q^{\mathrm{fut}}(u,v,z), q_G^{\mathrm{fut}}(u,v,z))$.
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{One-sided shadows ($\ShadowG$, $\ShadowQ$).}
+  In $\ShadowG$, $q_Q$ factors on image through $q_G$, and for every continuation pair $(u, v)$ a $(u, v)$-dependent function of $q_G$ on $\operatorname{range}(q_G)$ reproduces $(q_Q^{\mathrm{fut}}(u,v,z), q_G^{\mathrm{fut}}(u,v,z))$ for all $z \in Z$.
+  The model must also admit a lawful matching package (\cref{def:packaging}), readout recognition, and preparation return; bare factorization $q_Q = g \circ q_G$ never suffices alone.
+  $\ShadowQ$ reverses $q_Q$ and $q_G$.
+
+  \item \textbf{Strict join ($\JoinLab$).}
+  Model $m$ satisfies $\JoinLab$ when its temporal operation embeds as its temporal circuit on a shared mediator subsystem (shared-system law) and it admits a menu-indexed assay $w_{\mathrm{obs}} : Z \to \mathbb{R}$.
+  That assay must pair with strict-package data bound to $m$'s declarations (a matching package, dephased comparison readout $q_{\mathrm{cmp}}$, operation-schedule map $q_{\mathrm{sch}}$ recording $m$'s fixed native-circuit and temporal-protocol sequences, empty extra program, source plan, and capacity budget), satisfying:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.6em,itemsep=1pt,topsep=1.5pt]
+    \item lawful packaging, sibling readouts, and common refinement;
+    \item non-factorization of $w_{\mathrm{obs}}$ on image through $(q_Q, q_G)$, through $q_{\mathrm{cmp}}$, and through $q_{\mathrm{sch}}$, taken one at a time;
+    \item source independence and exact-cost budget payment within capacity;
+    \item readout recognition and preparation return.
+  \end{enumerate}
+
+  \item \textbf{Direct-interaction foreclosure ($\Foreclose$).}
+  Depending on row $r$ alone, $\Foreclose$ excludes every mediated refinement that is both originally compatible with $r$ and lawfully packaged inside a bounded mediated family.
+  That family requires zero direct matter--matter gate and at least one gravitationally flagged non-additive witness primitive ($K \neq K_{\mathrm{m}} \otimes I + I \otimes K_{\mathrm{med}}$ for any matter operator $K_{\mathrm{m}}$ and mediator operator $K_{\mathrm{med}}$) at each laboratory.
+  Candidate size sums mediator dimension, primitive count, word lengths, context count, and menu length, bounded above by $\Hor = 32{,}768$ ($2^{15}$, distinct from the compiled switch allowance $C_{\mathrm{sw}} = 2^{15}$ in \cref{sec:foundations_s01}).
+
+  \item \textbf{Certificates, coverage, and unclassified residuals.}
+  Model $m$ holds certificate $\mathrm{cert}(r, \ell, m)$ when class $\ell$'s predicate holds (depending on $m$ for $\ShadowQ, \ShadowG, \JoinLab$, and on $r$ alone for $\Foreclose$).
+  Row $r$ is \emph{covered}, $\mathrm{Covered}(r)$, when every compatible model on $r$ holds at least one certificate; an \emph{unclassified residual} is a compatible model on a non-direct row holding none.
+\end{enumerate}
+\end{definition}
+
+Within Stage~4's semantics, $\Foreclose$ holds on row $r$ if and only if $r$ is a direct-interaction row (\cref{sec:robust_crossed}).
+Likewise, cross-leakage in a modified replacement plan invalidates only that modified package, whereas leakage in $m$'s own adopted source plan rules out $\JoinLab$ for $m$ altogether (\cref{sec:robust_crossed}).
+
+% gloss: signal enclosure
+% gloss: mechanism coverage
+% gloss: join-decision error
+\paragraph{Raw records, thresholds, and comparators.}
+A \emph{raw record} pairs optional rational-endpoint sensor intervals with mechanism evidence, provenance metadata, and a comparator choice.
+It satisfies \emph{signal enclosure} for $m$ when every reported interval covers $m$'s sensor value (omitted scalar intervals impose no constraint; reported temporal readings cover both branch probability and absolute Clauser--Horne--Shimony--Holt, CHSH, score on both branches).
+Across \crefrange{sec:underdetermination}{sec:calibrated_regions}, Stage~4's declared sensor thresholds are summarized in \cref{tab:s4_thresholds}.
+
+\begin{table}[tbp]
+  \centering
+  % gloss: power spectral density
+  \caption{Declared Stage~4 qualitative sensor thresholds and boundary margins in dimensionless model units (\crefrange{sec:underdetermination}{sec:calibrated_regions}; PSD denotes power spectral density).}
+  \label{tab:s4_thresholds}
+  \small
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.4cm} X @{}}
+    \toprule
+    \textbf{Sensor} & \textbf{Positive / Negative Threshold} & \textbf{Margin / Guard} \\
+    \midrule
+    Newtonian force & $1/40 \pm 1/10^3$ & $+ > 26/1000$ ($13/500$), $- \le 24/1000$ \\
+    \addlinespace[2pt]
+    Two-qubit negativity $\mathcal{N}$ & $1/100 \pm 1/10^3$ & $+ > 11/1000$, $- \le 9/1000$ \\
+    \addlinespace[2pt]
+    Temporal Bell ($\mathcal{S}_{\mathrm{CHSH}}$) & $\lvert\mathcal{S}_{\mathrm{CHSH}}\rvert - 1/100 > 2$ & Requires branch prob.\ $p_{\mathrm{br}} \ge 1/100$ \\
+    \addlinespace[2pt]
+    % gloss: power spectral density
+    Strain noise PSD & $10^{-46} \pm 10^{-48}$ & $+ > 1.01\times 10^{-46}$, $- \le 0.99\times 10^{-46}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+% gloss: mechanism coverage
+A raw record satisfies \emph{mechanism coverage} for $m$ when any reported direct-edge flag matches $m$'s direct slot and an affirmative separable-preparation flag implies separable prepared matter (negative or omitted flags impose no entanglement constraint).
+For any binary rule deciding whether $\JoinLab$ holds, its \emph{join-decision error} is its worst-case probability of error across the models being distinguished.
+
+% gloss: classicality comparator
+Each row also selects one of five \emph{classicality comparators} $\kappa \in \{\cGPT, \cAlg, \cSec, \cNCart, \cQFT\}$ (Box~\ref{box:glossary}; \cref{sec:foundations_s01}).
+These test generalized probabilistic theory ($\cGPT$), commuting mediator-access algebra ($\cAlg$), all-input Schur channel with sector-diagonal Gram matrix ($\cSec$), Newton--Cartan background law ($\cNCart$), and quantum-field background attribute ($\cQFT$).
+In the spirit of quantum causal-inference frameworks~\citep{Ried2015_5036,Allen2017_9487,Barrett2019_0726}, these comparators remain separate from the four structural classes.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_layers.pdf}
+  \caption{Architectural comparison of the four structural classes (Columns~1--3) and unclassified residuals (Column~4) over one operational state space $Z$ with parent readouts $(q_Q, q_G)$ (\cref{def:setup_classes}). Classicality comparators are tracked separately: neither a one-sided shadow nor a strict join is a classicality verdict. Column~4(a) illustrates the mediator-locked twin of \cref{thm:restricted_twin}, proving that excluding both shadows does not establish a strict join.
+  % lint: program begin
+  (\emph{Six Birds link, optional: Columns~1--2 and~4 separate lower-layer factorizations from strict definability extensions; \cref{sec:six_birds}.})
+  % lint: program end
+  }
+  \label{fig:layers}
+\end{figure}
+
+\subsection{Evidence-grade legend and symbol reference}\label{subsec:setup_legend}
+
+Every numbered result, control box, and graded remark carries one compact badge from Box~\ref{box:evidence_legend} matching \cref{fig:architecture} (with per-item badges where mixed); three auxiliary standard-axiom Lean diagnostics are reported separately without badges (\cref{sec:scope_open}).
+Box~\ref{box:glossary} provides a quick lookup for global symbols.
+
+\begin{floatdiagbox}[tbp]{Evidence-Tag Legend}\label{box:evidence_legend}
+\footnotesize
+Six compact verification badges (from five underlying grades, splitting Lean + exact-code into isolated vs.\ baseline) print in theorem headers and \cref{fig:architecture} (full grade names appear in Table~\ref{tab:concordance}, \cref{app:concordance}; definitions carry no badge):
+\par\smallskip\noindent
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{0.10\linewidth} >{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Badge} & \textbf{Full Grade} & \textbf{Reader Guarantee} \\
+\midrule
+\gtag{S} & \grade{Lean-isolated-strict} & Mechanized in Lean~4.28.0 under isolated strict compilation (warnings as errors, zero unfinished proofs, standard logical axioms only: propositional extensionality, choice, quotient soundness). \\
+\gtag{B} & \grade{Lean-baseline} & Mechanized in the baseline Lean~4 reference build (module-group checks verified the same three standard axioms; does not pass whole-repository compilation as a single import or under strict settings, \cref{sec:scope_open}). \\
+\gtag{S+E} & \grade{Lean-isolated-strict + exact-code} & Isolated strict Lean~4.28.0 theorem corroborated by standalone exact symbolic/rational scripts in the public repository (\cref{sec:scope_open}). Where Lean proves a rigorous inequality or ordering and exact code supplies a closed-form radical or ratio, both are stated separately. \\
+\gtag{B+E} & \grade{Lean-baseline + exact-code} & Baseline Lean~4.28.0 theorem corroborated by standalone exact symbolic/rational scripts in the public repository (\cref{sec:scope_open}). \\
+\gtag{R} & \grade{Reviewed-analysis} & Independently reviewed written derivation, control adjudication, or literature interpretation without Lean~4 mechanization. \\
+\gtag{W} & \grade{Written-only} & Unmechanized written mathematical remark without independent formal or audit sign-off. \\
+\bottomrule
+\end{tabularx}
+\end{floatdiagbox}
+
+\begin{floatdiagbox}[tbp]{Symbol and One-Line Glossary}\label{box:glossary}
+\footnotesize
+\begin{itemize}[leftmargin=1.3em,itemsep=1.5pt,topsep=1pt]
+  \item \textbf{Readouts and classes (\cref{subsec:setup_readouts,subsec:setup_classes}):} $Z$ operational state space; $q_Q : Z \to O_Q$, $q_G : Z \to O_G$ parent readouts; $f, g$ shadow maps; $L : Z \to O_L$ common refinement (distinct from arm separations $L_{ij}$).
+  Protocol symbols: $q_{\mathrm{cmp}}$ dephased comparison; $q_{\mathrm{sch}}$ operation-schedule map (recording fixed native-circuit and temporal-protocol sequences); $(u, v)$ native-circuit and continuation-context words; $w_{\mathrm{obs}}$ combined-parent strict observable.
+  Class symbols: $\Hor = 32{,}768$ foreclosure horizon; $\ell \in \{\JoinLab, \ShadowQ, \ShadowG, \Foreclose\}$; $\mathrm{cert}(r,\ell,m)$ certificate; $\mathrm{Covered}(r)$ coverage. (Shadows $\neq$ classical-shadow tomography; strict joins $\neq$ lattice/algebra joins.)
+  \item \textbf{Stage~4 table, admission, and records (\cref{subsec:setup_classes}):} $r$ row ($1{,}215$ total); $B(r)$ original vs.\ $B_{\mathrm{str}}(r)$ strengthened admission (separable initial matter on every row + entangling direct gate on direct rows).
+  Record checks: signal enclosure (reported intervals cover $m$'s sensor values); mechanism coverage (direct-edge and affirmative separable-preparation evidence match $m$); join-decision error (worst-case binary verdict error).
+  \item \textbf{Five classicality comparators ($\kappa$; \cref{sec:foundations_s01}):} $\cGPT$ (generalized probabilistic theory: atomic frame + operational closure); $\cAlg$ (commuting mediator-access algebra + operational closure); $\cSec$ (all-input Schur channel + sector-diagonal Gram matrix); $\cNCart$ (Newton--Cartan background law); $\cQFT$ (quantum-field background attribute).
+  % gloss: OAQEC
+  \item \textbf{Global physics and exclusion symbols:} $G_N$ Newton's constant; $\Lambda(x), \Lambda_0$ cosmological scalar/constant; $G_{\mu\nu}, T_{\mu\nu}$ Einstein and stress tensors; $\Gamma$ Schur Gram matrix; $\rho, \operatorname{Re}\rho_{01}, \mathcal{N}$ density matrix, control coherence, negativity; $V$ OAQEC isometry; $\mathcal{G}=(\mathsf{V},\mathsf{E})$ cut graph; $W_{\mathrm{sw}}$ $64$D switch; $W_*$ Heisenberg closure.
+  Exclusion and continuum symbols: $\mathcal{S}_{\mathrm{CHSH}}$ temporal CHSH score; $\omega_{\mathrm{mod}}$ continuity modulus; $\Omega$ strain frequency; $h_w$ acceptance half-width; $\eta_Q, \eta_G$ calibrated readout tolerances; $L_{ij}$ arm separations; $m_p$ Planck-mass parameter ($G_N = 1/m_p^2$); $s_{\mathrm{vol}}$ discrete fixed-volume slope; $\eta_{\mathrm{ent}}$ area coefficient.
+\end{itemize}
+\end{floatdiagbox}
+\clearpage
